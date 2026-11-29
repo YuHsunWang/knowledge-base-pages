@@ -235,6 +235,16 @@
       }
       byLabel[key].members.push(index);
     });
+    /* Each star links back to the one before it, except branches: 5a and 5b
+       both hang off 4, so 5b skips past its sibling 5a. */
+    groups.forEach(function (group) {
+      group.parents = [];
+      group.members.forEach(function (index, k) {
+        var here = /^(\d+)[a-z]$/.exec(items[index].step || '');
+        var prev = k > 0 && /^(\d+)[a-z]$/.exec(items[group.members[k - 1]].step || '');
+        group.parents.push(here && prev && here[1] === prev[1] ? group.parents[k - 1] : k - 1);
+      });
+    });
     return groups;
   }
 
@@ -306,6 +316,12 @@
       var heading = Math.atan2(cy - py, cx - px);
       group.members.forEach(function (index, step) {
         if (step > 0) {
+          if (group.parents[step] !== step - 1) {
+            /* A branch steps off the fork star, not off its sibling. */
+            var fork = points[group.members[group.parents[step]]];
+            px = fork.x * vw;
+            py = fork.y * vh;
+          }
           var found = false;
           for (var attempt = 0; attempt < 60 && !found; attempt++) {
             var turn = heading + (random() - 0.5) * (2.2 + attempt * 0.08);
@@ -410,7 +426,7 @@
               return Object.assign({ item: item }, at(sky.points[index]));
             }),
             groups: sky.groups.map(function (group) {
-              return { label: group.label, members: group.members, labelAt: at(group.labelAt) };
+              return { label: group.label, members: group.members, parents: group.parents, labelAt: at(group.labelAt) };
             })
           });
         });
@@ -582,16 +598,18 @@
         if (arrival < 1) fading = true;
         domain.regions.forEach(function (region) {
           var regionHeat = warm(region, region.node.id);
-          /* Constellation lines, in reading order within each group only. */
+          /* Constellation lines: each star to its parent, within each group only. */
           context.globalAlpha = Math.min(1, (0.32 + 0.4 * regionHeat) * arrival * Math.max(regionHeat, Math.min(1, s / 3)));
           context.strokeStyle = tokens.blue;
           context.lineWidth = 1;
           region.groups.forEach(function (group) {
             context.beginPath();
             group.members.forEach(function (index, step) {
+              if (!step) return;
               var star = region.stars[index];
-              if (step) context.lineTo(sx(star.x), sy(star.y));
-              else context.moveTo(sx(star.x), sy(star.y));
+              var from = region.stars[group.members[group.parents[step]]];
+              context.moveTo(sx(from.x), sy(from.y));
+              context.lineTo(sx(star.x), sy(star.y));
             });
             context.stroke();
           });

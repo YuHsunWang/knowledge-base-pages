@@ -408,8 +408,9 @@ def build_section(section, nodes, edges, columns, out_name, hint, group_map, lay
     items = []
     for stem in sorted(mapped):
         fm = frontmatter(DOCS / section / f"{stem}.md")
-        step_match = re.match(r"^(\d+)\s*·\s*", stem_label[stem])
-        label = re.sub(r"^\d+\s*·\s*", "", stem_label[stem])
+        # 「5a ·」「5b ·」是同一站的分岔，step 保留字母。
+        step_match = re.match(r"^(\d+[a-z]?)\s*·\s*", stem_label[stem])
+        label = re.sub(r"^\d+[a-z]?\s*·\s*", "", stem_label[stem])
         label = re.sub(r"（[^）]*）$", "", label).strip()
         meta = []
         if fm.get("date"):

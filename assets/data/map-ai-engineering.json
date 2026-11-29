@@ -232,9 +232,9 @@
   },
   {
    "id": "agentic-rag-2026",
-   "label": "5b · Agentic RAG：換控制流",
+   "label": "Agentic RAG：換控制流",
    "href": "agentic-rag-2026/",
-   "step": null,
+   "step": "5b",
    "cluster": null,
    "meta": [
     [
@@ -796,9 +796,9 @@
   },
   {
    "id": "graphrag-knowledge-graph-retrieval",
-   "label": "5a · GraphRAG：換索引標的",
+   "label": "GraphRAG：換索引標的",
    "href": "graphrag-knowledge-graph-retrieval/",
-   "step": null,
+   "step": "5a",
    "cluster": null,
    "meta": [
     [
