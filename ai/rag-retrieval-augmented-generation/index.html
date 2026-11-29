@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作，並附全系列閱讀路徑。">
+        <meta name="description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作。">
       
       
       
@@ -67,7 +67,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="RAG 完整指南：檢索增強生成的原理、架構與實作 - Shane's Knowledge Base">
-<meta property="og:description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作，並附全系列閱讀路徑。">
+<meta property="og:description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作。">
 <meta property="og:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/ai/rag-retrieval-augmented-generation.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -75,7 +75,7 @@
 <meta property="og:url" content="https://yuhsunwang.github.io/knowledge-base-pages/ai/rag-retrieval-augmented-generation/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="RAG 完整指南：檢索增強生成的原理、架構與實作 - Shane's Knowledge Base">
-<meta property="twitter:description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作，並附全系列閱讀路徑。">
+<meta property="twitter:description" content="RAG 系列的入門與總覽：為什麼需要 RAG、索引/檢索/生成三階段骨架、生成端的 Prompt 設計、Self-RAG 與 PixelRAG 等架構變體、框架選型與最小可行實作。">
 <meta property="twitter:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/ai/rag-retrieval-augmented-generation.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -894,7 +894,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本篇在系列的哪一站
+        系列目錄
       
     </span>
   </a>
@@ -1085,15 +1085,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#naive-rag" class="md-nav__link">
+  <a href="#rag_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        超越 Naive RAG：先診斷，再決定加槓桿還是換架構
+        RAG 評估框架
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="超越 Naive RAG：先診斷，再決定加槓桿還是換架構">
+    <nav class="md-nav" aria-label="RAG 評估框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ragas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAGAS 指標
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#golden-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        黃金測試集（Golden Dataset）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naive-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        超越 Naive RAG：先找出問題，再決定補強還是換架構
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="超越 Naive RAG：先找出問題，再決定補強還是換架構">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1123,45 +1162,6 @@
     <span class="md-ellipsis">
       
         PixelRAG（Berkeley SkyLab / BAIR）
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rag_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RAG 評估框架
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RAG 評估框架">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ragas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RAGAS 指標
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#golden-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        黃金測試集（Golden Dataset）
       
     </span>
   </a>
@@ -5458,7 +5458,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        本篇在系列的哪一站
+        系列目錄
       
     </span>
   </a>
@@ -5649,15 +5649,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#naive-rag" class="md-nav__link">
+  <a href="#rag_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        超越 Naive RAG：先診斷，再決定加槓桿還是換架構
+        RAG 評估框架
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="超越 Naive RAG：先診斷，再決定加槓桿還是換架構">
+    <nav class="md-nav" aria-label="RAG 評估框架">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ragas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAGAS 指標
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#golden-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        黃金測試集（Golden Dataset）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naive-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        超越 Naive RAG：先找出問題，再決定補強還是換架構
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="超越 Naive RAG：先找出問題，再決定補強還是換架構">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5687,45 +5726,6 @@
     <span class="md-ellipsis">
       
         PixelRAG（Berkeley SkyLab / BAIR）
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rag_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RAG 評估框架
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RAG 評估框架">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#ragas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RAGAS 指標
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#golden-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        黃金測試集（Golden Dataset）
       
     </span>
   </a>
@@ -5883,7 +5883,10 @@
 
 <h1 id="rag">RAG 完整指南：檢索增強生成的原理、架構與實作<a class="headerlink" href="#rag" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>大型語言模型（LLM）天生有兩個限制：<strong>知識截止日</strong>與<strong>幻覺</strong>。RAG（Retrieval-Augmented Generation，檢索增強生成）是目前業界最主流的解決方案——在生成答案之前，先從外部知識庫撈出相關文件，再把它們塞進 Prompt，讓模型「有憑有據」地回答。</p>
+<p>大型語言模型（LLM）天生有兩個限制：<strong>知識截止日</strong>與<strong>幻覺</strong>。</p>
+<p><strong>知識截止日</strong>：指模型只學到訓練資料截止那天為止的內容，之後發生的事它不知道。例如問「這週台積電股價多少？」，它只能回答不知道，或拿舊資料當答案。</p>
+<p><strong>幻覺</strong>：模型遇到不懂的問題，仍會編出聽起來很合理的內容。例如請它列出某主題的參考文獻，它可能捏造出不存在的論文標題與作者。</p>
+<p>RAG（Retrieval-Augmented Generation，檢索增強生成）是目前業界最主流的解決方案——在生成答案之前，先從外部知識庫撈出相關文件，再把它們塞進 Prompt，讓模型「有憑有據」地回答。</p>
 <table>
 <thead>
 <tr>
@@ -5922,8 +5925,7 @@
 </table>
 <p>RAG 不是萬能的。它適合「知識密集型」任務（文件問答、客服、法規查詢），不適合純推理或創作任務。</p>
 <hr>
-<h2 id="_2">本篇在系列的哪一站<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>本站的 RAG 筆記是一個五站的系列。<strong>本篇是第 1 站：把整條管線走一遍，建立骨架與詞彙</strong>，各層的選型與調優細節交給後面的專篇，不在這裡重複。</p>
+<h2 id="_2">系列目錄<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5940,7 +5942,7 @@
 </tr>
 <tr>
 <td>2</td>
-<td>我到底該用 RAG，還是 prompting / fine-tuning？</td>
+<td>該用 RAG，還是 prompting / fine-tuning？</td>
 <td><a href="../fine-tuning-vs-rag-vs-prompting/">Fine-tuning vs RAG vs Prompting</a></td>
 </tr>
 <tr>
@@ -5955,16 +5957,15 @@
 </tr>
 <tr>
 <td>5</td>
-<td>加槓桿還不夠，要不要換架構？</td>
+<td>補強還不夠，要不要換架構？</td>
 <td><a href="../graphrag-knowledge-graph-retrieval/">GraphRAG</a>（換索引標的）／<a href="../agentic-rag-2026/">Agentic RAG</a>（換控制流）</td>
 </tr>
 </tbody>
 </table>
-<p>第 5 站的兩篇（5a、5b）是<strong>平行的分岔，不是先後</strong>：GraphRAG 改的是「索引什麼」，Agentic RAG 改的是「誰決定何時檢索」。</p>
 <blockquote>
-<p><strong>讀完本篇先停一下</strong>：下一站（第 2 站）問的是「該不該用 RAG」。很多 RAG 專案的失敗不是做得不好，而是<strong>根本不該做 RAG</strong>——靜態小語料直接塞長 context 更省事，要改的是模型行為就該 fine-tune。</p>
+<p>很多 RAG 專案的失敗不是做得不好，而是<strong>根本不該做 RAG</strong>——靜態小語料直接塞長 context 更省事，要改的是模型行為就該 fine-tune。</p>
 </blockquote>
-<p>系列裡會一直出現三個架構名稱，先記住它們的差別：</p>
+<p>接下來常出現的三個 RAG 架構：</p>
 <table>
 <thead>
 <tr>
@@ -5987,7 +5988,6 @@
 </tr>
 </tbody>
 </table>
-<p>含延遲、成本與 GraphRAG／Adaptive RAG 的完整版，見第 5b 站 <a href="../agentic-rag-2026/">Agentic RAG</a> 的「RAG 架構光譜」一節。</p>
 <hr>
 <h2 id="rag_1">為什麼需要 RAG<a class="headerlink" href="#rag_1" title="Permanent link">¶</a></h2>
 <p>LLM 在訓練後知識便固定下來。面對以下情境，單靠模型本身無法可靠回答：</p>
@@ -6008,7 +6008,7 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                        ↓
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>[線上]  Query → Embed → 相似度搜尋 → Top-K Chunks → Prompt → LLM → Answer
 </span></code></pre></div>
-<p>這條管線是整個系列的骨架。後面每一篇專篇，都是在把其中一段換成更好的做法。</p>
+<p>這條管線是整個系列的核心。後面介紹的每一種作法，都是在把其中一段換成更好的做法。</p>
 <hr>
 <h2 id="indexing">第一階段：索引（Indexing）<a class="headerlink" href="#indexing" title="Permanent link">¶</a></h2>
 <h3 id="11-document-loading">1.1 文件載入（Document Loading）<a class="headerlink" href="#11-document-loading" title="Permanent link">¶</a></h3>
@@ -6045,21 +6045,24 @@
 </table>
 <p>這一步的損失是<strong>不可逆</strong>的：parsing 丟掉的表格結構與圖表數值，後面再強的檢索也救不回來。若文件視覺結構豐富，考慮本頁後段的 PixelRAG。</p>
 <h3 id="12-chunking">1.2 文件分塊（Chunking）<a class="headerlink" href="#12-chunking" title="Permanent link">¶</a></h3>
-<p>文件通常比 LLM 的 context window 大，必須切分。切塊的核心張力是大小：<strong>切太大</strong>會把多個主題塞進同一塊，稀釋檢索訊號；<strong>切太小</strong>則失去上下文，答案拼不起來。相鄰 chunk 通常保留一段<strong>重疊（overlap）</strong>，避免跨邊界的重要資訊被切斷。</p>
+<p>文件通常比 LLM 的 context window 大，必須切分。切塊的關鍵是大小：<strong>切太大</strong>會把多個主題塞進同一塊，稀釋檢索訊號；<strong>切太小</strong>則失去上下文，答案拼不起來。相鄰 chunk 通常保留一段<strong>重疊（overlap）</strong>，避免跨邊界的重要資訊被切斷。</p>
 <blockquote>
-<p><strong>不要抄別人的 chunk 大小。</strong> 最佳值取決於你的語料與 embedding 模型，必須用 recall@K 實測。切塊策略（fixed-size / sentence / recursive / semantic / heading-aware）的取捨與實測方法見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</p>
+<p><strong>並沒有唯一最適的 chunk 大小。</strong> 大小會取決於你的語料與 embedding 模型，必須用 recall@K 實測。切塊策略的取捨與實測方法見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</p>
 </blockquote>
+<p><strong>附註｜recall@K：</strong> 取回 Top-K 個 chunk 後，「真正相關的 chunk」有多少比例被撈進這 K 個裡。例如某題有 2 個相關 chunk，K=5 撈到其中 1 個，recall@5 就是 50%。</p>
+<p>比較 chunk 大小時，同一批問題換不同切法各跑一次，看哪個 recall@K 高。測試的前提是要有黃金測試集（問題 → 對應的正確 chunk）。</p>
 <h3 id="13-embedding">1.3 嵌入（Embedding）<a class="headerlink" href="#13-embedding" title="Permanent link">¶</a></h3>
 <p>用 Embedding Model 把每個 chunk 轉成向量，語意相近的 chunk 向量距離相近。</p>
 <p><strong>兩條不能違反的規則</strong>：</p>
 <ol>
-<li><strong>查詢與文件必須用同一個 Embedding Model。</strong> 不同模型的向量空間不相通，混用等於在比較兩種不同的座標系。</li>
-<li><strong>換模型就要全量重嵌。</strong> 舊向量與新向量不可混存，這是常態維運成本，選型時就要算進去。</li>
+<li><strong>查詢與文件必須用同一個 Embedding Model。</strong> 不同模型的向量空間並不能共用。</li>
+<li><strong>換模型就要全部重嵌。</strong> 舊向量與新向量不可混存，選模型時就要考慮這塊的成本。</li>
 </ol>
-<p>模型怎麼挑（MTEB 排行榜怎麼用、中文語料看什麼、維度與成本的取捨）見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
+<p>模型的挑選方式見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
 <h3 id="14-vector-database">1.4 向量資料庫（Vector Database）<a class="headerlink" href="#14-vector-database" title="Permanent link">¶</a></h3>
-<p>儲存向量並支援快速近似最近鄰搜尋（ANN）——用一點點準確率換數量級的速度。除了向量本身，還應該把 source、date、authority 等 <strong>metadata</strong> 一起存，查詢時先過濾再比相似度，時效與權限控管都靠它。</p>
-<p>選型（Chroma / FAISS / Qdrant / Pinecone / pgvector / Weaviate / Milvus）、HNSW 與 IVF 的取捨、量化壓縮與生產考量，同樣見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
+<p>儲存向量並支援快速近似最近鄰搜尋（Approximate Nearest Neighbor, ANN）——以少量召回率損失換取數量級的搜尋加速。除向量本身外，也應儲存 source、date、authority 等 <strong>metadata（中繼資料）</strong>，搭配權限欄位進行查詢過濾，以控管資料時效性、來源可信度與存取權限。</p>
+<p><strong>附註｜近似最近鄰搜尋（ANN）：</strong> 給定一個查詢向量，找出資料庫中距離最近的 K 個向量。不同於精確搜尋需逐筆比對，ANN 透過預建索引（如 HNSW 圖、IVF 分群），僅搜尋可能相近的候選向量，犧牲少量召回率（Recall），換取數十至上百倍的搜尋加速，實際效果取決於資料特性與索引參數。</p>
+<p>模型選用、HNSW 與 IVF 的取捨、量化壓縮與生產考量，同樣見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
 <hr>
 <h2 id="retrieval">第二階段：檢索（Retrieval）<a class="headerlink" href="#retrieval" title="Permanent link">¶</a></h2>
 <h3 id="21">2.1 基礎向量檢索<a class="headerlink" href="#21" title="Permanent link">¶</a></h3>
@@ -6070,12 +6073,15 @@
 <li><strong>Dot Product</strong>（向量已正規化時等同 Cosine）</li>
 <li><strong>L2 Distance</strong>（歐氏距離，適合密集向量）</li>
 </ul>
-<p>這就是 naive RAG 的檢索層。它的三個典型弱點，正好對應下面三個補強手法。</p>
+<p><strong>附註｜正規化：</strong> 把向量長度縮放成 1，只保留方向。正規化後，Dot Product 會與 Cosine Similarity 算出的排序相同。</p>
+<p>以上是 naive RAG 的檢索方式。它有三個常見弱點，分別對應下面三種補強手法。</p>
 <h3 id="22-hybrid-search">2.2 混合搜尋（Hybrid Search）<a class="headerlink" href="#22-hybrid-search" title="Permanent link">¶</a></h3>
 <p><strong>弱點</strong>：純向量搜尋擅長語意相近，但會漏掉需要精確字面命中的查詢（產品型號、人名、錯誤碼）。</p>
 <p><strong>補法</strong>：把向量檢索（dense）與關鍵字檢索 BM25（sparse）兩條排名合併，常用 <strong>RRF（Reciprocal Rank Fusion）</strong>。細節與評估方式見 <a href="../rag-advanced-techniques/">RAG 進階系列 §2</a>。</p>
+<p><strong>附註｜BM25：</strong> 一種關鍵字比對的排名方法。查詢裡的詞在某份文件出現越多次、在全部文件中越少見，這份文件的分數越高。</p>
+<p><strong>附註｜RRF：</strong> 把兩份排名合成一份。每個 chunk 在每份排名各得 1/(k+名次) 分（k 常設為 60），加總後重新排序。例如某 chunk 在向量排名第 1、BM25 排名第 3，總分就是 1/61 + 1/63。</p>
 <h3 id="23-query-transformation">2.3 Query Transformation（查詢轉換）<a class="headerlink" href="#23-query-transformation" title="Permanent link">¶</a></h3>
-<p><strong>弱點</strong>：用戶的問法常和文件的用詞對不上。</p>
+<p><strong>弱點</strong>：用戶的問法常和文件的用詞對不上。例如用戶問「怎麼退貨」，文件寫的卻是「商品退換貨流程」。</p>
 <p><strong>補法</strong>：在檢索<strong>之前</strong>改寫或擴展查詢。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/rag/02-query-transformation.png" data-desc-position="bottom"><img alt="Query Transformation 策略" src="../../assets/diagrams/rag/02-query-transformation.png"></a></p>
 <table>
@@ -6092,7 +6098,7 @@
 </tr>
 <tr>
 <td><strong>HyDE</strong></td>
-<td>先讓 LLM 假設一個理想答案，用答案去搜尋——答案的語意空間與文件更接近</td>
+<td>先讓 LLM 寫一段假設的理想答案，再用這段答案去搜尋。因為答案的寫法通常比問題更接近文件</td>
 </tr>
 <tr>
 <td><strong>Step-Back</strong></td>
@@ -6106,14 +6112,15 @@
 </table>
 <p>各手法的適用時機見 <a href="../rag-advanced-techniques/">RAG 進階系列 §4</a>。在 agentic 架構裡，這會進一步變成「檢索失敗 → 改寫 → 重試」的迴圈，見 <a href="../agentic-rag-2026/">Agentic RAG</a>。</p>
 <h3 id="24-re-ranking">2.4 重排序（Re-ranking）<a class="headerlink" href="#24-re-ranking" title="Permanent link">¶</a></h3>
-<p><strong>弱點</strong>：初次 Top-K 撈得夠廣，但順序不夠準。</p>
-<p><strong>補法</strong>：兩階段。先用 hybrid 廣撈候選（追 recall），再用 <strong>Cross-Encoder</strong> 逐一打分重排、截到最終進 context 的小集合（追 precision）。</p>
+<p><strong>弱點</strong>：第一次取回的 Top-K 涵蓋範圍夠廣，但排序不夠準確。</p>
+<p><strong>補法</strong>：兩階段。先用 hybrid 取回較多候選（提高召回率 recall），再用 <strong>Cross-Encoder</strong> 逐一評分並重新排序，只留下少量放進 context（提高精確率 precision）。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>向量搜尋（快）→ Top-20 候選 → Cross-Encoder 重排（慢但準）→ Top-5 → LLM
 </span></code></pre></div>
-<p>Cross-Encoder 比向量內積準，是因為它讓「查詢 + 候選」一起進模型算相關性，而非各自編碼再比距離；代價是慢，所以只用在縮小後的候選集上。Reranker 選型與「別把 recall 殺掉」的調法見 <a href="../rag-advanced-techniques/">RAG 進階系列 §3</a>。</p>
+<p><strong>附註｜Cross-Encoder：</strong> 把查詢與候選 chunk 一起送進模型，直接算出相關分數；向量檢索則是兩邊各自轉成向量，再比較距離。Cross-Encoder 較準確，但每個候選都要重算一次，速度較慢，因此只用在縮小後的候選集。</p>
+<p>Reranker 的選擇，以及如何避免重排反而降低召回率，見 <a href="../rag-advanced-techniques/">RAG 進階系列 §3</a>。</p>
 <hr>
 <h2 id="generation">第三階段：生成（Generation）<a class="headerlink" href="#generation" title="Permanent link">¶</a></h2>
-<p>檢索做得再好，生成端沒約束住，模型照樣可以無視文件亂答。這一階段全系列只有本篇談。</p>
+<p>即使檢索做得很好，若生成端沒有加上限制，模型仍可能忽略文件、自行作答。</p>
 <h3 id="31-prompt">3.1 Prompt 設計<a class="headerlink" href="#31-prompt" title="Permanent link">¶</a></h3>
 <p>將檢索到的 chunks 組合進 Prompt，標準模板：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>你是一個知識問答助理。請根據以下「參考資料」回答用戶問題。
@@ -6133,12 +6140,64 @@
 <li><strong>處理無資訊情境</strong>：讓模型說「不知道」而非幻覺</li>
 <li><strong>可引用來源</strong>：要求模型標注引用的文件編號</li>
 </ul>
-<p>第三點不只是體貼使用者。沒有 citation，當 faithfulness 分數偏低時，你連「它在瞎掰哪一句」都定位不了——見 <a href="../rag-advanced-techniques/">RAG 進階系列 §5</a>。</p>
+<p>引用來源不只方便使用者查證。沒有引用（citation）時，若忠實度（faithfulness）分數偏低，也無法找出是哪一句沒有根據，見 <a href="../rag-advanced-techniques/">RAG 進階系列 §5</a>。</p>
 <h3 id="32-context">3.2 Context 放置位置<a class="headerlink" href="#32-context" title="Permanent link">¶</a></h3>
-<p>研究顯示 LLM 對 Prompt 中間位置的文字注意力最低（Lost in the Middle 現象）。將<strong>最相關的文件放在最前面或最後面</strong>。</p>
-<p>這也是為什麼「檢索少而準」勝過「檢索多而雜」——同樣的道理在 <a href="../context-engineering-in-practice/">Context Engineering 實作篇</a> 有更完整的討論。</p>
+<p>研究顯示，LLM 較容易忽略 Prompt 中段的內容（Lost in the Middle，中段遺失現象）。因此建議將<strong>最相關的文件放在最前面或最後面</strong>。</p>
+<p><strong>附註｜Lost in the Middle：</strong> 例如一次放入 20 份文件，答案所在的文件排在第 1 或第 20 份時，模型答對率較高；排在第 10 份左右時，答對率明顯下降。</p>
+<p>這也是「取回少量但精準的文件」通常比「取回大量但雜亂的文件」效果更好的原因，<a href="../context-engineering-in-practice/">Context Engineering 實作篇</a>有更完整的說明。</p>
 <hr>
-<h2 id="naive-rag">超越 Naive RAG：先診斷，再決定加槓桿還是換架構<a class="headerlink" href="#naive-rag" title="Permanent link">¶</a></h2>
+<h2 id="rag_3">RAG 評估框架<a class="headerlink" href="#rag_3" title="Permanent link">¶</a></h2>
+<p>評估 RAG 系統需要同時衡量<strong>檢索品質</strong>與<strong>生成品質</strong>。沒有評估指標，就無法判斷每次調整是否有效，因此在進入第 4 站的補強之前，應先建立評估。</p>
+<h3 id="ragas">RAGAS 指標<a class="headerlink" href="#ragas" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>評估對象</th>
+<th>含義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Faithfulness</strong></td>
+<td>生成</td>
+<td>答案是否完全基於檢索到的上下文（不幻覺）</td>
+</tr>
+<tr>
+<td><strong>Answer Relevancy</strong></td>
+<td>生成</td>
+<td>答案是否回應了用戶問題</td>
+</tr>
+<tr>
+<td><strong>Context Precision</strong></td>
+<td>檢索</td>
+<td>檢索到的文件有多少是真正相關的（精確度）</td>
+</tr>
+<tr>
+<td><strong>Context Recall</strong></td>
+<td>檢索</td>
+<td>真正相關的文件有多少被成功檢索（召回率）</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ragas</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ragas.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">faithfulness</span><span class="p">,</span> <span class="n">answer_relevancy</span><span class="p">,</span> <span class="n">context_precision</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">results</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">dataset</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="n">faithfulness</span><span class="p">,</span> <span class="n">answer_relevancy</span><span class="p">,</span> <span class="n">context_precision</span><span class="p">],</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="golden-dataset">黃金測試集（Golden Dataset）<a class="headerlink" href="#golden-dataset" title="Permanent link">¶</a></h3>
+<p>自動評估需要事先準備「問題-答案-來源」三元組。方法：</p>
+<ol>
+<li>從文件中讓 LLM 自動生成 Q&amp;A 對（合成測試集）</li>
+<li>人工標注少量高品質測試案例作為核心基準</li>
+</ol>
+<p>範例：問題「年假可以累積幾天？」、答案「最多 10 天」、來源「員工手冊第 3.2 節」。</p>
+<p>生產環境的目標值、指標掉了該往哪查，見 <a href="../agentic-rag-2026/">Agentic RAG</a> 與 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>。</p>
+<hr>
+<h2 id="naive-rag">超越 Naive RAG：先找出問題，再決定補強還是換架構<a class="headerlink" href="#naive-rag" title="Permanent link">¶</a></h2>
 <p>naive RAG 效果不好時，先確認是哪一種不好，再選對應的解法。多數問題出在檢索端：</p>
 <table>
 <thead>
@@ -6154,19 +6213,19 @@
 <td>召回率低</td>
 <td>問題與文件語意差異大</td>
 <td>HyDE、Multi-Query、Hybrid Search</td>
-<td>加槓桿（第 4 站）</td>
+<td>補強（第 4 站）</td>
 </tr>
 <tr>
 <td>精確度低</td>
 <td>Top-K 有雜訊</td>
 <td>Re-ranking</td>
-<td>加槓桿（第 4 站）</td>
+<td>補強（第 4 站）</td>
 </tr>
 <tr>
 <td>答案用了舊資料</td>
 <td>索引過期</td>
 <td>Freshness 維運</td>
-<td>加槓桿（第 4 站）</td>
+<td>補強（第 4 站）</td>
 </tr>
 <tr>
 <td>跨文件推理失敗</td>
@@ -6195,18 +6254,18 @@
 </tbody>
 </table>
 <blockquote>
-<p>值得記住的經驗法則：<strong>「80% 的 RAG 問題是檢索問題，不是生成問題。」</strong> 除錯先從 chunk 相關性分數逐段追，別急著換更大的生成模型。</p>
+<p>常見的經驗是：<strong>多數 RAG 問題出在檢索，而不是生成。</strong> 除錯時建議先逐段檢查 chunk 的相關性分數，而不是急著換更大的生成模型。</p>
 </blockquote>
 <h3 id="self-rag">Self-RAG<a class="headerlink" href="#self-rag" title="Permanent link">¶</a></h3>
 <p>讓 LLM 自己決定：「這個問題需要檢索嗎？檢索到的結果有用嗎？我的回答是否忠實於來源？」</p>
-<p>引入三個特殊 Token：</p>
+<p>做法是讓模型在輸出中加入三種特殊 Token（模型輸出的標記詞）：</p>
 <ul>
 <li><code>[Retrieve]</code>：判斷是否需要檢索</li>
 <li><code>[IsRel]</code>：判斷檢索結果是否相關</li>
 <li><code>[IsSup]</code>：判斷回答是否被來源支持</li>
 </ul>
 <h3 id="corrective-ragcrag">Corrective RAG（CRAG）<a class="headerlink" href="#corrective-ragcrag" title="Permanent link">¶</a></h3>
-<p>加入「反思」步驟：評估檢索到的文件品質。</p>
+<p>在生成前加入一道檢查：先評估檢索到的文件品質，再決定下一步。</p>
 <ul>
 <li>品質高 → 直接生成</li>
 <li>品質低 → 用搜尋引擎補充</li>
@@ -6215,32 +6274,34 @@
 <h3 id="pixelragberkeley-skylab-bair">PixelRAG（Berkeley SkyLab / BAIR）<a class="headerlink" href="#pixelragberkeley-skylab-bair" title="Permanent link">¶</a></h3>
 <p>傳統 RAG 把文件 parse 成文字——這個過程會丟棄表格結構、圖表數值、排版資訊。PixelRAG 的做法完全相反：<strong>不解析，直接截圖</strong>。</p>
 <p><strong>核心流程：</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>文件 / 網頁
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    ↓  pixelshot（Playwright / CDP）
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>截圖 Tiles（圖片分塊）
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    ↓  Qwen3-VL-Embedding（LoRA fine-tuned on screenshot data）
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>視覺向量
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    ↓  FAISS 相似度索引
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    ↓  VLM 讀取截圖回答問題
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>文件 / 網頁
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    ↓  pixelshot（Playwright / CDP）
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>截圖 Tiles（圖片分塊）
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    ↓  Qwen3-VL-Embedding（LoRA fine-tuned on screenshot data）
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>視覺向量
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    ↓  FAISS 相似度索引
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    ↓  VLM 讀取截圖回答問題
 </span></code></pre></div>
 <p>傳統 RAG 碰到「表格第三欄第五行的數值是多少？」這類問題會失敗，因為 HTML parsing 後表格結構已不存在。PixelRAG 保留了整頁的視覺結構，VLM 直接看圖就能找到答案。</p>
+<p><strong>附註｜VLM：</strong> 視覺語言模型（Vision-Language Model），能同時讀懂圖片與文字的模型。例如給它一張財報截圖，它可以回答截圖裡某一格的數字。</p>
 <p><strong>技術細節：</strong></p>
 <ul>
 <li>Embedding 模型：<code>Qwen/Qwen3-VL-Embedding-2B</code>，在 Wikipedia 截圖資料上 LoRA fine-tune</li>
 <li>預建索引：8.28M 筆 Wikipedia 頁面，提供公開 API（<code>api.pixelrag.ai</code>）</li>
 <li>索引大小：FAISS 索引約 217 GB</li>
 </ul>
+<p><strong>附註｜LoRA：</strong> 一種節省資源的微調（fine-tune）方法。只訓練少量新增的參數，原模型大部分權重不動，因此用一般 GPU 也能完成。</p>
 <p><strong>快速試用：</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pixelrag
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># 截圖並搜尋 Wikipedia 預建索引（無需 API key）</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>pixelshot<span class="w"> </span>https://en.wikipedia.org/wiki/Python<span class="w"> </span>--output<span class="w"> </span>./tiles
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://api.pixelrag.ai/search<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"queries": [{"text": "Python 的發明者是誰？"}], "n_docs": 5}'</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pixelrag
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># 截圖並搜尋 Wikipedia 預建索引（無需 API key）</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>pixelshot<span class="w"> </span>https://en.wikipedia.org/wiki/Python<span class="w"> </span>--output<span class="w"> </span>./tiles
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://api.pixelrag.ai/search<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"queries": [{"text": "Python 的發明者是誰？"}], "n_docs": 5}'</span>
 </span></code></pre></div>
-<p><strong>和 GraphRAG 的差異</strong>——兩者都是「換索引標的」，但換的方向不同：</p>
+<p><strong>和 GraphRAG 的差異</strong>：兩者都改變了「索引的對象」，但方向不同：</p>
 <table>
 <thead>
 <tr>
@@ -6274,56 +6335,6 @@
 </table>
 <p>適合：含豐富視覺結構的文件（財報表格、技術規格書、網頁截圖）。GraphRAG 的建圖四階段與成本代價見 <a href="../graphrag-knowledge-graph-retrieval/">GraphRAG 專篇</a>。</p>
 <hr>
-<h2 id="rag_3">RAG 評估框架<a class="headerlink" href="#rag_3" title="Permanent link">¶</a></h2>
-<p>評估 RAG 系統需要同時衡量<strong>檢索品質</strong>與<strong>生成品質</strong>。沒有評估就沒有儀表板，後面所有調優都是盲調——這是進到第 4 站之前的前置條件。</p>
-<h3 id="ragas">RAGAS 指標<a class="headerlink" href="#ragas" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>指標</th>
-<th>評估對象</th>
-<th>含義</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Faithfulness</strong></td>
-<td>生成</td>
-<td>答案是否完全基於檢索到的上下文（不幻覺）</td>
-</tr>
-<tr>
-<td><strong>Answer Relevancy</strong></td>
-<td>生成</td>
-<td>答案是否回應了用戶問題</td>
-</tr>
-<tr>
-<td><strong>Context Precision</strong></td>
-<td>檢索</td>
-<td>檢索到的文件有多少是真正相關的（精確度）</td>
-</tr>
-<tr>
-<td><strong>Context Recall</strong></td>
-<td>檢索</td>
-<td>真正相關的文件有多少被成功檢索（召回率）</td>
-</tr>
-</tbody>
-</table>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ragas</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ragas.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">faithfulness</span><span class="p">,</span> <span class="n">answer_relevancy</span><span class="p">,</span> <span class="n">context_precision</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">results</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">dataset</span><span class="p">,</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="n">faithfulness</span><span class="p">,</span> <span class="n">answer_relevancy</span><span class="p">,</span> <span class="n">context_precision</span><span class="p">],</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span>
-</span></code></pre></div>
-<h3 id="golden-dataset">黃金測試集（Golden Dataset）<a class="headerlink" href="#golden-dataset" title="Permanent link">¶</a></h3>
-<p>自動評估需要事先準備「問題-答案-來源」三元組。方法：</p>
-<ol>
-<li>從文件中讓 LLM 自動生成 Q&amp;A 對（合成測試集）</li>
-<li>人工標注少量高品質測試案例作為核心基準</li>
-</ol>
-<p>生產環境的目標值、指標掉了該往哪查，見 <a href="../agentic-rag-2026/">Agentic RAG</a> 與 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>。</p>
-<hr>
 <h2 id="_3">工具生態與選型<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <h3 id="_4">主流框架比較<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
 <table>
@@ -6346,7 +6357,7 @@
 <td><strong>LlamaIndex</strong></td>
 <td>專注於資料索引與查詢</td>
 <td>RAG 功能最完整</td>
-<td>較 LangChain 小衆</td>
+<td>社群規模比 LangChain 小</td>
 </tr>
 <tr>
 <td><strong>Haystack</strong></td>
@@ -6358,7 +6369,7 @@
 <td><strong>DSPy</strong></td>
 <td>自動最佳化 Prompt</td>
 <td>系統性調優</td>
-<td>概念抽象，新穎</td>
+<td>概念較抽象，生態較新</td>
 </tr>
 </tbody>
 </table>
@@ -6390,15 +6401,15 @@
 </span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="c1"># 5. 查詢</span>
 </span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="n">answer</span> <span class="o">=</span> <span class="n">qa</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="s2">"這份文件的主要結論是什麼？"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>上面的 <code>chunk_size=512, chunk_overlap=50</code> 只是<strong>讓程式跑起來的預設值，不是建議值</strong>——正式使用前務必對自己的語料實測。</p>
+<p>上面的 <code>chunk_size=512, chunk_overlap=50</code> 只是<strong>讓程式跑起來的預設值，不是建議值</strong>，正式使用前應以自己的語料實測（方法見 1.2）。</p>
 <hr>
 <h2 id="_5">下一步<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>這一站建立了骨架。往下走的四個方向：</p>
+<p>本篇介紹了 RAG 的基本流程。接下來可依需求閱讀：</p>
 <ul>
 <li><strong>還沒確定該不該用 RAG</strong> → <a href="../fine-tuning-vs-rag-vs-prompting/">Fine-tuning vs RAG vs Prompting</a>（第 2 站）</li>
 <li><strong>底層選型還沒決定</strong> → <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>（第 3 站）</li>
-<li><strong>跑起來了但效果不好</strong> → <a href="../rag-advanced-techniques/">RAG 進階系列</a>（第 4 站，六個槓桿與落地優先序）</li>
-<li><strong>槓桿加滿仍不夠</strong> → <a href="../agentic-rag-2026/">Agentic RAG</a> 有完整的架構光譜比較（Naive / Advanced / Agentic / GraphRAG / Adaptive），含延遲與成本量級</li>
+<li><strong>跑起來了但效果不好</strong> → <a href="../rag-advanced-techniques/">RAG 進階系列</a>（第 4 站，六種補強手法與導入順序）</li>
+<li><strong>補強手法都用上仍不夠</strong> → <a href="../agentic-rag-2026/">Agentic RAG</a> 有完整的架構光譜比較（Naive / Advanced / Agentic / GraphRAG / Adaptive），含延遲與成本量級</li>
 </ul>
 <p><em>其他相關：<a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a> ｜ <a href="../context-engineering/">Context Engineering</a> ｜ <a href="../ai-agent-harness-engineering/">AI Agent Harness Engineering</a></em></p>
 
@@ -6423,7 +6434,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月29日 05:39:23 UTC">2026年11月29日</span>
   </span>
 
     
