@@ -697,6 +697,30 @@ body[data-md-color-scheme="slate"]::after {
   white-space: nowrap;
 }
 
+/* 附註：<span class="kb-tip" tabindex="0" title="說明">名詞</span>
+   名詞加虛線底；說明由 Material 的 content.tooltips 顯示（滑鼠移上去或點一下）。
+   tabindex 讓手機點一下也能聚焦、跳出說明。 */
+.md-typeset .kb-tip {
+  border-bottom: 1px dashed var(--kb-accent);
+  cursor: help;
+}
+/* 提示框本身：淡藍底＋左側色條，和本文分得開（Material 預設用頁面底色，會混在一起）。 */
+.md-tooltip2__inner,
+[role=tooltip] > .md-tooltip2__inner {
+  background-color: color-mix(in srgb, var(--kb-accent) 14%, var(--kb-ground-2));
+  border: 1px solid color-mix(in srgb, var(--kb-accent) 45%, transparent);
+  border-left: 3px solid var(--kb-accent);
+  border-radius: 6px;
+  color: var(--kb-fg);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.md-typeset .kb-tip:focus-visible {
+  outline: 2px solid var(--kb-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* ── Tag chips ──────────────────────────────────────────────── */
 .md-typeset .md-tag {
   background: var(--kb-ground-2);

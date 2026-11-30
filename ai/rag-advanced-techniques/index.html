@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六個槓桿，把 naive RAG 推向生產級。">
+        <meta name="description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六種加強手法，把 naive RAG 推向生產級。">
       
       
       
@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=1e3d3d5ae3">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=a55f95ee32">
     
       <link rel="stylesheet" href="../../stylesheets/kb-map.css?v=16c835e6a7">
     
@@ -67,7 +67,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness - Shane's Knowledge Base">
-<meta property="og:description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六個槓桿，把 naive RAG 推向生產級。">
+<meta property="og:description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六種加強手法，把 naive RAG 推向生產級。">
 <meta property="og:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/ai/rag-advanced-techniques.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -75,7 +75,7 @@
 <meta property="og:url" content="https://yuhsunwang.github.io/knowledge-base-pages/ai/rag-advanced-techniques/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness - Shane's Knowledge Base">
-<meta property="twitter:description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六個槓桿，把 naive RAG 推向生產級。">
+<meta property="twitter:description" content="RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness 六種加強手法，把 naive RAG 推向生產級。">
 <meta property="twitter:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/ai/rag-advanced-techniques.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -967,7 +967,7 @@
   <a href="#rag-naive-rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先看全貌：進階 RAG 在補 naive RAG 的哪些洞
+        先看全貌：進階 RAG 補強 naive RAG 的哪些弱點
       
     </span>
   </a>
@@ -989,7 +989,7 @@
   <a href="#2-hybrid-search" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Hybrid Search：語意 + 關鍵字，兩條腿走路
+        2. Hybrid Search：結合語意與關鍵字
       
     </span>
   </a>
@@ -1000,7 +1000,7 @@
   <a href="#3-reranking" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Reranking：兩階段，先廣撈再精排
+        3. Reranking：先取多個候選，再精準排序
       
     </span>
   </a>
@@ -1044,7 +1044,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地優先序〔實務〕
+        導入順序
       
     </span>
   </a>
@@ -5213,7 +5213,7 @@
   <a href="#rag-naive-rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先看全貌：進階 RAG 在補 naive RAG 的哪些洞
+        先看全貌：進階 RAG 補強 naive RAG 的哪些弱點
       
     </span>
   </a>
@@ -5235,7 +5235,7 @@
   <a href="#2-hybrid-search" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Hybrid Search：語意 + 關鍵字，兩條腿走路
+        2. Hybrid Search：結合語意與關鍵字
       
     </span>
   </a>
@@ -5246,7 +5246,7 @@
   <a href="#3-reranking" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Reranking：兩階段，先廣撈再精排
+        3. Reranking：先取多個候選，再精準排序
       
     </span>
   </a>
@@ -5290,7 +5290,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地優先序〔實務〕
+        導入順序
       
     </span>
   </a>
@@ -5415,122 +5415,119 @@
 
 <h1 id="rag-chunkinghybrid-searchrerankingquery-rewritingcitation-freshness">RAG 進階系列：Chunking、Hybrid Search、Reranking、Query Rewriting、Citation 與 Freshness<a class="headerlink" href="#rag-chunkinghybrid-searchrerankingquery-rewritingcitation-freshness" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自技術評測與論文（見文末），2026-06-20。這是 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a> 的進階配套：當 naive RAG（切塊→向量檢索→塞給模型）召回不夠、答非所問時，這幾個槓桿是把它推到生產級的關鍵。</p>
-<p><strong>實證標記</strong>：〔研究〕= 出自論文或技術評測；〔實務〕= 業界慣例或本人整理。預設 under-claim，量化數字標明出處與前提。</p>
-<p><strong>系列位置</strong>：RAG 系列<strong>第 4 站</strong>（把 naive 推到生產級）。上一站 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a> 是檢索底層；這六個槓桿都加滿仍不夠，才進第 5 站考慮換架構（<a href="../graphrag-knowledge-graph-retrieval/">GraphRAG</a> 或 <a href="../agentic-rag-2026/">Agentic RAG</a>）。</p>
+<p>當 <span class="kb-tip" tabindex="0" title="最基本的 RAG 流程：切塊 → 向量檢索 → 放進 Prompt。">naive RAG</span> 召回不夠、答非所問時，可以用這幾種補強手法，把它改善到可上線的程度。</p>
 </blockquote>
-<h2 id="rag-naive-rag">先看全貌：進階 RAG 在補 naive RAG 的哪些洞<a class="headerlink" href="#rag-naive-rag" title="Permanent link">¶</a></h2>
+<h2 id="rag-naive-rag">先看全貌：進階 RAG 補強 naive RAG 的哪些弱點<a class="headerlink" href="#rag-naive-rag" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>槓桿</th>
-<th>補哪個洞</th>
+<th>補強手法</th>
+<th>解決的問題</th>
 <th>改善的指標</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Chunking</strong></td>
-<td>切太大稀釋、切太小失脈絡</td>
-<td>recall + 下游精度</td>
+<td>切太大會稀釋訊號，切太小會失去上下文</td>
+<td>召回率（recall）＋回答準確度</td>
 </tr>
 <tr>
 <td><strong>Hybrid Search</strong></td>
 <td>純向量漏掉精確關鍵字</td>
-<td>recall</td>
+<td>召回率（recall）</td>
 </tr>
 <tr>
 <td><strong>Reranking</strong></td>
 <td>檢索回來的順序不夠準</td>
-<td>precision</td>
+<td>精確率（precision）</td>
 </tr>
 <tr>
 <td><strong>Query Rewriting</strong></td>
 <td>使用者問法和文件用詞對不上</td>
-<td>recall</td>
+<td>召回率（recall）</td>
 </tr>
 <tr>
 <td><strong>Citation</strong></td>
 <td>答案無法溯源、難查幻覺</td>
-<td>可信度/可驗證性</td>
+<td>可信度、可驗證性</td>
 </tr>
 <tr>
 <td><strong>Freshness</strong></td>
 <td>索引過期、回答用舊資料</td>
-<td>正確性/時效</td>
+<td>正確性、時效性</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔研究〕一個值得記住的整體量級：在不換 LLM 的前提下，<strong>hybrid retrieval + reranking + query rewriting 一起上，回答準確度可提升約 18–30 個百分點</strong>。這說明「<strong>檢索端</strong>」往往比「換更強的生成模型」更划算。當「方向證據」看，實際幅度視語料而定。</p>
+<p>在不換 LLM 的前提下，<strong>hybrid retrieval + reranking + query rewriting 一起上，可以明顯提升回答準確度</strong>。這說明「<strong>檢索端</strong>」往往比「換更強的生成模型」更划算。</p>
 </blockquote>
 <h2 id="1-chunking">1. Chunking：切塊決定上限<a class="headerlink" href="#1-chunking" title="Permanent link">¶</a></h2>
-<p>切塊是 RAG 的地基——<strong>切壞了，後面再強都救不回</strong>。核心張力是「大小」：〔研究〕</p>
+<p>切塊是 RAG 的基礎：<strong>切塊做不好，後面的步驟再強也很難補救</strong>。其中最關鍵的是大小：</p>
 <ul>
-<li><strong>切太大</strong> → 一塊塞太多主題，稀釋了 BM25 與向量的訊號，reranker 也難判斷。</li>
-<li><strong>切太小</strong> → 失去上下文，reranker 看不懂、答案拼不起來。</li>
-<li><strong>Heading-aware（依標題/結構切）</strong> 通常比固定字數硬切好：尊重文件原本的語意邊界。〔研究〕</li>
+<li><strong>切太大</strong> → 一塊包含太多主題，BM25 與向量的檢索訊號都會被稀釋，reranker（重排序模型）也難判斷。</li>
+<li><strong>切太小</strong> → 失去上下文，reranker 難以判斷相關性，答案也拼不完整。</li>
+<li><strong>Heading-aware（依標題/結構切）</strong> 通常比固定字數硬切好：尊重文件原本的語意邊界。</li>
 </ul>
 <blockquote>
-<p>〔實務〕沒有萬用 chunk 大小。要對<strong>你自己的語料</strong>實測（不同大小 × 不同 embedding model），用 recall@K 挑，而不是抄別人的數字。</p>
+<p>實務上並沒有適用所有情況的 chunk 大小。應以<strong>你自己的語料</strong>實測（不同大小 × 不同 embedding 模型），再依 recall@K 選擇。</p>
 </blockquote>
-<h2 id="2-hybrid-search">2. Hybrid Search：語意 + 關鍵字，兩條腿走路<a class="headerlink" href="#2-hybrid-search" title="Permanent link">¶</a></h2>
-<p>純向量檢索擅長「語意相近」，但會<strong>漏掉需要精確字面命中的查詢</strong>（產品型號、人名、錯誤碼）。<strong>Hybrid search</strong> 把兩者合併：〔研究〕</p>
+<h2 id="2-hybrid-search">2. Hybrid Search：結合語意與關鍵字<a class="headerlink" href="#2-hybrid-search" title="Permanent link">¶</a></h2>
+<p>純向量檢索擅長「語意相近」，但會<strong>漏掉需要精確字面命中的查詢</strong>（產品型號、人名、錯誤碼）。<strong>Hybrid search</strong> 把兩者合併：</p>
 <ul>
 <li><strong>Dense（向量）</strong>：抓語意相似。</li>
 <li><strong>Sparse（BM25）</strong>：抓精確關鍵字。</li>
-<li><strong>融合</strong>：常用 <strong>Reciprocal Rank Fusion（RRF）</strong> 把兩條排名加權合併，兼顧字面命中與語意匹配。〔研究〕</li>
+<li><strong>融合</strong>：常用 <strong>Reciprocal Rank Fusion（RRF）</strong> 把兩份排名合併成一份，同時兼顧關鍵字命中與語意相近。</li>
 </ul>
 <blockquote>
-<p>〔研究〕Hybrid 在 chunk <strong>heading-aware、大小適中</strong>時效果最好（太大會同時稀釋 BM25 與 dense）。評估時分別追 BM25-only / dense-only / fused 的 recall@K，看融合有沒有真的補到單一管道的漏。</p>
+<p>Hybrid 在 chunk <strong>heading-aware、大小適中</strong>時效果最好（chunk 太大會同時稀釋 BM25 與向量的訊號）。評估時分別計算「只用 BM25」、「只用向量」、「合併後」三種的 recall@K，確認合併後是否真的找回單一方法漏掉的內容。</p>
 </blockquote>
-<h2 id="3-reranking">3. Reranking：兩階段，先廣撈再精排<a class="headerlink" href="#3-reranking" title="Permanent link">¶</a></h2>
-<p>檢索與精排是兩種不同取捨。標準做法是<strong>兩階段</strong>：〔研究〕</p>
+<h2 id="3-reranking">3. Reranking：先取多個候選，再精準排序<a class="headerlink" href="#3-reranking" title="Permanent link">¶</a></h2>
+<p>檢索與精排是兩種不同取捨。標準做法是<strong>兩階段</strong>：</p>
 <ol>
-<li><strong>第一階段（廣召回）</strong>：用 hybrid 撈一個<strong>較大的候選集</strong>（追 recall，寧可多撈）。</li>
-<li><strong>第二階段（精排）</strong>：用 <strong>cross-encoder reranker</strong> 對候選逐一打分、重排，截到最終要進 context 的小集合（追 precision）。</li>
+<li><strong>第一階段（Recall）</strong>：用 hybrid 撈一個<strong>較大的候選集</strong>（目標是提高召回率，寧可多取）。</li>
+<li><strong>第二階段（Precision）</strong>：用 <strong>cross-encoder reranker</strong> 對候選逐一評分並重新排序，只留下少量放進 context（目標是提高精確率）。</li>
 </ol>
-<p>cross-encoder 比向量內積準，因為它讓「查詢 + 候選」一起進模型算相關性，而非各自編碼再比距離；代價是慢，所以只用在「縮小後的候選集」上。〔研究〕</p>
 <blockquote>
-<p>〔實務〕調 reranker 主要看 <strong>context precision</strong>，並調「給 reranker 幾個候選」。目標是 <strong>hybrid 把 recall 拉起來、rerank 把 precision 拉起來，但別把 recall 殺掉</strong>。</p>
+<p>實務上調整 reranker 時主要看 <strong>context precision</strong>，並調整送進 reranker 的候選數量。目標是 <strong>用 hybrid 提高召回率、用 rerank 提高精確率，同時避免召回率明顯下降</strong>。</p>
 </blockquote>
 <h2 id="4-query-rewriting">4. Query Rewriting：先把問題問對<a class="headerlink" href="#4-query-rewriting" title="Permanent link">¶</a></h2>
-<p>使用者的原始問法常和文件用詞對不上。在檢索<strong>之前</strong>改寫/擴展查詢，能顯著補 recall：〔研究〕</p>
+<p>使用者的原始問法常和文件用詞對不上。例如使用者問「怎麼退貨」，文件寫的是「商品退換貨流程」。在檢索<strong>之前</strong>改寫或擴展查詢，可以明顯提高召回率：</p>
 <ul>
-<li><strong>Query Expansion</strong>：補同義詞、相關詞、拆解多意圖。</li>
-<li><strong>HyDE（Hypothetical Document Embeddings）</strong>：先讓 LLM 生一個「假設的理想答案/文件」，用它的向量去檢索，橋接「問題」與「文件」的措辭落差。〔研究〕</li>
+<li><strong>Query Expansion</strong>：補上同義詞與相關詞，或把包含多個問題的查詢拆開。</li>
+<li><strong>假設文件嵌入（Hypothetical Document Embeddings, HyDE）</strong>：先讓 LLM 寫一段假設的理想答案，再用這段答案的向量去檢索。因為答案的寫法通常比問題更接近文件。</li>
 </ul>
-<p>這在 agentic RAG 裡會進一步變成「<strong>檢索失敗 → 改寫 → 重試</strong>」的迴圈，見 <a href="../agentic-rag-2026/">Agentic RAG（2026）</a>。</p>
+<p>在 Agentic RAG 架構中，這會進一步變成「<strong>檢索失敗 → 改寫 → 重試</strong>」的迴圈，見 <a href="../agentic-rag-2026/">Agentic RAG（2026）</a>。</p>
 <h2 id="5-citation-attribution">5. Citation / Attribution：讓答案可溯源<a class="headerlink" href="#5-citation-attribution" title="Permanent link">¶</a></h2>
-<p>生產級 RAG 不只要對，還要<strong>能查</strong>。讓答案綁定來源，有兩個好處：使用者可驗證、你可抓幻覺。〔研究〕</p>
+<p>可上線的 RAG 不只要答對，還要<strong>能查證</strong>。讓答案附上來源有兩個好處：使用者可以自行驗證，開發者也能找出幻覺。</p>
 <ul>
-<li>prompt 層：給帶 ID 的片段，並指示「<strong>只根據來源回答、引用來源 ID</strong>」。〔研究〕</li>
-<li>評估層：用 attribution / grounding 指標衡量「答案是否真的有來源支撐」，與 faithfulness 呼應（見 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>）。</li>
-<li>〔實務〕引用不是裝飾：沒有 citation，faithfulness 低時你連「它在瞎掰哪一句」都難定位。</li>
+<li>Prompt 層：提供帶編號的文件片段，並指示模型「<strong>只根據來源回答、引用來源 ID</strong>」。</li>
+<li>評估層：用歸因（attribution）或依據（grounding）指標，衡量答案是否真的有來源支撐，概念與忠實度（faithfulness）相近（見 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>）。</li>
+<li>實務上，沒有引用時，若忠實度分數偏低，也很難找出是哪一句沒有根據。</li>
 </ul>
 <h2 id="6-freshness">6. Freshness：索引會過期<a class="headerlink" href="#6-freshness" title="Permanent link">¶</a></h2>
-<p>RAG 的正確性會隨<strong>索引腐化</strong>而衰退——文件更新了、索引沒跟上，模型就用舊資料答題。把時效當成一個要維運的工程問題：〔研究〕</p>
+<p>RAG 的正確性會隨<strong>索引過期</strong>而下降：當文件更新了，索引卻沒跟上，模型就會用舊資料回答。因此需要把時效當成持續維護的工程問題：</p>
 <ul>
-<li><strong>Freshness window / 定期 re-embed</strong>：對更新的文件 re-embed delta，定期做索引清理。〔研究〕</li>
-<li><strong>Metadata 前置</strong>：在索引存 source、date、authority、region、PII flag 等屬性，查詢時依時效/合規/信任過濾。〔研究〕</li>
-<li><strong>指示偏好新來源</strong>：在 metadata 標 freshness、提示 LLM 優先採用較新的來源，可緩解新舊 chunk 互相矛盾。〔研究〕</li>
-<li><strong>把索引時效當指標</strong>：監控「文件更新 → 進索引」的延遲，並給它一個 SLA。〔研究〕</li>
+<li><strong>Freshness window / 定期 re-embed</strong>：只對有更新的文件重新嵌入（re-embed），並定期清理索引。</li>
+<li><strong>Metadata 前置</strong>：在索引存 source、date、authority、region、個資標記（PII flag）等屬性，查詢時依時效、合規與可信度過濾。</li>
+<li><strong>指示偏好新來源</strong>：在 metadata 標 freshness、提示 LLM 優先採用較新的來源，可緩解新舊 chunk 互相矛盾。</li>
+<li><strong>把索引時效當指標</strong>：監控「文件更新 → 進索引」的延遲，並設定服務水準目標（SLA，例如 24 小時內進索引）。</li>
 </ul>
-<h2 id="_1">落地優先序〔實務〕<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="_1">導入順序<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <p>如果你只能逐步加，建議順序：</p>
 <ol>
-<li><strong>先把 chunking 與評估做對</strong>（沒有 recall@K 量測，後面都在盲調）。</li>
-<li><strong>加 hybrid search</strong>（補純向量漏的精確命中）——CP 值通常最高。</li>
-<li><strong>加 reranking</strong>（把 precision 拉起來）。</li>
-<li><strong>加 query rewriting / HyDE</strong>（再補 recall）。</li>
-<li><strong>補 citation 與 freshness 維運</strong>（上生產的門檻，不是加分項）。</li>
+<li><strong>先把 chunking 與評估做對</strong>（沒有 recall@K 評估，就無法判斷後續調整是否有效）。</li>
+<li><strong>加 hybrid search</strong>（找回純向量漏掉的精確關鍵字），通常 CP 值最高。</li>
+<li><strong>加 reranking</strong>（先提高精確率）。</li>
+<li><strong>加 query rewriting / HyDE</strong>（再進一步提高召回率）。</li>
+<li><strong>補 citation 與 freshness 維運</strong>（這是上線的必要條件，不是加分項）。</li>
 </ol>
 <h2 id="_2">延伸閱讀（本站）<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../rag-retrieval-augmented-generation/">RAG 完整指南：原理、架構與實作</a> — 基礎流程</li>
 <li><a href="../agentic-rag-2026/">Agentic RAG（2026）</a> — 把改寫/重試變成自我修正迴圈</li>
 <li><a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a> — RAGAS、faithfulness 與 attribution</li>
-<li><a href="../context-engineering-in-practice/">Context Engineering 實作篇</a> — retrieval 作為 context 槓桿之一</li>
+<li><a href="../context-engineering-in-practice/">Context Engineering 實作篇</a> — 把檢索當成管理 context 的方法之一</li>
 </ul>
 <h2 id="_3">來源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
@@ -5563,7 +5560,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月30日 09:55:42 UTC">2026年11月30日</span>
   </span>
 
     

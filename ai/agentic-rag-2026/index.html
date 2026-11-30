@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=1e3d3d5ae3">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=a55f95ee32">
     
       <link rel="stylesheet" href="../../stylesheets/kb-map.css?v=16c835e6a7">
     
@@ -1045,7 +1045,7 @@
   <a href="#graphrag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GraphRAG 家族（值得記住的名字）
+        GraphRAG 家族
       
     </span>
   </a>
@@ -1078,18 +1078,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        評估（生產品質目標值）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rag_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        學術視角的缺口（RAG 系統綜述）
+        評估
       
     </span>
   </a>
@@ -1098,6 +1087,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        尚未解決的限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5213,7 +5213,7 @@
   <a href="#graphrag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GraphRAG 家族（值得記住的名字）
+        GraphRAG 家族
       
     </span>
   </a>
@@ -5246,18 +5246,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        評估（生產品質目標值）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rag_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        學術視角的缺口（RAG 系統綜述）
+        評估
       
     </span>
   </a>
@@ -5266,6 +5255,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        尚未解決的限制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5378,9 +5378,7 @@
 
 <h1 id="agentic-rag2026">Agentic RAG（2026）：從固定檢索到會規劃、自我修正的檢索迴圈<a class="headerlink" href="#agentic-rag2026" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自外部來源（見文末），2026-06-19，2026-11 複核（架構分類不變，更新 reranker 型號和快取省量）。RAG 已從 2023–2025 的「embed → top-k → 生成」固定管線,進化成會規劃、檢索、批判、改寫、反思的自主迴圈。</p>
-<p><strong>系列位置</strong>：RAG 系列<strong>第 5b 站</strong>（換架構）——Agentic RAG 換的是「<strong>誰決定何時檢索</strong>」（索引不變，改控制流）。同層的另一條路是 <a href="../graphrag-knowledge-graph-retrieval/">GraphRAG</a>，換的是「<strong>索引什麼</strong>」。下面的<strong>架構光譜表是全系列的正式分類</strong>，其他篇提到「naive / advanced / agentic」時都以此為準。起點在 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a>。</p>
-<p>⚠️ 文中的延遲 / 成本 / 精度數字皆引自下列來源的整理,屬該指南的 benchmark 與經驗值,非獨立複現,當「量級參考」看。</p>
+<p>RAG 已從 2023–2025 年「embed → top-k → 生成」的固定流程，發展成能自行規劃、檢索、評估、改寫與反思的迴圈。</p>
 </blockquote>
 <h2 id="rag">RAG 架構光譜<a class="headerlink" href="#rag" title="Permanent link">¶</a></h2>
 <table>
@@ -5389,7 +5387,7 @@
 <th>架構</th>
 <th>流程</th>
 <th>延遲</th>
-<th>每查成本</th>
+<th>每次查詢成本</th>
 <th>適用</th>
 </tr>
 </thead>
@@ -5397,37 +5395,37 @@
 <tr>
 <td><strong>Naive RAG</strong></td>
 <td>query embed → 向量搜尋 → 生成</td>
-<td>100–500ms</td>
-<td>$0.001–0.01</td>
+<td>低</td>
+<td>低</td>
 <td>簡單 QA、FAQ、直接查文件</td>
 </tr>
 <tr>
 <td><strong>Advanced RAG</strong></td>
 <td>query 轉換 → 混合檢索 → 重排 → 合成</td>
-<td>0.5–2s</td>
-<td>$0.005–0.03</td>
+<td>中</td>
+<td>中</td>
 <td>要更準的正式系統</td>
 </tr>
 <tr>
 <td><strong>Agentic RAG</strong></td>
 <td>agent 規劃 → 檢索 → 評估足夠性 → 不足再檢索 → 合成</td>
-<td>2–10s+</td>
-<td>$0.01–0.10（3–10×）</td>
-<td>多跳推理、會自我修正</td>
+<td>最高</td>
+<td>高</td>
+<td><span class="kb-tip" tabindex="0" title="需要串連多份資料才能回答的問題。">多跳推理</span>、需要自我修正</td>
 </tr>
 <tr>
 <td><strong>GraphRAG</strong></td>
 <td>實體抽取 → 知識圖 → 社群偵測 → 圖遍歷</td>
-<td>1–5s</td>
-<td>$0.02–0.15</td>
-<td>跨文件關係 / 主題綜整</td>
+<td>高</td>
+<td>高</td>
+<td>跨文件關係、主題彙整</td>
 </tr>
 <tr>
 <td><strong>Adaptive RAG</strong></td>
-<td>複雜度分類器把 query 路由到對的管線</td>
+<td>先判斷問題難度，再分派到適合的流程</td>
 <td>視情況</td>
-<td>最佳化</td>
-<td>混合負載:簡單走便宜、複雜走 agentic/graph</td>
+<td>依分派結果而定</td>
+<td>問題難度不一：簡單的走便宜流程，複雜的走 Agentic RAG 或 GraphRAG</td>
 </tr>
 </tbody>
 </table>
@@ -5435,68 +5433,43 @@
 <p><em>圖：Naive RAG 的 query embed、向量搜尋、生成，與 Advanced RAG 的 query 轉換、混合檢索、重排、合成。</em></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/agentic-rag/02-adaptive-agentic-graph.png" data-desc-position="bottom"><img alt="Adaptive RAG 路由、Agentic RAG 足夠性檢查與再檢索迴圈，以及 GraphRAG 流程" src="../../assets/diagrams/agentic-rag/02-adaptive-agentic-graph.png"></a></p>
 <p><em>圖：Adaptive RAG 依複雜度路由；Agentic RAG 評估足夠性，不足再檢索，有信心後合成；GraphRAG 經實體抽取、知識圖、社群偵測與圖遍歷。</em></p>
-<p><strong>2026 的浮現最佳實踐 = Adaptive RAG</strong>：用一個 query 分類器,讓簡單問題走便宜管線、複雜問題才動用昂貴的 agentic / graph,平衡成本與品質。</p>
+<p><strong>2026 年逐漸成形的做法是 Adaptive RAG</strong>：用一個問題分類器，讓簡單問題走便宜的流程，複雜問題才使用成本較高的 Agentic RAG 或 GraphRAG，以兼顧成本與品質。</p>
 <h2 id="agentic-rag">Agentic RAG 的本質<a class="headerlink" href="#agentic-rag" title="Permanent link">¶</a></h2>
-<p>把檢索放進一個<strong>自主決策迴圈</strong>:由 LLM agent 主動控制「何時、如何、檢索什麼」,用迭代查詢、多步規劃、自導搜尋,直到對答案有信心才停。常用 <strong>LangGraph</strong>（有狀態、可循環的圖編排:條件分支、持久 checkpoint、可插入 human-in-the-loop）來建模整個流程。</p>
-<h2 id="graphrag">GraphRAG 家族（值得記住的名字）<a class="headerlink" href="#graphrag" title="Permanent link">¶</a></h2>
+<p>把檢索放進一個<strong>自主決策迴圈</strong>：由 LLM agent 主動決定「何時檢索、如何檢索、檢索什麼」，透過多輪查詢與多步規劃反覆搜尋，直到對答案有信心才停止。常用 <strong><span class="kb-tip" tabindex="0" title="一種流程編排工具，支援條件分支、保存中間狀態，也能在流程中加入人工確認。">LangGraph</span></strong> 來實作整個流程。</p>
+<h2 id="graphrag">GraphRAG 家族<a class="headerlink" href="#graphrag" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong><a href="../graphrag-knowledge-graph-retrieval/">GraphRAG（Microsoft）</a></strong>：從語料建實體–關係圖,做社群偵測與全域 / 局部檢索。</li>
-<li><strong>RAPTOR</strong>：遞迴摘要建<strong>階層樹</strong>結構。</li>
-<li><strong>LightRAG</strong>：知識圖 + 向量檢索結合,兼顧 local / global。</li>
-<li><strong>HippoRAG</strong>：模仿海馬迴記憶索引,用 Personalized PageRank 做檢索。</li>
+<li><strong><a href="../graphrag-knowledge-graph-retrieval/">GraphRAG（Microsoft）</a></strong>：從語料建立實體關係圖，再做社群偵測，支援全域與局部檢索。</li>
+<li><strong>RAPTOR</strong>：反覆把段落摘要成更上層的摘要，建立<strong><span class="kb-tip" tabindex="0" title="底層是原文，越往上越概括。">階層樹</span></strong>結構。</li>
+<li><strong>LightRAG</strong>：結合知識圖與向量檢索，兼顧局部（local）與全域（global）問題。</li>
+<li><strong>HippoRAG</strong>：模仿人腦海馬迴的記憶索引方式，用 <span class="kb-tip" tabindex="0" title="從與查詢相關的節點出發，計算圖上各節點重要性的演算法。">Personalized PageRank</span> 做檢索。</li>
 </ul>
 <h2 id="_1">關鍵優化技巧（多數架構通用）<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>這四項不分架構都適用,所以先於「換架構」考慮——完整的落地優先序見 <a href="../rag-advanced-techniques/">RAG 進階系列</a>（第 4 站）,這裡只補上本來源提供的量級數字。</p>
+<p>這四項在各種架構都適用，因此應在考慮換架構之前先做。完整的導入順序見 <a href="../rag-advanced-techniques/">RAG 進階系列</a>（第 4 站）。</p>
 <ul>
-<li><strong>混合檢索（Hybrid）</strong>：dense（語義）+ sparse（BM25）以 RRF 融合。來源稱 recall 可從 BM25 單用的 0.72 升到 0.91，被列為「所有正式系統的正確預設」。</li>
-<li><strong>重排（Reranking）</strong>：用 cross-encoder 重排初步結果,來源稱 +10–25% 精度。注意:很多 reranker 會在 512 token 靜默截斷。選項如 Cohere Rerank 4 / 5、ColBERT v2。（2026-11：Cohere 目前最新是 Rerank 5。在 Pinecone 上，<code>cohere-rerank-3.5</code> 已列為 deprecated，2026-08-31 起請求改由 <code>cohere-rerank-4-fast</code> 處理；Cohere 自己的 API 仍提供 <code>rerank-v3.5</code>。兩代模型給的相關分數不一樣，換模型時寫死的分數門檻要重新調。）</li>
-<li><strong>Query 轉換</strong>：Multi-Query（多種改寫後融合）、HyDE（先生成假設答案再 embed）、Decomposition（拆子問題）。</li>
-<li><strong>Chunking</strong>：來源報告語義切塊的 faithfulness（0.79–0.82）明顯優於固定大小切塊（0.47–0.51）——這個<strong>方向</strong>值得採信。至於該來源給的 200–500 token、10–20% overlap，是它自己語料上的設定,<strong>當起始點試,不要當建議值抄</strong>；chunk 大小必須對你的語料用 recall@K 實測,見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</li>
+<li><strong>混合檢索（Hybrid）</strong>：把向量檢索（dense）與關鍵字檢索（sparse，BM25）用 RRF 合併，可提高 Recall，建議作為正式系統的預設做法。</li>
+<li><strong>重排（Reranking）</strong>：用 cross-encoder 重新排序初步結果，可提高 precision。注意：許多 reranker 只讀前 512 個 token，超過的部分會直接被截掉，而且不會提示。選項如 Cohere Rerank 4 / 5、ColBERT v2。</li>
+<li><strong>Query 轉換</strong>：Multi-Query（改寫成多種問法再合併結果）、HyDE（先寫假設答案，再用它檢索）、Decomposition（把問題拆成子問題）。</li>
+<li><strong>Chunking</strong>：依語意切塊的忠實度（faithfulness）明顯優於固定大小切塊。chunk 大小應以自己的語料用 recall@K 實測，見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</li>
 </ul>
 <h2 id="rag_1">什麼時候<strong>不要</strong>用 RAG<a class="headerlink" href="#rag_1" title="Permanent link">¶</a></h2>
 <ul>
-<li>靜態語料 &lt; 100 頁 → 直接用長 context。</li>
-<li>語料塞得進 context window → 「長 context + prompt caching」（來源稱可省約 90% 成本；2026-11 起部分新模型讀快取只要原價 0.05 倍或更低，見 <a href="../prompt-caching-cost-latency/">Prompt Caching</a>）。</li>
-<li>要改變模型行為 → 該 <a href="../fine-tuning-vs-rag-vs-prompting/">fine-tune,不是 RAG</a>。</li>
-<li>需要全域理解 → 偏好長 context 模型。</li>
+<li>靜態的小型語料 → 直接用長 context。</li>
+<li>語料塞得進 context window → 「長 context + prompt caching」，可大幅節省成本（見 <a href="../prompt-caching-cost-latency/">Prompt Caching</a>）。</li>
+<li>要改變模型的行為（例如語氣、輸出格式）→ 應該 <a href="../fine-tuning-vs-rag-vs-prompting/">fine-tune，而不是 RAG</a>。</li>
+<li>需要理解整份語料的全貌 → 優先考慮長 context 模型。</li>
 </ul>
-<h2 id="_2">評估（生產品質目標值）<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<table>
-<thead>
-<tr>
-<th>指標</th>
-<th>目標</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Faithfulness</td>
-<td>&gt; 0.8</td>
-</tr>
-<tr>
-<td>Answer relevancy</td>
-<td>&gt; 0.8</td>
-</tr>
-<tr>
-<td>Context precision</td>
-<td>&gt; 0.8</td>
-</tr>
-<tr>
-<td>Context recall</td>
-<td>&gt; 0.7</td>
-</tr>
-</tbody>
-</table>
-<p>工具:RAGAS、DeepEval、Langfuse。</p>
+<h2 id="_2">評估<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>主要看四個指標：Faithfulness、Answer relevancy、Context precision、Context recall。定義見 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a>的「RAGAS 指標」。</p>
+<p>工具：RAGAS、DeepEval、Langfuse。</p>
 <blockquote>
-<p>核心經驗法則:<strong>「80% 的 RAG 問題是檢索問題,不是生成問題。」</strong> 除錯先從 chunk 相關性分數逐段追。</p>
+<p>核心經驗法則：<strong>「多數 RAG 問題是檢索問題，不是生成問題。」</strong> 除錯先從 chunk 相關性分數逐段找。</p>
 </blockquote>
-<h2 id="rag_2">學術視角的缺口（RAG 系統綜述）<a class="headerlink" href="#rag_2" title="Permanent link">¶</a></h2>
-<p>仍未解的限制:生成端 context 長度約束、檢索後幻覺仍在、檢索文件與模型訓練知識的<strong>知識衝突</strong>、長文件處理、歸因 / 事實查核、運算效率。未來方向:自適應檢索的 agentic 架構、多模態混合檢索、結構化知識整合、時序 / 知識更新處理。</p>
-<h2 id="_3">參考來源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="_3">尚未解決的限制<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>目前仍未解決的限制：生成端的 context 長度限制、檢索後仍會出現幻覺、檢索文件與模型訓練知識之間的<strong><span class="kb-tip" tabindex="0" title="檢索到的文件和模型訓練時學到的說法不一致，模型不知道該信哪個。">知識衝突</span></strong>、長文件處理、歸因與事實查核、運算效率。未來方向包括：自適應檢索的 Agentic 架構、多模態混合檢索、結構化知識整合，以及時序與知識更新的處理。</p>
+<h2 id="_4">參考來源<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="https://blog.starmorph.com/blog/rag-techniques-compared-best-practices-guide">RAG Techniques Compared: 2026 Practical Guide — Starmorph</a>（架構比較 / 數字主要依據）</li>
-<li><a href="https://arxiv.org/abs/2507.18910">A Systematic Review of RAG Systems (arXiv 2507.18910)</a>（學術綜述:分類與缺口）</li>
+<li><a href="https://blog.starmorph.com/blog/rag-techniques-compared-best-practices-guide">RAG Techniques Compared: 2026 Practical Guide — Starmorph</a>（架構比較）</li>
+<li><a href="https://arxiv.org/abs/2507.18910">A Systematic Review of RAG Systems (arXiv 2507.18910)</a>（學術綜述：分類與缺口）</li>
 <li><a href="https://medium.com/@vinodkrane/next-generation-agentic-rag-with-langgraph-2026-edition-d1c4c068d2b8">Next-Generation Agentic RAG with LangGraph (2026) — Medium</a>（延伸）</li>
 <li><a href="https://arxiv.org/abs/2602.03442">A-RAG: Scaling Agentic RAG via Hierarchical Retrieval (arXiv 2602.03442)</a>（延伸）</li>
 </ul>
@@ -5522,7 +5495,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月30日 09:55:42 UTC">2026年11月30日</span>
   </span>
 
     

@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=1e3d3d5ae3">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=a55f95ee32">
     
       <link rel="stylesheet" href="../../stylesheets/kb-map.css?v=16c835e6a7">
     
@@ -6047,9 +6047,8 @@
 <h3 id="12-chunking">1.2 文件分塊（Chunking）<a class="headerlink" href="#12-chunking" title="Permanent link">¶</a></h3>
 <p>文件通常比 LLM 的 context window 大，必須切分。切塊的關鍵是大小：<strong>切太大</strong>會把多個主題塞進同一塊，稀釋檢索訊號；<strong>切太小</strong>則失去上下文，答案拼不起來。相鄰 chunk 通常保留一段<strong>重疊（overlap）</strong>，避免跨邊界的重要資訊被切斷。</p>
 <blockquote>
-<p><strong>並沒有唯一最適的 chunk 大小。</strong> 大小會取決於你的語料與 embedding 模型，必須用 recall@K 實測。切塊策略的取捨與實測方法見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</p>
+<p><strong>並沒有唯一最適的 chunk 大小。</strong> 大小會取決於你的語料與 embedding 模型，必須用 <span class="kb-tip" tabindex="0" title="取回 Top-K 個 chunk 後，「真正相關的 chunk」有多少比例被撈進這 K 個裡。例如某題有 2 個相關 chunk，K=5 撈到其中 1 個，recall@5 就是 50%。">recall@K</span> 實測。切塊策略的取捨與實測方法見 <a href="../rag-advanced-techniques/">RAG 進階系列 §1</a>。</p>
 </blockquote>
-<p><strong>附註｜recall@K：</strong> 取回 Top-K 個 chunk 後，「真正相關的 chunk」有多少比例被撈進這 K 個裡。例如某題有 2 個相關 chunk，K=5 撈到其中 1 個，recall@5 就是 50%。</p>
 <p>比較 chunk 大小時，同一批問題換不同切法各跑一次，看哪個 recall@K 高。測試的前提是要有黃金測試集（問題 → 對應的正確 chunk）。</p>
 <h3 id="13-embedding">1.3 嵌入（Embedding）<a class="headerlink" href="#13-embedding" title="Permanent link">¶</a></h3>
 <p>用 Embedding Model 把每個 chunk 轉成向量，語意相近的 chunk 向量距離相近。</p>
@@ -6060,8 +6059,7 @@
 </ol>
 <p>模型的挑選方式見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
 <h3 id="14-vector-database">1.4 向量資料庫（Vector Database）<a class="headerlink" href="#14-vector-database" title="Permanent link">¶</a></h3>
-<p>儲存向量並支援快速近似最近鄰搜尋（Approximate Nearest Neighbor, ANN）——以少量召回率損失換取數量級的搜尋加速。除向量本身外，也應儲存 source、date、authority 等 <strong>metadata（中繼資料）</strong>，搭配權限欄位進行查詢過濾，以控管資料時效性、來源可信度與存取權限。</p>
-<p><strong>附註｜近似最近鄰搜尋（ANN）：</strong> 給定一個查詢向量，找出資料庫中距離最近的 K 個向量。不同於精確搜尋需逐筆比對，ANN 透過預建索引（如 HNSW 圖、IVF 分群），僅搜尋可能相近的候選向量，犧牲少量召回率（Recall），換取數十至上百倍的搜尋加速，實際效果取決於資料特性與索引參數。</p>
+<p>儲存向量並支援快速<span class="kb-tip" tabindex="0" title="給定一個查詢向量，找出資料庫中距離最近的 K 個向量。不同於精確搜尋需逐筆比對，ANN 透過預建索引（如 HNSW 圖、IVF 分群），僅搜尋可能相近的候選向量，犧牲少量召回率（Recall），換取數十至上百倍的搜尋加速，實際效果取決於資料特性與索引參數。">近似最近鄰搜尋</span>（Approximate Nearest Neighbor, ANN）——以少量召回率損失換取數量級的搜尋加速。除向量本身外，也應儲存 source、date、authority 等 <strong>metadata（中繼資料）</strong>，搭配權限欄位進行查詢過濾，以控管資料時效性、來源可信度與存取權限。</p>
 <p>模型選用、HNSW 與 IVF 的取捨、量化壓縮與生產考量，同樣見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
 <hr>
 <h2 id="retrieval">第二階段：檢索（Retrieval）<a class="headerlink" href="#retrieval" title="Permanent link">¶</a></h2>
@@ -6070,16 +6068,13 @@
 <p>相似度計算方式：</p>
 <ul>
 <li><strong>Cosine Similarity</strong>（方向相似，最常用）</li>
-<li><strong>Dot Product</strong>（向量已正規化時等同 Cosine）</li>
+<li><strong>Dot Product</strong>（向量已<span class="kb-tip" tabindex="0" title="把向量長度縮放成 1，只保留方向。正規化後，Dot Product 會與 Cosine Similarity 算出的排序相同。">正規化</span>時等同 Cosine）</li>
 <li><strong>L2 Distance</strong>（歐氏距離，適合密集向量）</li>
 </ul>
-<p><strong>附註｜正規化：</strong> 把向量長度縮放成 1，只保留方向。正規化後，Dot Product 會與 Cosine Similarity 算出的排序相同。</p>
 <p>以上是 naive RAG 的檢索方式。它有三個常見弱點，分別對應下面三種補強手法。</p>
 <h3 id="22-hybrid-search">2.2 混合搜尋（Hybrid Search）<a class="headerlink" href="#22-hybrid-search" title="Permanent link">¶</a></h3>
 <p><strong>弱點</strong>：純向量搜尋擅長語意相近，但會漏掉需要精確字面命中的查詢（產品型號、人名、錯誤碼）。</p>
-<p><strong>補法</strong>：把向量檢索（dense）與關鍵字檢索 BM25（sparse）兩條排名合併，常用 <strong>RRF（Reciprocal Rank Fusion）</strong>。細節與評估方式見 <a href="../rag-advanced-techniques/">RAG 進階系列 §2</a>。</p>
-<p><strong>附註｜BM25：</strong> 一種關鍵字比對的排名方法。查詢裡的詞在某份文件出現越多次、在全部文件中越少見，這份文件的分數越高。</p>
-<p><strong>附註｜RRF：</strong> 把兩份排名合成一份。每個 chunk 在每份排名各得 1/(k+名次) 分（k 常設為 60），加總後重新排序。例如某 chunk 在向量排名第 1、BM25 排名第 3，總分就是 1/61 + 1/63。</p>
+<p><strong>補法</strong>：把向量檢索（dense）與關鍵字檢索 <span class="kb-tip" tabindex="0" title="一種關鍵字比對的排名方法。查詢裡的詞在某份文件出現越多次、在全部文件中越少見，這份文件的分數越高。">BM25</span>（sparse）兩條排名合併，常用 <strong><span class="kb-tip" tabindex="0" title="把兩份排名合成一份。每個 chunk 在每份排名各得 1/(k+名次) 分（k 常設為 60），加總後重新排序。例如某 chunk 在向量排名第 1、BM25 排名第 3，總分就是 1/61 + 1/63。">RRF</span>（Reciprocal Rank Fusion）</strong>。細節與評估方式見 <a href="../rag-advanced-techniques/">RAG 進階系列 §2</a>。</p>
 <h3 id="23-query-transformation">2.3 Query Transformation（查詢轉換）<a class="headerlink" href="#23-query-transformation" title="Permanent link">¶</a></h3>
 <p><strong>弱點</strong>：用戶的問法常和文件的用詞對不上。例如用戶問「怎麼退貨」，文件寫的卻是「商品退換貨流程」。</p>
 <p><strong>補法</strong>：在檢索<strong>之前</strong>改寫或擴展查詢。</p>
@@ -6113,10 +6108,9 @@
 <p>各手法的適用時機見 <a href="../rag-advanced-techniques/">RAG 進階系列 §4</a>。在 agentic 架構裡，這會進一步變成「檢索失敗 → 改寫 → 重試」的迴圈，見 <a href="../agentic-rag-2026/">Agentic RAG</a>。</p>
 <h3 id="24-re-ranking">2.4 重排序（Re-ranking）<a class="headerlink" href="#24-re-ranking" title="Permanent link">¶</a></h3>
 <p><strong>弱點</strong>：第一次取回的 Top-K 涵蓋範圍夠廣，但排序不夠準確。</p>
-<p><strong>補法</strong>：兩階段。先用 hybrid 取回較多候選（提高召回率 recall），再用 <strong>Cross-Encoder</strong> 逐一評分並重新排序，只留下少量放進 context（提高精確率 precision）。</p>
+<p><strong>補法</strong>：兩階段。先用 hybrid 取回較多候選（提高召回率 recall），再用 <strong><span class="kb-tip" tabindex="0" title="把查詢與候選 chunk 一起送進模型，直接算出相關分數；向量檢索則是兩邊各自轉成向量，再比較距離。Cross-Encoder 較準確，但每個候選都要重算一次，速度較慢，因此只用在縮小後的候選集。">Cross-Encoder</span></strong> 逐一評分並重新排序，只留下少量放進 context（提高精確率 precision）。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>向量搜尋（快）→ Top-20 候選 → Cross-Encoder 重排（慢但準）→ Top-5 → LLM
 </span></code></pre></div>
-<p><strong>附註｜Cross-Encoder：</strong> 把查詢與候選 chunk 一起送進模型，直接算出相關分數；向量檢索則是兩邊各自轉成向量，再比較距離。Cross-Encoder 較準確，但每個候選都要重算一次，速度較慢，因此只用在縮小後的候選集。</p>
 <p>Reranker 的選擇，以及如何避免重排反而降低召回率，見 <a href="../rag-advanced-techniques/">RAG 進階系列 §3</a>。</p>
 <hr>
 <h2 id="generation">第三階段：生成（Generation）<a class="headerlink" href="#generation" title="Permanent link">¶</a></h2>
@@ -6142,8 +6136,7 @@
 </ul>
 <p>引用來源不只方便使用者查證。沒有引用（citation）時，若忠實度（faithfulness）分數偏低，也無法找出是哪一句沒有根據，見 <a href="../rag-advanced-techniques/">RAG 進階系列 §5</a>。</p>
 <h3 id="32-context">3.2 Context 放置位置<a class="headerlink" href="#32-context" title="Permanent link">¶</a></h3>
-<p>研究顯示，LLM 較容易忽略 Prompt 中段的內容（Lost in the Middle，中段遺失現象）。因此建議將<strong>最相關的文件放在最前面或最後面</strong>。</p>
-<p><strong>附註｜Lost in the Middle：</strong> 例如一次放入 20 份文件，答案所在的文件排在第 1 或第 20 份時，模型答對率較高；排在第 10 份左右時，答對率明顯下降。</p>
+<p>研究顯示，LLM 較容易忽略 Prompt 中段的內容（<span class="kb-tip" tabindex="0" title="例如一次放入 20 份文件，答案所在的文件排在第 1 或第 20 份時，模型答對率較高；排在第 10 份左右時，答對率明顯下降。">Lost in the Middle</span>，中段遺失現象）。因此建議將<strong>最相關的文件放在最前面或最後面</strong>。</p>
 <p>這也是「取回少量但精準的文件」通常比「取回大量但雜亂的文件」效果更好的原因，<a href="../context-engineering-in-practice/">Context Engineering 實作篇</a>有更完整的說明。</p>
 <hr>
 <h2 id="rag_3">RAG 評估框架<a class="headerlink" href="#rag_3" title="Permanent link">¶</a></h2>
@@ -6282,15 +6275,13 @@
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    ↓  FAISS 相似度索引
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    ↓  VLM 讀取截圖回答問題
 </span></code></pre></div>
-<p>傳統 RAG 碰到「表格第三欄第五行的數值是多少？」這類問題會失敗，因為 HTML parsing 後表格結構已不存在。PixelRAG 保留了整頁的視覺結構，VLM 直接看圖就能找到答案。</p>
-<p><strong>附註｜VLM：</strong> 視覺語言模型（Vision-Language Model），能同時讀懂圖片與文字的模型。例如給它一張財報截圖，它可以回答截圖裡某一格的數字。</p>
+<p>傳統 RAG 碰到「表格第三欄第五行的數值是多少？」這類問題會失敗，因為 HTML parsing 後表格結構已不存在。PixelRAG 保留了整頁的視覺結構，<span class="kb-tip" tabindex="0" title="視覺語言模型（Vision-Language Model），能同時讀懂圖片與文字的模型。例如給它一張財報截圖，它可以回答截圖裡某一格的數字。">VLM</span> 直接看圖就能找到答案。</p>
 <p><strong>技術細節：</strong></p>
 <ul>
-<li>Embedding 模型：<code>Qwen/Qwen3-VL-Embedding-2B</code>，在 Wikipedia 截圖資料上 LoRA fine-tune</li>
+<li>Embedding 模型：<code>Qwen/Qwen3-VL-Embedding-2B</code>，在 Wikipedia 截圖資料上 <span class="kb-tip" tabindex="0" title="一種節省資源的微調（fine-tune）方法。只訓練少量新增的參數，原模型大部分權重不動，因此用一般 GPU 也能完成。">LoRA</span> fine-tune</li>
 <li>預建索引：8.28M 筆 Wikipedia 頁面，提供公開 API（<code>api.pixelrag.ai</code>）</li>
 <li>索引大小：FAISS 索引約 217 GB</li>
 </ul>
-<p><strong>附註｜LoRA：</strong> 一種節省資源的微調（fine-tune）方法。只訓練少量新增的參數，原模型大部分權重不動，因此用一般 GPU 也能完成。</p>
 <p><strong>快速試用：</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span>pixelrag
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
@@ -6434,7 +6425,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月29日 05:39:23 UTC">2026年11月29日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月30日 09:55:42 UTC">2026年11月30日</span>
   </span>
 
     

@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=1e3d3d5ae3">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=a55f95ee32">
     
       <link rel="stylesheet" href="../../stylesheets/kb-map.css?v=16c835e6a7">
     
@@ -911,7 +911,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三者各改什麼
+        三者各自改變什麼
       
     </span>
   </a>
@@ -922,7 +922,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        對應到問題類型〔分析〕
+        對應到問題類型
       
     </span>
   </a>
@@ -933,7 +933,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        成本現實〔分析〕
+        成本比較
       
     </span>
   </a>
@@ -944,7 +944,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        決策流程〔實務〕
+        決策流程
       
     </span>
   </a>
@@ -955,7 +955,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        生產級系統：三者並用，不是三選一〔分析〕
+        正式上線的系統：三者並用，不是三選一
       
     </span>
   </a>
@@ -5180,7 +5180,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三者各改什麼
+        三者各自改變什麼
       
     </span>
   </a>
@@ -5191,7 +5191,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        對應到問題類型〔分析〕
+        對應到問題類型
       
     </span>
   </a>
@@ -5202,7 +5202,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        成本現實〔分析〕
+        成本比較
       
     </span>
   </a>
@@ -5213,7 +5213,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        決策流程〔實務〕
+        決策流程
       
     </span>
   </a>
@@ -5224,7 +5224,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        生產級系統：三者並用，不是三選一〔分析〕
+        正式上線的系統：三者並用，不是三選一
       
     </span>
   </a>
@@ -5356,17 +5356,15 @@
 
 <h1 id="fine-tuning-vs-rag-vs-prompting">Fine-tuning vs RAG vs Prompting：何時用哪個（決策框架）<a class="headerlink" href="#fine-tuning-vs-rag-vs-prompting" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自業界技術分析（見文末），2026-06-20。這三個常被當成「競品」二選一，其實它們改的是<strong>不同的東西</strong>：prompting 改指令、RAG 改「模型當下知道什麼」、fine-tuning 改「模型怎麼行為」。本頁給一個能落地的決策框架。</p>
-<p><strong>實證標記</strong>：〔分析〕= 出自業界技術分析；〔實務〕= 業界慣例或本人整理。預設 under-claim；成本數字依來源/規模差異大，當量級參考。</p>
-<p><strong>系列位置</strong>：RAG 系列<strong>第 2 站</strong>——知道 RAG 是什麼之後，先問「該不該用」。上一站 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a> 建立骨架，也有完整的五站閱讀路徑；若結論是要用 RAG，下一站是 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>。</p>
+<p>這三種方法常被當成只能擇一的選項，其實它們改變的是<strong>不同的東西</strong>：prompting 改變指令，RAG 改變「模型當下知道什麼」，fine-tuning 改變「模型的行為」。本頁提供一個可以實際使用的決策框架。</p>
 </blockquote>
-<h2 id="_1">三者各改什麼<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="_1">三者各自改變什麼<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>方法</th>
 <th>改變什麼</th>
-<th>權重</th>
+<th>模型權重</th>
 <th>成本量級</th>
 <th>迭代速度</th>
 </tr>
@@ -5396,9 +5394,9 @@
 </tbody>
 </table>
 <blockquote>
-<p>〔分析〕一句話分工：<strong>把「易變的知識」放 retrieval，把「穩定的行為」放 fine-tuning，把「格式/語氣/護欄」放 prompting</strong>——別逼一個工具做兩種工作。</p>
+<p>簡單的分工原則：<strong>會變動的知識交給檢索（RAG），穩定的行為交給 fine-tuning，格式、語氣與護欄交給 prompting</strong>。一種方法最好只負責一種工作。</p>
 </blockquote>
-<h2 id="_2">對應到問題類型〔分析〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="_2">對應到問題類型<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5412,40 +5410,44 @@
 <td><strong>Prompting</strong></td>
 </tr>
 <tr>
-<td>要引用內部文件、產品規格、公司政策、即時/專有資料、要 citation</td>
+<td>要引用內部文件、產品規格、公司政策、即時或專有資料，或需要附上來源</td>
 <td><strong>RAG</strong>（模型能推理但記不住你的整個知識庫）</td>
 </tr>
 <tr>
-<td>要可靠產出特定風格、特定推理模式、或用越來越複雜的 prompt 也搞不定的專業情境</td>
+<td>要穩定產出特定風格或推理方式，或 prompt 已經很複雜仍無法處理的專業情境</td>
 <td><strong>Fine-tuning</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>反面準則</strong>：〔分析〕
-- <strong>只是要餵脈絡 → 不要 fine-tune</strong>（那是 RAG 的活）。
-- 知識會變動 → 不要 fine-tune（一變就得重訓）；放 retrieval。</p>
-<h2 id="_3">成本現實〔分析〕<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p><strong>不適合的情況</strong></p>
+<ul>
+<li><strong>只是要提供背景資料 → 不需要 fine-tune</strong>（這是 RAG 的工作）。</li>
+<li>知識會變動 → 不適合 fine-tune（知識一變就要重新訓練），應交給檢索。</li>
+</ul>
+<h2 id="_3">成本比較<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Prompting</strong>：近乎零。</li>
-<li><strong>RAG</strong>：要 embedding、向量庫、檢索維運；量級常見每月數十到上千美元（見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>）。</li>
-<li><strong>Fine-tuning</strong>：大模型全量微調可達數萬～數十萬美元/訓練週期；LoRA/QLoRA 能大幅降低，但<strong>每次領域資料變動需要行為對齊時就得重跑</strong>，且常伴隨更高的推論成本。</li>
+<li><strong>RAG</strong>：需要 embedding、向量資料庫與檢索的維護；屬於中等的持續支出（見 <a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a>）。</li>
+<li><strong>Fine-tuning</strong>：大模型的<span class="kb-tip" tabindex="0" title="更新模型所有權重的微調。">全量微調</span>成本最高；<span class="kb-tip" tabindex="0" title="只訓練少量新增參數的微調方法，原模型大部分權重不動。">LoRA 或 QLoRA</span> 能大幅降低成本，但<strong>領域資料變動而需要調整行為時，就要重新訓練</strong>，且常伴隨更高的推論成本。</li>
 </ul>
-<h2 id="_4">決策流程〔實務〕<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_4">決策流程<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/llm-adaptation/01-prompting-rag-fine-tuning.png" data-desc-position="bottom"><img alt="Prompting、RAG 與 Fine-tuning 決策流程" src="../../assets/diagrams/llm-adaptation/01-prompting-rag-fine-tuning.png"></a></p>
 <p><em>圖：先 Prompting；需要外部知識時加 RAG；仍不夠且 prompt 已過於複雜時，才考慮 Fine-tuning。</em></p>
 <blockquote>
-<p>〔分析〕<strong>拿不準時，從 RAG 開始</strong>：迭代快、好除錯，行為基線先用 prompting 塑形，同時評估 fine-tuning 是否真的多帶來足夠價值來justify成本。</p>
+<p><strong>不確定時，建議從 RAG 開始</strong>：調整快、容易除錯。模型的基本行為先用 prompting 設定，同時評估 fine-tuning 帶來的效果是否值得它的成本。</p>
 </blockquote>
-<h2 id="_5">生產級系統：三者並用，不是三選一〔分析〕<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>最好的生產系統通常<strong>三者組合</strong>：
-- <strong>Prompting</strong> 管行為：輸出格式、語氣、護欄、任務指令、安全邊界。
-- <strong>RAG</strong> 管知識：當前文件、專有資料、citation、權限控管的檢索。
-- <strong>Fine-tuning</strong> 管領域特化：術語、推理模式、專業分析框架。</p>
+<h2 id="_5">正式上線的系統：三者並用，不是三選一<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>效果好的正式系統通常會<strong>三者組合</strong>：</p>
+<ul>
+<li><strong>Prompting</strong> 負責行為：輸出格式、語氣、護欄、任務指令、安全限制。</li>
+<li><strong>RAG</strong> 負責知識：最新文件、專有資料、引用來源（citation）、依權限過濾的檢索。</li>
+<li><strong>Fine-tuning</strong> 負責領域專精：術語、推理方式、專業分析框架。</li>
+</ul>
 <h2 id="_6">延伸閱讀（本站）<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a> — RAG 的原理與架構</li>
 <li><a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a> — 從 prompting 起步</li>
-<li><a href="../context-engineering/">Context Engineering：超越 Prompt Engineering</a> — 把脈絡工程化</li>
+<li><a href="../context-engineering/">Context Engineering：超越 Prompt Engineering</a> — 系統化地管理提供給模型的資料</li>
 <li><a href="../embeddings-and-vector-databases/">Embeddings 與向量資料庫實務</a> — RAG 的基礎設施成本</li>
 </ul>
 <h2 id="_7">來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
@@ -5478,7 +5480,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月30日 09:55:42 UTC">2026年11月30日</span>
   </span>
 
     

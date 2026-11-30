@@ -50,7 +50,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/extra.css?v=1e3d3d5ae3">
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=a55f95ee32">
     
       <link rel="stylesheet" href="../../stylesheets/kb-map.css?v=16c835e6a7">
     
@@ -1006,7 +1006,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        建圖到檢索的四階段〔研究〕
+        建圖到檢索的四階段
       
     </span>
   </a>
@@ -1028,7 +1028,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        代價：別忽略前處理與推論成本
+        代價：前處理與查詢的成本
       
     </span>
   </a>
@@ -1039,7 +1039,7 @@
   <a href="#graphrag-vs-rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼選：GraphRAG vs 一般 RAG〔實務〕
+        怎麼選：GraphRAG vs 一般 RAG
       
     </span>
   </a>
@@ -5191,7 +5191,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        建圖到檢索的四階段〔研究〕
+        建圖到檢索的四階段
       
     </span>
   </a>
@@ -5213,7 +5213,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        代價：別忽略前處理與推論成本
+        代價：前處理與查詢的成本
       
     </span>
   </a>
@@ -5224,7 +5224,7 @@
   <a href="#graphrag-vs-rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼選：GraphRAG vs 一般 RAG〔實務〕
+        怎麼選：GraphRAG vs 一般 RAG
       
     </span>
   </a>
@@ -5349,13 +5349,12 @@
 
 <h1 id="graphrag">GraphRAG：用知識圖譜做檢索——適合什麼、代價是什麼<a class="headerlink" href="#graphrag" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自論文與技術文件（見文末），2026-06-20。一般 RAG 把文件切塊、各自向量檢索，<strong>看不到跨文件的關聯與全局結構</strong>。GraphRAG 改成先把語料建成知識圖譜再檢索，擅長「需要連點、需要全局摘要」的問題——但前處理與推論代價不低。</p>
-<p><strong>實證標記</strong>：〔研究〕= 出自論文/技術文件；〔實務〕= 業界慣例或本人整理。預設 under-claim。</p>
-<p><strong>系列位置</strong>：RAG 系列<strong>第 5a 站</strong>（換架構）——GraphRAG 換的是「<strong>索引什麼</strong>」。同層的另一條路是 <a href="../agentic-rag-2026/">Agentic RAG</a>，換的是「<strong>誰決定何時檢索</strong>」，兩者平行不分先後。先確認第 4 站的 <a href="../rag-advanced-techniques/">六個槓桿</a> 已經加過，再考慮付建圖的代價。</p>
+<p>一般 RAG 把文件切塊、各自向量檢索，<strong>看不到跨文件的關聯與全局結構</strong>。GraphRAG 改成先把語料建成知識圖譜再檢索，擅長需要串連多份資料、或需要整體摘要的問題，但前處理與查詢的成本都不低。</p>
+<p>GraphRAG 改變的是「<strong>索引什麼</strong>」。同一層的另一個選擇是 <a href="../agentic-rag-2026/">Agentic RAG</a>，改變的是「<strong>誰決定何時檢索</strong>」。</p>
 </blockquote>
 <h2 id="_1">一句話定義<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p><strong>GraphRAG（Microsoft 提出）用 LLM 把非結構化文字自動建成知識圖譜（實體＋關係），再用圖結構與社群摘要做檢索。</strong> 它補的是 naive RAG 的盲點：<strong>跨文件關聯與全局主題</strong>。〔研究〕</p>
-<h2 id="_2">建圖到檢索的四階段〔研究〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p><strong>GraphRAG（Microsoft 提出）用 LLM 把非結構化文字自動建成<span class="kb-tip" tabindex="0" title="用「節點」表示實體（人、公司、產品等），用「邊」表示它們之間的關係。例如「台積電 → 供應晶片給 → Apple」就是兩個節點加一條邊。">知識圖譜</span>（實體＋關係），再用圖結構與社群摘要做檢索。</strong> 它補強的是 naive RAG 的弱點：<strong>跨文件關聯與全局主題</strong>。</p>
+<h2 id="_2">建圖到檢索的四階段<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5370,22 +5369,22 @@
 </tr>
 <tr>
 <td>2. <strong>社群偵測</strong></td>
-<td>用 <strong>Leiden 演算法</strong>做階層式分群，把圖切成多層「社群」</td>
+<td>用 <strong>Leiden 演算法</strong>做階層式分群，把關係緊密的節點分成多層「社群」</td>
 </tr>
 <tr>
 <td>3. <strong>社群摘要</strong></td>
-<td>把每個社群自動摘要成報告，形成多層的語意脈絡地圖</td>
+<td>把每個社群自動摘要成報告，從細節到整體形成多層摘要</td>
 </tr>
 <tr>
 <td>4. <strong>圖感知檢索</strong></td>
-<td>結合社群層級脈絡 + 動態查詢路由做檢索</td>
+<td>依問題類型選擇查詢方式，再搭配各層社群摘要做檢索</td>
 </tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/graphrag/01-build-to-retrieval.png" data-desc-position="bottom"><img alt="GraphRAG 建圖到檢索四階段與 Local／Global 分流" src="../../assets/diagrams/graphrag/01-build-to-retrieval.png"></a>
 <em>圖：實體/關係抽取、社群偵測、社群摘要到圖感知檢索；Local Search 擴展相關實體的局部鄰域，Global Search 沿社群階層做全局導覽。</em></p>
 <h2 id="local-vs-global">Local vs Global：兩種查詢，對應兩種問題<a class="headerlink" href="#local-vs-global" title="Permanent link">¶</a></h2>
-<p>GraphRAG 透過社群偵測產生<strong>多層階層摘要</strong>，因此能同時支援兩種推理：〔研究〕</p>
+<p>GraphRAG 透過社群偵測產生<strong>多層階層摘要</strong>，因此能同時支援兩種推理：</p>
 <table>
 <thead>
 <tr>
@@ -5397,30 +5396,30 @@
 <tbody>
 <tr>
 <td><strong>Local Search</strong></td>
-<td><strong>特定、實體中心</strong>的問題（「X 和 Y 的關係是？」）</td>
-<td>從相關實體做局部鄰域擴展</td>
+<td><strong>特定、實體中心</strong>的問題（例如「台積電和 Apple 的關係是什麼？」）</td>
+<td>從相關實體出發，往周圍相連的節點擴展</td>
 </tr>
 <tr>
 <td><strong>Global Search</strong></td>
 <td><strong>廣泛、主題式</strong>、跨整個語料的問題（「整份資料的主要趨勢是？」）</td>
-<td>沿社群階層做全局導覽</td>
+<td>從各層社群摘要彙整出整體答案</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔實務〕這就是 GraphRAG 相對 naive RAG 的最大價值：naive 向量檢索擅長「找最相似的塊」，但答不好<strong>「綜觀全局」</strong>與<strong>「多跳連點」</strong>的問題；GraphRAG 的社群摘要與圖遍歷正好補這塊。</p>
+<p>這是 GraphRAG 相對 naive RAG 最大的價值：naive 向量檢索擅長「找最相似的 chunk」，但不擅長回答「綜觀全局」<strong>與</strong>「<span class="kb-tip" tabindex="0" title="答案需要串連多個事實才能得出。例如問「A 公司的客戶中，哪些也是 B 公司的供應商？」，要先找 A 的客戶，再找 B 的供應商，最後比對交集。">多跳推理</span>」的問題；GraphRAG 的社群摘要與圖遍歷正好補強這部分。</p>
 </blockquote>
-<h2 id="_3">代價：別忽略前處理與推論成本<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>GraphRAG 不是免費午餐。2025 的研究點出三個實際代價：〔研究〕</p>
+<h2 id="_3">代價：前處理與查詢的成本<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>GraphRAG 的效果需要付出成本，主要有三個代價：</p>
 <ol>
-<li><strong>前處理貴</strong>：多趟實體/關係抽取 + 社群摘要生成，<strong>token 與算力成本高</strong>。</li>
-<li><strong>推論延遲高</strong>：查詢時要遍歷圖、摘要社群，端到端延遲約為 <strong>2–3 倍</strong>。</li>
-<li><strong>不易擴展</strong>：圖索引與其摘要<strong>隨語料規模超線性成長</strong>。</li>
+<li><strong>前處理成本高</strong>：需要多次抽取實體與關係，再生成社群摘要，<strong>token 與運算資源的消耗都很大</strong>。</li>
+<li><strong>查詢延遲高</strong>：查詢時要在圖上逐步搜尋，並讀取社群摘要，從提問到回答的時間<strong>明顯比一般 RAG 長</strong>。</li>
+<li><strong>不易擴展</strong>：圖索引與其摘要<strong>隨語料規模<span class="kb-tip" tabindex="0" title="語料增為 2 倍，索引成長超過 2 倍。">超線性成長</span></strong>。</li>
 </ol>
 <blockquote>
-<p>〔實務〕含義：GraphRAG 適合<strong>語料相對穩定、問題偏全局/多跳、且值得付前處理成本</strong>的場景（如企業知識庫、研究文獻綜觀）。若問題大多是「查單一事實」、語料又常更新，naive/hybrid RAG 的 CP 值通常更高。</p>
+<p>實務上，GraphRAG 適合<strong>語料相對穩定、問題偏向整體或多跳，且值得負擔前處理成本</strong>的場景（例如企業知識庫、研究文獻回顧）。若問題大多是查詢單一事實，語料又常更新，naive 或 hybrid RAG 通常 CP 值更高。</p>
 </blockquote>
-<h2 id="graphrag-vs-rag">怎麼選：GraphRAG vs 一般 RAG〔實務〕<a class="headerlink" href="#graphrag-vs-rag" title="Permanent link">¶</a></h2>
+<h2 id="graphrag-vs-rag">怎麼選：GraphRAG vs 一般 RAG<a class="headerlink" href="#graphrag-vs-rag" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5430,24 +5429,24 @@
 </thead>
 <tbody>
 <tr>
-<td>問題多為「找特定事實/段落」</td>
+<td>問題多為「找特定事實或段落」</td>
 <td>一般 RAG（hybrid + rerank，見 <a href="../rag-advanced-techniques/">RAG 進階系列</a>）</td>
 </tr>
 <tr>
-<td>問題需要跨文件連點、多跳推理</td>
+<td>問題需要串連多份文件、多跳推理</td>
 <td>GraphRAG（或一般 RAG + 多跳改寫）</td>
 </tr>
 <tr>
-<td>問題需要「綜觀全局/主題摘要」</td>
-<td>GraphRAG 的 global search 是強項</td>
+<td>問題需要「綜觀全局或主題摘要」</td>
+<td>GraphRAG（Global Search 最擅長這類問題）</td>
 </tr>
 <tr>
-<td>語料常更新、要低延遲、預算緊</td>
-<td>一般 RAG（GraphRAG 前處理與超線性索引是負擔）</td>
+<td>語料常更新、需要低延遲、預算有限</td>
+<td>一般 RAG（GraphRAG 的前處理與索引成本太高）</td>
 </tr>
 </tbody>
 </table>
-<p>實務上不必二選一：<strong>先用 hybrid RAG 打底，對確實需要全局/多跳的子問題再疊 GraphRAG</strong>，避免替整個語料付建圖成本。</p>
+<p>實務上不一定要二選一：<strong>先以 hybrid RAG 為基礎，只對確實需要整體或多跳推理的問題再加上 GraphRAG</strong>，避免為整個語料負擔建圖成本。</p>
 <h2 id="_4">延伸閱讀（本站）<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a> — naive RAG 的基礎流程</li>
@@ -5485,7 +5484,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月30日 09:55:42 UTC">2026年11月30日</span>
   </span>
 
     
