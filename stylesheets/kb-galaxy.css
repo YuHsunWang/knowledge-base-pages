@@ -261,10 +261,19 @@ html:has([data-kbgalaxy]) .md-content__inner::before {
 }
 
 .kb-galaxy-node__label {
+  /* Even lines: never one character left alone on the last line. */
+  text-wrap: balance;
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.02em;
+}
+
+/* kb-galaxy.js marks word boundaries (<wbr>); break only there, so a word
+   like 紀律 is never split. A word too long for a line still breaks. */
+.kb-galaxy-node__label--words {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .kb-galaxy[data-level="L0"] .kb-galaxy-node__label {
@@ -333,7 +342,11 @@ html:has([data-kbgalaxy]) .md-content__inner::before {
   transform: scale(1);
 }
 
-.kb-galaxy-node:focus-visible .kb-galaxy-node__note { opacity: 1; }
+/* The first star takes focus when a layer opens; its note waits until the
+   reader actually uses the keyboard, so it does not cover a neighbour. */
+.kb-galaxy[data-keys] .kb-galaxy-node:focus-visible .kb-galaxy-node__note { opacity: 1; }
+.kb-galaxy-node:focus-visible,
+.kb-galaxy-node:hover { z-index: 3; }
 
 @media (hover: hover) and (pointer: fine) {
   .kb-galaxy-node:hover .kb-galaxy-node__note { opacity: 1; }
@@ -371,6 +384,40 @@ html:has([data-kbgalaxy]) .md-content__inner::before {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* kb-galaxy.js picks each caption's side so no constellation line runs
+   through it: below by default, else above, right or left of the star.
+   The note keeps going the same way, out past the caption. Desktop only:
+   phones always put the caption beside the star. */
+@media (min-width: 44.0625rem) {
+  .kb-galaxy-node--above .kb-galaxy-node__caption {
+    top: auto;
+    bottom: calc(100% + 0.35rem);
+    flex-direction: column-reverse;
+  }
+  .kb-galaxy-node--above .kb-galaxy-node__note {
+    top: auto;
+    bottom: calc(100% + 0.2rem);
+  }
+  .kb-galaxy-node--right .kb-galaxy-node__caption,
+  .kb-galaxy-node--left .kb-galaxy-node__caption {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .kb-galaxy-node--right .kb-galaxy-node__caption {
+    left: calc(100% + 0.35rem);
+    align-items: flex-start;
+    text-align: left;
+  }
+  .kb-galaxy-node--left .kb-galaxy-node__caption {
+    left: auto;
+    right: calc(100% + 0.35rem);
+    align-items: flex-end;
+    text-align: right;
+  }
+  .kb-galaxy-node--right .kb-galaxy-node__note { left: 0; transform: none; }
+  .kb-galaxy-node--left .kb-galaxy-node__note { left: auto; right: 0; transform: none; }
 }
 
 /* ── Mobile ──────────────────────────────────────────────────── */

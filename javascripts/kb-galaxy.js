@@ -52,6 +52,24 @@
     return element;
   }
 
+  /* Chinese has no spaces, so a caption would wrap mid-word (紀 / 律). Where
+     the browser can split words, allow breaks only between them. */
+  var wordSegmenter = typeof Intl !== 'undefined' && Intl.Segmenter ?
+    new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  function labelSpan(text) {
+    var element = span('kb-galaxy-node__label');
+    if (!wordSegmenter) {
+      element.textContent = text;
+      return element;
+    }
+    element.classList.add('kb-galaxy-node__label--words');
+    Array.from(wordSegmenter.segment(text)).forEach(function (part, index) {
+      if (index) element.appendChild(document.createElement('wbr'));
+      element.appendChild(document.createTextNode(part.segment));
+    });
+    return element;
+  }
+
   function isCoordinate(value) {
     return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
   }
@@ -253,8 +271,60 @@
      lands in the same place on every visit. A candidate is kept only if
      its caption box clears every caption already placed, which is what
      lets any number of articles share a region without stacking. Works in
-     article-layer pixels and returns fractions of the region box. */
-  function constellationLayout(items, vw, vh, mobile, seed) {
+     article-layer pixels and returns fractions of the region box.
+     On desktop each caption then takes the first side of its star (below,
+     above, right, left) that no line, star or other caption touches; a walk
+     that leaves any caption without such a side is redrawn from a new seed. */
+  var CAPTION_SIDES = ['below', 'above', 'right', 'left'];
+  var NODE_HIT = 22;     /* article stars: --hit floor in placeNode() */
+  var CAPTION_GAP = 6;   /* 0.35rem in .kb-galaxy-node__caption */
+
+  function captionBox(star, size, side) {
+    var reach = NODE_HIT + CAPTION_GAP;
+    if (side === 'below') return [star.x - size.w / 2, star.y + reach, star.x + size.w / 2, star.y + reach + size.h];
+    if (side === 'above') return [star.x - size.w / 2, star.y - reach - size.h, star.x + size.w / 2, star.y - reach];
+    if (side === 'right') return [star.x + reach, star.y - size.h / 2, star.x + reach + size.w, star.y + size.h / 2];
+    return [star.x - reach - size.w, star.y - size.h / 2, star.x - reach, star.y + size.h / 2];
+  }
+
+  /* Liang–Barsky: does segment a→b touch the box at all? */
+  function segmentHitsBox(a, b, box) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var p = [-dx, dx, -dy, dy];
+    var q = [a.x - box[0], box[2] - a.x, a.y - box[1], box[3] - a.y];
+    var t0 = 0;
+    var t1 = 1;
+    for (var i = 0; i < 4; i++) {
+      if (p[i] === 0) {
+        if (q[i] < 0) return false;
+        continue;
+      }
+      var t = q[i] / p[i];
+      if (p[i] < 0) {
+        if (t > t1) return false;
+        t0 = Math.max(t0, t);
+      } else {
+        if (t < t0) return false;
+        t1 = Math.min(t1, t);
+      }
+    }
+    return true;
+  }
+
+  function boxesMeet(a, b, pad) {
+    return a[0] < b[2] + pad && b[0] < a[2] + pad && a[1] < b[3] + pad && b[1] < a[3] + pad;
+  }
+
+  /* Rough caption size for when no DOM is around to measure one. */
+  function estimateCaption(item) {
+    var width = 0;
+    Array.from(item.label).forEach(function (ch) { width += ch.charCodeAt(0) > 0x2e7f ? 14 : 8.5; });
+    var lines = Math.ceil(width / 192);
+    return { w: Math.min(width, 192) + 22, h: (item.step ? 14 : 0) + lines * 18 + 6 };
+  }
+
+  function constellationLayout(items, vw, vh, mobile, seed, sizeCaption) {
     var random = seeded(seed);
     var groups = constellations(items);
     var points = new Array(items.length);
@@ -304,72 +374,156 @@
       return { points: points, groups: groups };
     }
 
-    var total = items.length;
-    var x0 = left;
-    groups.forEach(function (group) {
-      var x1 = x0 + (right - left) * group.members.length / total;
-      var cx = (x0 + x1) / 2;
-      var cy = (top + bottom) / 2;
-      var inside = function (x, y) { return x >= x0 + 60 && x <= x1 - 60 && y >= top && y <= bottom - 50; };
-      var px = x0 + 60 + random() * Math.max(1, (x1 - x0) * 0.4 - 60);
-      var py = top + 20 + random() * (bottom - top) * 0.35;
-      var heading = Math.atan2(cy - py, cx - px);
-      group.members.forEach(function (index, step) {
-        if (step > 0) {
-          if (group.parents[step] !== step - 1) {
-            /* A branch steps off the fork star, not off its sibling. */
-            var fork = points[group.members[group.parents[step]]];
-            px = fork.x * vw;
-            py = fork.y * vh;
-          }
-          var found = false;
-          for (var attempt = 0; attempt < 60 && !found; attempt++) {
-            var turn = heading + (random() - 0.5) * (2.2 + attempt * 0.08);
-            var reach = 170 + random() * 60 + attempt * 2;
-            var nx = px + Math.cos(turn) * reach;
-            var ny = py + Math.sin(turn) * reach * 0.75;
-            /* No near-vertical steps (the line would run down the whole
-               caption) and no step that crosses a line already drawn. */
-            var steep = attempt < 40 && Math.abs(Math.sin(turn)) > 0.9;
-            if (!steep && inside(nx, ny) && clear(nx, ny) && !crosses(px, py, nx, ny)) {
-              segments.push([px, py, nx, ny]);
-              heading = turn;
-              px = nx;
-              py = ny;
-              found = true;
-            }
-          }
-          for (var jump = 0; jump < 300 && !found; jump++) {
-            var jx = x0 + 60 + random() * (x1 - x0 - 120);
-            var jy = top + random() * (bottom - 50 - top);
-            if (clear(jx, jy)) {
-              segments.push([px, py, jx, jy]);
-              px = jx;
-              py = jy;
-              found = true;
-            }
-          }
-          // ponytail: past ~40 articles per region no clear spot is left and stars may crowd; add a page then.
-        }
-        put(index, px, py);
-      });
-      var ys = group.members.map(function (index) { return points[index].y * vh; });
-      var xs = group.members.map(function (index) { return points[index].x * vw; });
-      group.labelAt = {
-        x: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2 / vw,
-        y: (Math.min.apply(null, ys) - 42) / vh
-      };
-      x0 = x1;
+    var sizes = items.map(sizeCaption || estimateCaption);
+    var best = null;
+    for (var attempt = 0; attempt < 80 && !(best && best.misses === 0); attempt++) {
+      var sky = walkSky(attempt ? seeded(seed + attempt * 7919) : random);
+      sky.misses = placeCaptions(sky);
+      if (!best || sky.misses < best.misses) best = sky;
+    }
+    best.stars.forEach(function (star, index) {
+      points[index] = { x: star.x / vw, y: star.y / vh, side: star.side };
     });
-    /* A walk wanders off-centre; re-centre the whole figure so the region
-       caption one layer up sits under the stars rather than beside them. */
-    var xs = points.map(function (p) { return p.x; });
-    var ys = points.map(function (p) { return p.y; });
-    var dx = 0.5 - (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
-    var dy = 0.52 - (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
-    points.forEach(function (p) { p.x += dx; p.y += dy; });
-    groups.forEach(function (group) { group.labelAt.x += dx; group.labelAt.y += dy; });
+    groups.forEach(function (group, g) {
+      group.labelAt = { x: best.labels[g].x / vw, y: best.labels[g].y / vh };
+    });
     return { points: points, groups: groups };
+
+    function placeCaptions(sky) {
+      var lines = [];
+      groups.forEach(function (group) {
+        group.members.forEach(function (index, k) {
+          if (k) lines.push([sky.stars[group.members[group.parents[k]]], sky.stars[index]]);
+        });
+      });
+      var taken = [];
+      groups.forEach(function (group, g) {
+        if (!group.label) return;
+        var half = estimateCaption({ label: group.label }).w / 2 + 8;
+        taken.push([sky.labels[g].x - half, sky.labels[g].y - 11, sky.labels[g].x + half, sky.labels[g].y + 11]);
+      });
+      var misses = 0;
+      sky.stars.forEach(function (star, index) {
+        var pick = null;
+        CAPTION_SIDES.some(function (side) {
+          var box = captionBox(star, sizes[index], side);
+          var hits = (box[0] < 12 || box[2] > vw - 12 || box[1] < 64 || box[3] > vh - 48 ? 1 : 0) +
+            lines.filter(function (line) { return segmentHitsBox(line[0], line[1], box); }).length +
+            taken.filter(function (other) { return boxesMeet(box, other, 4); }).length +
+            sky.stars.filter(function (other) {
+              return other !== star && boxesMeet(box, [other.x, other.y, other.x, other.y], 8);
+            }).length;
+          if (!pick || hits < pick.hits) pick = { side: side, box: box, hits: hits };
+          return hits === 0;
+        });
+        if (pick.hits) misses += 1;
+        star.side = pick.side;
+        taken.push(pick.box);
+      });
+      return misses;
+    }
+
+    function walkSky(random) {
+      var stars = new Array(items.length);
+      var labels = [];
+      var lines = [];
+      placed = [];
+      segments = [];
+      /* Would a line from `from` to (x, y) leave some star, old or new, with
+         no side its caption can take? Then the step is refused. */
+      function boxesIn(x, y, from, index) {
+        var here = { x: x, y: y };
+        var trial = lines.concat([[from, here]]);
+        var all = stars.slice();
+        all[index] = here;
+        return all.every(function (star, k) {
+          return !star || CAPTION_SIDES.some(function (side) {
+            var box = captionBox(star, sizes[k], side);
+            return !trial.some(function (line) { return segmentHitsBox(line[0], line[1], box); });
+          });
+        });
+      }
+      var total = items.length;
+      var x0 = left;
+      groups.forEach(function (group) {
+        var x1 = x0 + (right - left) * group.members.length / total;
+        var cx = (x0 + x1) / 2;
+        var cy = (top + bottom) / 2;
+        var inside = function (x, y) { return x >= x0 + 60 && x <= x1 - 60 && y >= top && y <= bottom - 50; };
+        var px = x0 + 60 + random() * Math.max(1, (x1 - x0) * 0.4 - 60);
+        var py = top + 20 + random() * (bottom - top) * 0.35;
+        var heading = Math.atan2(cy - py, cx - px);
+        group.members.forEach(function (index, step) {
+          if (step > 0) {
+            var fork = stars[group.members[group.parents[step]]];
+            /* A branch steps off the fork star, not off its sibling. */
+            px = fork.x;
+            py = fork.y;
+            var found = false;
+            /* Two or more branches off one star fan out, one above the other. */
+            var kids = group.parents.reduce(function (list, parent, k) {
+              if (k && parent === group.parents[step]) list.push(k);
+              return list;
+            }, []);
+            if (kids.length > 1) {
+              var rank = kids.indexOf(step) - (kids.length - 1) / 2;
+              found = [[200, 180], [-200, 180], [240, 150], [-240, 150]].some(function (spot) {
+                var fx = fork.x + spot[0];
+                var fy = fork.y + rank * spot[1];
+                if (!inside(fx, fy) || !clear(fx, fy) || !boxesIn(fx, fy, fork, index)) return false;
+                segments.push([fork.x, fork.y, fx, fy]);
+                px = fx;
+                py = fy;
+                return true;
+              });
+            }
+            for (var attempt = 0; attempt < 60 && !found; attempt++) {
+              var turn = heading + (random() - 0.5) * (2.2 + attempt * 0.08);
+              var reach = 170 + random() * 60 + attempt * 2;
+              var nx = px + Math.cos(turn) * reach;
+              var ny = py + Math.sin(turn) * reach * 0.75;
+              /* No near-vertical steps (the line would run down the whole
+                 caption) and no step that crosses a line already drawn. */
+              var steep = attempt < 40 && Math.abs(Math.sin(turn)) > 0.9;
+              if (!steep && inside(nx, ny) && clear(nx, ny) && !crosses(px, py, nx, ny) &&
+                  (attempt >= 50 || boxesIn(nx, ny, fork, index))) {
+                segments.push([px, py, nx, ny]);
+                heading = turn;
+                px = nx;
+                py = ny;
+                found = true;
+              }
+            }
+            for (var jump = 0; jump < 300 && !found; jump++) {
+              var jx = x0 + 60 + random() * (x1 - x0 - 120);
+              var jy = top + random() * (bottom - 50 - top);
+              if (clear(jx, jy)) {
+                segments.push([px, py, jx, jy]);
+                px = jx;
+                py = jy;
+                found = true;
+              }
+            }
+            // ponytail: past ~40 articles per region no clear spot is left and stars may crowd; add a page then.
+          }
+          stars[index] = { x: px, y: py };
+          placed.push({ x: px, y: py });
+          if (step > 0) lines.push([stars[group.members[group.parents[step]]], stars[index]]);
+        });
+        var ys = group.members.map(function (index) { return stars[index].y; });
+        var xs = group.members.map(function (index) { return stars[index].x; });
+        labels.push({ x: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, y: Math.min.apply(null, ys) - 42 });
+        x0 = x1;
+      });
+      /* A walk wanders off-centre; re-centre the whole figure so the region
+         caption one layer up sits under the stars rather than beside them. */
+      var xs = stars.map(function (p) { return p.x; });
+      var ys = stars.map(function (p) { return p.y; });
+      var dx = 0.5 * vw - (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+      var dy = 0.52 * vh - (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+      stars.concat(labels).forEach(function (p) { p.x += dx; p.y += dy; });
+      return { stars: stars, labels: labels };
+    }
   }
 
   /* Two-armed spiral dust in the unit disc, tilted and turned per domain so
@@ -401,7 +555,7 @@
     return dust;
   }
 
-  function buildWorld(homeBundle, sections, seedDomain, vw, vh, mobile) {
+  function buildWorld(homeBundle, sections, seedDomain, vw, vh, mobile, sizeCaption) {
     var layout = mobile ? 'mobile' : 'desktop';
     var domains = [];
     function addDomain(key, node, box, bundle) {
@@ -415,7 +569,13 @@
             y: 0.5 + (authored.y - 0.5) * REGION_PULL
           }, REGION_SCALE);
           var items = region.members.map(function (id) { return bundle.itemById[id]; });
-          var sky = constellationLayout(items, vw, vh, mobile, hashString(key + '/' + region.id));
+          var sky = constellationLayout(items, vw, vh, mobile, hashString(key + '/' + region.id), sizeCaption);
+          var parentOf = {};
+          sky.groups.forEach(function (group) {
+            group.members.forEach(function (index, k) {
+              if (k) parentOf[index] = items[group.members[group.parents[k]]].id;
+            });
+          });
           function at(point) {
             return { x: regionBox.x + (point.x - 0.5) * regionBox.w, y: regionBox.y + (point.y - 0.5) * regionBox.h };
           }
@@ -423,7 +583,7 @@
             node: region,
             box: regionBox,
             stars: items.map(function (item, index) {
-              return Object.assign({ item: item }, at(sky.points[index]));
+              return Object.assign({ item: item, side: sky.points[index].side, parent: parentOf[index] || null }, at(sky.points[index]));
             }),
             groups: sky.groups.map(function (group) {
               return { label: group.label, members: group.members, parents: group.parents, labelAt: at(group.labelAt) };
@@ -872,9 +1032,32 @@
       glow: token('--kb-space-glow')
     });
 
+    /* Captions are measured once, off screen, with the real font and the
+       real width limit, so the layout can keep lines out of them. */
+    var captionSizes = {};
+    function sizeCaption(item) {
+      var key = (item.step || '') + '|' + item.label;
+      if (!captionSizes[key]) {
+        var probe = span('kb-galaxy-node__caption');
+        probe.style.visibility = 'hidden';
+        /* the article layer's backing padding, inside the same max-width */
+        probe.style.padding = '0.2rem 0.7rem';
+        if (item.step) probe.appendChild(span('kb-galaxy-node__step', item.step));
+        probe.appendChild(labelSpan(item.label));
+        /* The first layout can run before the sky is attached; the host
+           already is, and the caption styles are not scoped to the sky. */
+        (galaxy.isConnected ? galaxy : host).appendChild(probe);
+        var size = { w: probe.offsetWidth, h: probe.offsetHeight };
+        probe.remove();
+        if (!size.w) return estimateCaption(item);
+        captionSizes[key] = size;
+      }
+      return captionSizes[key];
+    }
+
     function measure() {
       var rect = host.getBoundingClientRect();
-      world = buildWorld(homeBundle, sections, seedDomain, rect.width, rect.height, mobileLayout.matches);
+      world = buildWorld(homeBundle, sections, seedDomain, rect.width, rect.height, mobileLayout.matches, sizeCaption);
     }
 
     function draw() {
@@ -999,6 +1182,8 @@
             href: new URL(item.href, bundle.articleBase).href,
             description: item.note || (item.fresh && item.fresh.label) || '',
             step: item.step,
+            side: star.side,
+            parent: star.parent,
             article: true
           },
           locate: function () {
@@ -1067,9 +1252,12 @@
       var node = item.node;
       var zoomState = nextStateFor(node, state);
       var anchor = document.createElement('a');
-      anchor.className = 'kb-galaxy-node' + (node.article ? ' kb-galaxy-node--article' : '');
+      anchor.className = 'kb-galaxy-node' + (node.article ? ' kb-galaxy-node--article' : '') +
+        (node.side && node.side !== 'below' ? ' kb-galaxy-node--' + node.side : '');
       anchor.href = node.article ? node.href : (zoomState ? stateHash(zoomState) : new URL(node.href, siteBase()).href);
       anchor.dataset.nodeId = node.id;
+      /* The star this one's constellation line runs to; read by the layout test. */
+      if (node.parent) anchor.dataset.parent = node.parent;
       anchor.style.setProperty('--order', String(Math.min(index, 12)));
       anchor.setAttribute('aria-label', node.label +
         (node.count !== undefined ? ', ' + node.count + ' 篇文章' : '') +
@@ -1077,7 +1265,7 @@
       anchor.appendChild(span('kb-galaxy-node__ring'));
       var caption = span('kb-galaxy-node__caption');
       if (node.step) caption.appendChild(span('kb-galaxy-node__step', node.step));
-      caption.appendChild(span('kb-galaxy-node__label', node.label));
+      caption.appendChild(labelSpan(node.label));
       if (node.count !== undefined) caption.appendChild(span('kb-galaxy-node__count', node.count + ' 篇'));
       if (node.description) caption.appendChild(span('kb-galaxy-node__note', node.description));
       anchor.appendChild(caption);
@@ -1277,6 +1465,8 @@
     }
 
     function onKeyDown(event) {
+      /* From here on a focused star shows its note (see kb-galaxy.css). */
+      galaxy.dataset.keys = '';
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       event.preventDefault();
       zoomOut();
