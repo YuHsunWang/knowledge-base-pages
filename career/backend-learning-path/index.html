@@ -3220,6 +3220,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3282,7 +3288,91 @@
   <span class="md-ellipsis">
     
   
-    DA 轉 DS 學習地圖
+    DA 轉 DS 1 · 能力缺口與學習路線圖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../da-to-ds-handbook-part1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DA 轉 DS 2 · 學習手冊（上）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../da-to-ds-handbook-part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DA 轉 DS 3 · 學習手冊（下）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../da-to-ds-practice-and-market/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DA 轉 DS 4 · 實務踩雷與台灣市場
   
 
     
@@ -3312,6 +3402,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -3379,7 +3473,63 @@
   <span class="md-ellipsis">
     
   
-    DA 轉 DE 水管地圖
+    DA 轉 DE 1 · 總覽
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../da-to-de-handbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DA 轉 DE 2 · 學習手冊
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../da-to-de-tools-and-jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DA 轉 DE 3 · 工具選擇與台灣求職
   
 
     
@@ -3407,7 +3557,7 @@
   <span class="md-ellipsis">
     
   
-    零售資料管線排錯手冊
+    DA 轉 DE 4 · 零售資料管線排錯手冊
   
 
     
@@ -3627,7 +3777,18 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        參考與來源
+        延伸閱讀（本站）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料來源
       
     </span>
   </a>
@@ -5212,7 +5373,18 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        參考與來源
+        延伸閱讀（本站）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料來源
       
     </span>
   </a>
@@ -5328,6 +5500,9 @@
 
 
 <h1 id="python">後端工程學習路線：從 Python 到可部署的求職助理<a class="headerlink" href="#python" title="Permanent link">¶</a></h1>
+<blockquote>
+<p>這個系列用一個求職助理專案，把 Python 腳本一路做成有測試、有資料庫、能上線的 HTTPS 服務。</p>
+</blockquote>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <p>一份履歷分析腳本可以算出分數，卻還不能替別人保存履歷、處理重複帳號，或在重啟後留下結果。這套教材用 <strong>AI Job Application Assistant</strong> 把這些缺口逐一補上，適合會 Python 函式與 SQL 查詢、尚未獨立完成後端服務的讀者。</p>
 <p>六章共用同一個專案。先實作可測試的技能比對，再加 HTTP API、資料庫與部署。完成後能透過有 API key 保護的 HTTPS 介面管理使用者資料、履歷、職缺與申請紀錄。比對先用規則完成；LLM、PDF 解析與寄信是後續擴充，教材不把關鍵字命中率稱為模型預測。</p>
@@ -5360,7 +5535,7 @@
 <tr>
 <td>4</td>
 <td><a href="../backend-postgresql-design/">PostgreSQL 設計與整合</a></td>
-<td>五張表、資料完整性約束、migration 與持久化 repository</td>
+<td>五張表、資料完整性約束、<span class="kb-tip" tabindex="0" title="用有版本編號的腳本記錄資料庫結構的每次變更。例如第 2 版新增一個欄位，每個環境照順序執行同一份腳本，資料庫結構就會一致。">migration</span> 與持久化 repository</td>
 </tr>
 <tr>
 <td>5</td>
@@ -5374,11 +5549,11 @@
 </tr>
 </tbody>
 </table>
-<p>標成「新增」的檔案建立一次；標成「替換」的檔案用該章完整版本取代。除非另有說明，指令都在 <strong>另一個教學專案</strong> <code>ai-job-application-assistant/</code> 根目錄執行，不在知識庫裡執行。程式碼區塊上方標示目的檔案時，把完整區塊存到該路徑。</p>
-<p>我建議依序完成，尤其不要從 Docker 開始排查尚未在本機通過測試的 API。已有後端經驗可以跳章，但要先滿足該章的前置成果。</p>
+<p>標成「新增」的檔案建立一次；標成「替換」的檔案用該章完整版本取代。除非另有說明，指令都在 <strong>練習專案</strong> <code>ai-job-application-assistant/</code> 根目錄執行。程式碼區塊上方標示目的檔案時，把完整區塊存到該路徑。</p>
+<p>建議依序完成。尤其應先讓 API 在本機通過測試，再開始處理 Docker。已有後端經驗可以跳章，但要先滿足該章的前置成果。</p>
 <h2 id="_3">完成品會怎麼工作<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/backend-series/overview.png" data-desc-position="bottom"><img alt="完成品架構：用戶端經 Render、FastAPI、服務層、資料存取層到 PostgreSQL，服務層呼叫技能比對並把結果存成 JSONB 快照" src="../../assets/diagrams/backend-series/overview.png"></a></p>
-<p>範例的 <code>users</code> 是操作者管理的求職者資料。<code>APP_API_KEY</code> 是單一操作者的憑證，能存取全部資料；<code>user_id</code> 只是關聯鍵。要開放多人自行登入，必須另做身分驗證與逐筆授權，不能把來自 request body 的 <code>user_id</code> 當成登入身分。練習只使用虛構履歷。</p>
+<p>範例的 <code>users</code> 是操作者管理的求職者資料。<code>APP_API_KEY</code> 是單一操作者的憑證，能存取全部資料；<code>user_id</code> 只是關聯鍵。要開放多人自行登入，需要另做身分驗證與逐筆授權，不應把來自 request body 的 <code>user_id</code> 當成登入身分。練習只使用虛構履歷。</p>
 <table>
 <thead>
 <tr>
@@ -5418,7 +5593,7 @@
 </tbody>
 </table>
 <h2 id="_4">共用名稱與執行環境<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
-<p>專案使用 <code>app/</code> 作為 Python package、<code>app.main:app</code> 作為 ASGI 入口、<code>job_assistant</code> 作為本機資料庫名稱。API 路徑叫 <code>/jobs</code>，SQL table 固定叫 <code>job_descriptions</code>。Docker Compose 的服務名稱固定是 <code>app</code> 與 <code>postgres</code>。</p>
+<p>專案使用 <code>app/</code> 作為 Python package、<code>app.main:app</code> 作為 <span class="kb-tip" tabindex="0" title="Python 網頁程式與伺服器之間的溝通規則。例如 app.main:app 表示伺服器（如 uvicorn）會到 app/main.py 載入名為 app 的物件來處理請求。">ASGI</span> 入口、<code>job_assistant</code> 作為本機資料庫名稱。API 路徑叫 <code>/jobs</code>，SQL table 固定叫 <code>job_descriptions</code>。Docker Compose 的服務名稱固定是 <code>app</code> 與 <code>postgres</code>。</p>
 <table>
 <thead>
 <tr>
@@ -5465,8 +5640,13 @@
 <li>[ ] 在另一個環境以同一份依賴檔和 image 設定啟動，不依賴原電腦的 <code>.venv</code>。</li>
 <li>[ ] 能在 Render 記下實際 deploy commit、執行 smoke test，並解釋程式回復與資料庫回復的差別。</li>
 </ul>
-<h2 id="_6">參考與來源<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
-<p>本系列重整六份 ChatGPT 家教對話：Python 工程化、Git 協作、FastAPI、PostgreSQL、Docker 與部署。對話末尾的追問視為待補內容，未當成已回答的事實；原始檔保留在知識庫外。各章文末列出技術核對來源。</p>
+<h2 id="_6">延伸閱讀（本站）<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../da-to-de-roadmap/">DA 轉 DE 1 · 總覽</a> — 想往資料管線與平台發展</li>
+<li><a href="../da-to-ds-roadmap/">DA 轉 DS 1 · 總覽</a> — 想往模型與實驗發展</li>
+</ul>
+<h2 id="_7">資料來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>各章文末另列該章的技術核對來源。</p>
 <ul>
 <li><a href="https://docs.python.org/3.12/tutorial/venv.html">Python：虛擬環境與套件</a></li>
 <li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI 官方教學</a></li>
@@ -5496,7 +5676,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月22日 08:25:49 UTC">2026年10月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
   </span>
 
     
@@ -5541,7 +5721,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳">
         
           
-          <a href="../data-pipeline-troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 零售資料管線排錯手冊">
+          <a href="../data-pipeline-troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: DA 轉 DE 4 · 零售資料管線排錯手冊">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -5551,7 +5731,7 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                零售資料管線排錯手冊
+                DA 轉 DE 4 · 零售資料管線排錯手冊
               </div>
             </div>
           </a>

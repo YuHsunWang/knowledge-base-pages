@@ -29,7 +29,10 @@
    "name": "資料科學路線",
    "desc": "補齊模型、實驗與 Python 工程能力",
    "items": [
-    "da-to-ds-roadmap"
+    "da-to-ds-roadmap",
+    "da-to-ds-handbook-part1",
+    "da-to-ds-handbook-part2",
+    "da-to-ds-practice-and-market"
    ]
   },
   {
@@ -39,6 +42,8 @@
    "desc": "從資料建模走到可重跑的管線",
    "items": [
     "da-to-de-roadmap",
+    "da-to-de-handbook",
+    "da-to-de-tools-and-jobs",
     "data-pipeline-troubleshooting"
    ]
   },
@@ -74,13 +79,23 @@
    "note": "使用 Render 部署 Docker FastAPI 與 managed PostgreSQL，完成秘密設定、PORT、migration、readiness、CI、更新與回復驗收。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
     {
      "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
      "href": "backend-docker/",
+     "section": "career"
+    },
+    {
+     "label": "FastAPI API 實作：從 HTTP 請求走到履歷分析結果",
+     "href": "backend-fastapi-api/",
+     "section": "career"
+    },
+    {
+     "label": "Git 協作實戰：讓求職助理的每次變更可檢查、可回復",
+     "href": "backend-git-collaboration/",
      "section": "career"
     },
     {
@@ -91,6 +106,11 @@
     {
      "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
      "href": "backend-postgresql-design/",
+     "section": "career"
+    },
+    {
+     "label": "Python 工程化基礎：把履歷分析寫成可測試的套件",
+     "href": "backend-python-engineering/",
      "section": "career"
     }
    ]
@@ -110,13 +130,23 @@
    "note": "逐行理解 Dockerfile，使用 Compose 啟動 app 與 postgres，處理 port、volume、環境變數、健康檢查與容器除錯。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
     {
      "label": "部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務",
      "href": "backend-deployment/",
+     "section": "career"
+    },
+    {
+     "label": "FastAPI API 實作：從 HTTP 請求走到履歷分析結果",
+     "href": "backend-fastapi-api/",
+     "section": "career"
+    },
+    {
+     "label": "Git 協作實戰：讓求職助理的每次變更可檢查、可回復",
+     "href": "backend-git-collaboration/",
      "section": "career"
     },
     {
@@ -127,6 +157,11 @@
     {
      "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
      "href": "backend-postgresql-design/",
+     "section": "career"
+    },
+    {
+     "label": "Python 工程化基礎：把履歷分析寫成可測試的套件",
+     "href": "backend-python-engineering/",
      "section": "career"
     }
    ]
@@ -146,10 +181,20 @@
    "note": "建立使用者、履歷、職缺與申請 API，實作 Pydantic 驗證、service、記憶體 repository、API key、PATCH 與端到端測試。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
+    {
+     "label": "部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務",
+     "href": "backend-deployment/",
+     "section": "career"
+    },
+    {
+     "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
+     "href": "backend-docker/",
+     "section": "career"
+    },
     {
      "label": "Git 協作實戰：讓求職助理的每次變更可檢查、可回復",
      "href": "backend-git-collaboration/",
@@ -163,6 +208,11 @@
     {
      "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
      "href": "backend-postgresql-design/",
+     "section": "career"
+    },
+    {
+     "label": "Python 工程化基礎：把履歷分析寫成可測試的套件",
+     "href": "backend-python-engineering/",
      "section": "career"
     }
    ]
@@ -182,10 +232,20 @@
    "note": "用同一個求職助理專案練習 staging、分支、衝突、PR 與回復，修正髒工作目錄不能建分支的誤解。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
+    {
+     "label": "部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務",
+     "href": "backend-deployment/",
+     "section": "career"
+    },
+    {
+     "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
+     "href": "backend-docker/",
+     "section": "career"
+    },
     {
      "label": "FastAPI API 實作：從 HTTP 請求走到履歷分析結果",
      "href": "backend-fastapi-api/",
@@ -194,6 +254,11 @@
     {
      "label": "後端工程學習路線：從 Python 到可部署的求職助理",
      "href": "backend-learning-path/",
+     "section": "career"
+    },
+    {
+     "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
+     "href": "backend-postgresql-design/",
      "section": "career"
     },
     {
@@ -218,8 +283,8 @@
    "note": "用 AI Job Application Assistant 串起 Python 工程化、Git、FastAPI、PostgreSQL、Docker 與 Render 部署，逐章交付可驗證的成果。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
     {
@@ -228,8 +293,38 @@
      "section": "career"
     },
     {
+     "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
+     "href": "backend-docker/",
+     "section": "career"
+    },
+    {
+     "label": "FastAPI API 實作：從 HTTP 請求走到履歷分析結果",
+     "href": "backend-fastapi-api/",
+     "section": "career"
+    },
+    {
+     "label": "Git 協作實戰：讓求職助理的每次變更可檢查、可回復",
+     "href": "backend-git-collaboration/",
+     "section": "career"
+    },
+    {
+     "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
+     "href": "backend-postgresql-design/",
+     "section": "career"
+    },
+    {
      "label": "Python 工程化基礎：把履歷分析寫成可測試的套件",
      "href": "backend-python-engineering/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+     "href": "da-to-de-tools-and-jobs/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
      "section": "career"
     }
    ]
@@ -249,10 +344,15 @@
    "note": "完成五張表、主外鍵與跨使用者約束，透過 SQLAlchemy transaction、Alembic migration 與 repository 取代記憶體儲存。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
+    {
+     "label": "部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務",
+     "href": "backend-deployment/",
+     "section": "career"
+    },
     {
      "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
      "href": "backend-docker/",
@@ -264,8 +364,18 @@
      "section": "career"
     },
     {
+     "label": "Git 協作實戰：讓求職助理的每次變更可檢查、可回復",
+     "href": "backend-git-collaboration/",
+     "section": "career"
+    },
+    {
      "label": "後端工程學習路線：從 Python 到可部署的求職助理",
      "href": "backend-learning-path/",
+     "section": "career"
+    },
+    {
+     "label": "Python 工程化基礎：把履歷分析寫成可測試的套件",
+     "href": "backend-python-engineering/",
      "section": "career"
     }
    ]
@@ -285,10 +395,20 @@
    "note": "從純函式、模組與 dataclass 建立求職助理核心，補齊型別、例外、logging、環境變數、依賴管理與測試。",
    "fresh": {
     "state": "fresh",
-    "days": 39,
-    "label": "每季複查｜2026-10-22 起算｜53 天內有效"
+    "days": 46,
+    "label": "每季複查｜2026-10-22 起算｜46 天內有效"
    },
    "backlinks": [
+    {
+     "label": "部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務",
+     "href": "backend-deployment/",
+     "section": "career"
+    },
+    {
+     "label": "Docker 化：把求職助理與 PostgreSQL 放進可重建的環境",
+     "href": "backend-docker/",
+     "section": "career"
+    },
     {
      "label": "FastAPI API 實作：從 HTTP 請求走到履歷分析結果",
      "href": "backend-fastapi-api/",
@@ -303,12 +423,53 @@
      "label": "後端工程學習路線：從 Python 到可部署的求職助理",
      "href": "backend-learning-path/",
      "section": "career"
+    },
+    {
+     "label": "PostgreSQL 設計與整合：讓資料庫保護求職助理的資料",
+     "href": "backend-postgresql-design/",
+     "section": "career"
+    }
+   ]
+  },
+  {
+   "id": "da-to-de-handbook",
+   "label": "DA 轉 DE 2 · 學習手冊",
+   "href": "da-to-de-handbook/",
+   "step": null,
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-10-14"
+    ]
+   ],
+   "note": "資料分析師轉資料工程師的五階段學習手冊：每一關要學什麼、為什麼、過關標準、推薦資源、階段專案與預估時間。",
+   "fresh": {
+    "state": "fresh",
+    "days": 54,
+    "label": "每季複查｜2026-10-14 起算｜38 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "DA 轉 DE 1 · 總覽：五個階段，一條水管",
+     "href": "da-to-de-roadmap/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+     "href": "da-to-de-tools-and-jobs/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 4 · 零售資料管線排錯手冊",
+     "href": "data-pipeline-troubleshooting/",
+     "section": "career"
     }
    ]
   },
   {
    "id": "da-to-de-roadmap",
-   "label": "DA 轉 DE 水管地圖",
+   "label": "DA 轉 DE 1 · 總覽",
    "href": "da-to-de-roadmap/",
    "step": null,
    "cluster": null,
@@ -318,23 +479,187 @@
      "2026-10-14"
     ]
    ],
-   "note": "資料分析師轉資料工程師的學習路線：五階段技能與過關標準、資料管線專案、工具選擇、實務故障與台灣求職方向。",
+   "note": "資料分析師轉資料工程師的學習路線：資料工程師在做什麼、五個階段的全貌、要花多久，以及學習流程圖。",
    "fresh": {
     "state": "fresh",
-    "days": 47,
-    "label": "每季複查｜2026-10-14 起算｜45 天內有效"
+    "days": 54,
+    "label": "每季複查｜2026-10-14 起算｜38 天內有效"
    },
    "backlinks": [
     {
-     "label": "零售資料管線排錯手冊",
+     "label": "後端工程學習路線：從 Python 到可部署的求職助理",
+     "href": "backend-learning-path/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 2 · 學習手冊：每一關學什麼、怎樣算過關",
+     "href": "da-to-de-handbook/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+     "href": "da-to-de-tools-and-jobs/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 4 · 零售資料管線排錯手冊",
      "href": "data-pipeline-troubleshooting/",
      "section": "career"
     }
    ]
   },
   {
+   "id": "da-to-de-tools-and-jobs",
+   "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+   "href": "da-to-de-tools-and-jobs/",
+   "step": null,
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-10-14"
+    ]
+   ],
+   "note": "2026 年資料工程工具怎麼挑、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。",
+   "fresh": {
+    "state": "fresh",
+    "days": 54,
+    "label": "每季複查｜2026-10-14 起算｜38 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "DA 轉 DE 2 · 學習手冊：每一關學什麼、怎樣算過關",
+     "href": "da-to-de-handbook/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 1 · 總覽：五個階段，一條水管",
+     "href": "da-to-de-roadmap/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 4 · 零售資料管線排錯手冊",
+     "href": "data-pipeline-troubleshooting/",
+     "section": "career"
+    }
+   ]
+  },
+  {
+   "id": "da-to-ds-handbook-part1",
+   "label": "DA 轉 DS 2 · 學習手冊",
+   "href": "da-to-ds-handbook-part1/",
+   "step": null,
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-10-13"
+    ]
+   ],
+   "note": "DA 轉 DS 學習手冊前三章：Python 工程、數學複習與機器學習，各章要學什麼、推薦資源、練習任務與學到什麼程度算夠。",
+   "fresh": {
+    "state": "fresh",
+    "days": 55,
+    "label": "每季複查｜2026-10-13 起算｜37 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "DA 轉 DS 3 · 學習手冊（下）：實驗、LLM、MLOps 與題目地圖",
+     "href": "da-to-ds-handbook-part2/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 1 · 能力缺口與學習路線圖",
+     "href": "da-to-ds-roadmap/",
+     "section": "career"
+    }
+   ]
+  },
+  {
+   "id": "da-to-ds-handbook-part2",
+   "label": "DA 轉 DS 3 · 學習手冊",
+   "href": "da-to-ds-handbook-part2/",
+   "step": null,
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-10-13"
+    ]
+   ],
+   "note": "DA 轉 DS 學習手冊後四章：實驗設計與因果推論、深度學習與 LLM、MLOps，以及零售 DS 作品集題目地圖。",
+   "fresh": {
+    "state": "fresh",
+    "days": 55,
+    "label": "每季複查｜2026-10-13 起算｜37 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "DA 轉 DS 2 · 學習手冊（上）：Python、數學與機器學習",
+     "href": "da-to-ds-handbook-part1/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 1 · 能力缺口與學習路線圖",
+     "href": "da-to-ds-roadmap/",
+     "section": "career"
+    }
+   ]
+  },
+  {
+   "id": "da-to-ds-practice-and-market",
+   "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+   "href": "da-to-ds-practice-and-market/",
+   "step": null,
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-10-13"
+    ]
+   ],
+   "note": "DA 轉 DS 上線後常見的 10 種失敗、開工前檢查表，以及台灣 DS 職缺、薪資、轉職路徑與面試現況。",
+   "fresh": {
+    "state": "fresh",
+    "days": 55,
+    "label": "每季複查｜2026-10-13 起算｜37 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "DA 轉 DS 2 · 學習手冊（上）：Python、數學與機器學習",
+     "href": "da-to-ds-handbook-part1/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 3 · 學習手冊（下）：實驗、LLM、MLOps 與題目地圖",
+     "href": "da-to-ds-handbook-part2/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 1 · 能力缺口與學習路線圖",
+     "href": "da-to-ds-roadmap/",
+     "section": "career"
+    }
+   ]
+  },
+  {
    "id": "da-to-ds-roadmap",
-   "label": "DA 轉 DS 學習地圖",
+   "label": "DA 轉 DS 1 · 能力缺口與學習路線圖",
    "href": "da-to-ds-roadmap/",
    "step": null,
    "cluster": null,
@@ -344,23 +669,48 @@
      "2026-10-13"
     ]
    ],
-   "note": "給有經濟或計量背景的資料分析師的轉職路線：哪些不用重學、ML 與 Python 工程要補到什麼程度、七章學習手冊、零售題目地圖、實務踩雷清單與台灣市場現況。",
+   "note": "資料分析師轉資料科學家的能力缺口、技能優先級、6–9 個月學習路線、作品集規劃與自我評估。",
    "fresh": {
     "state": "fresh",
-    "days": 48,
-    "label": "每季複查｜2026-10-13 起算｜44 天內有效"
+    "days": 55,
+    "label": "每季複查｜2026-10-13 起算｜37 天內有效"
    },
    "backlinks": [
     {
-     "label": "從分析師走到資料工程師的水管地圖",
-     "href": "da-to-de-roadmap/",
+     "label": "後端工程學習路線：從 Python 到可部署的求職助理",
+     "href": "backend-learning-path/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+     "href": "da-to-de-tools-and-jobs/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 2 · 學習手冊（上）：Python、數學與機器學習",
+     "href": "da-to-ds-handbook-part1/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 3 · 學習手冊（下）：實驗、LLM、MLOps 與題目地圖",
+     "href": "da-to-ds-handbook-part2/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 4 · 零售資料管線排錯手冊",
+     "href": "data-pipeline-troubleshooting/",
      "section": "career"
     }
    ]
   },
   {
    "id": "data-pipeline-troubleshooting",
-   "label": "零售資料管線排錯手冊",
+   "label": "DA 轉 DE 4 · 零售資料管線排錯手冊",
    "href": "data-pipeline-troubleshooting/",
    "step": null,
    "cluster": null,
@@ -373,13 +723,28 @@
    "note": "資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理四類情境，以及出事後怎麼沿 lineage 找根因。",
    "fresh": {
     "state": "fresh",
-    "days": 47,
-    "label": "每季複查｜2026-10-14 起算｜45 天內有效"
+    "days": 54,
+    "label": "每季複查｜2026-10-14 起算｜38 天內有效"
    },
    "backlinks": [
     {
-     "label": "從分析師走到資料工程師的水管地圖",
+     "label": "DA 轉 DE 2 · 學習手冊：每一關學什麼、怎樣算過關",
+     "href": "da-to-de-handbook/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 1 · 總覽：五個階段，一條水管",
      "href": "da-to-de-roadmap/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DE 3 · 工具選擇與台灣求職",
+     "href": "da-to-de-tools-and-jobs/",
+     "section": "career"
+    },
+    {
+     "label": "DA 轉 DS 4 · 實務踩雷與台灣市場",
+     "href": "da-to-ds-practice-and-market/",
      "section": "career"
     }
    ]
@@ -401,9 +766,12 @@
     "label": "資料科學路線",
     "href": "#data-science-path",
     "description": "補齊模型、實驗與 Python 工程能力",
-    "count": 1,
+    "count": 4,
     "members": [
-     "da-to-ds-roadmap"
+     "da-to-ds-roadmap",
+     "da-to-ds-handbook-part1",
+     "da-to-ds-handbook-part2",
+     "da-to-ds-practice-and-market"
     ],
     "x": 0.25,
     "y": 0.35,
@@ -420,9 +788,11 @@
     "label": "資料工程路線",
     "href": "#data-engineering-path",
     "description": "從資料建模走到可重跑的管線",
-    "count": 2,
+    "count": 4,
     "members": [
      "da-to-de-roadmap",
+     "da-to-de-handbook",
+     "da-to-de-tools-and-jobs",
      "data-pipeline-troubleshooting"
     ],
     "x": 0.75,
