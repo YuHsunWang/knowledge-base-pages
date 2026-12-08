@@ -3934,7 +3934,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第一次部署：按順序填設定
+        首次部署的設定步驟
       
     </span>
   </a>
@@ -3945,7 +3945,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        部署成功後，必須真的寫入再讀回
+        部署後驗證資料寫入與讀取
       
     </span>
   </a>
@@ -3953,10 +3953,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#log" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        讀 log 時，第一個失敗比最後一行有用
+        從日誌找出最早的失敗環節
       
     </span>
   </a>
@@ -3975,7 +3975,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         自我檢核與交付紀錄
@@ -3986,7 +3986,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -3997,7 +3997,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料來源
@@ -5406,7 +5406,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第一次部署：按順序填設定
+        首次部署的設定步驟
       
     </span>
   </a>
@@ -5417,7 +5417,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        部署成功後，必須真的寫入再讀回
+        部署後驗證資料寫入與讀取
       
     </span>
   </a>
@@ -5425,10 +5425,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#log" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        讀 log 時，第一個失敗比最後一行有用
+        從日誌找出最早的失敗環節
       
     </span>
   </a>
@@ -5447,7 +5447,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
         自我檢核與交付紀錄
@@ -5458,7 +5458,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         下一步
@@ -5469,7 +5469,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料來源
@@ -5589,7 +5589,7 @@
 
 <h1 id="fastapi-https">部署 FastAPI 服務：讓求職助理透過 HTTPS 提供服務<a class="headerlink" href="#fastapi-https" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>這一章把 image 部署到 Render，並用真的寫入再讀回來確認上線成功，而不是只看健康檢查。</p>
+<p>本章將 image 部署到 Render，並在健康檢查後實際寫入、讀回資料，確認服務可以運作。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5639,27 +5639,27 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>容器在本機能啟動，只代表本機的依賴與設定足夠。部署還要確認平台 port、正式 DB、migration、秘密與流量切換。本章沿用<a href="../backend-docker/">上一章的 image</a>，以 Render Web Service 執行 FastAPI、Render Postgres 保存資料。</p>
-<p>完成後能從 GitHub commit 部署一個有 API key 保護的 HTTPS 服務，完成寫入、讀取與重啟驗收，並從 log 區分 build、應用、DB、網路與設定錯誤。這是單一操作者的求職助理示範；對外開放多人登入前，應先把身分與逐筆授權接進 service。</p>
-<p>資料基準：2026-10-22。平台介面、方案與限制可能變動，以文末官方文件為準。以下是讀者在自己帳號的操作手冊。</p>
+<p>容器能在本機啟動，表示依賴與設定足以支援本機執行。部署時還須確認平台連接埠、正式資料庫、migration、機密設定與流量切換。本章沿用<a href="../backend-docker/">上一章的 image</a>，以 Render Web Service 執行 FastAPI，並用 Render Postgres 保存資料。</p>
+<p>完成後能從 GitHub 的 commit 部署受 API key 保護的 HTTPS 服務，驗證寫入、讀取與重啟後的資料保存，並從日誌判斷錯誤出在建置、應用程式、資料庫、網路或設定。範例供單一操作者使用。對外開放多人登入前，應在 service 中加入身分驗證與逐筆授權。</p>
+<p>資料基準：2026-10-22。平台介面、方案與限制可能變動，以文末官方文件為準。以下操作請在自己的帳號中進行。</p>
 <h2 id="_3">先選能完成練習的方案<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>本章主流程使用付費 Web Service 的 <strong><span class="kb-tip" tabindex="0" title="部署新版、切換流量之前先執行的一條指令。例如先跑 alembic upgrade head，成功才讓新版接流量；失敗則舊版繼續服務。">pre-deploy command</span></strong>，讓 migration（資料庫結構遷移）成功後才切換新版，並使用可保留資料的 managed PostgreSQL（由平台代管維運的資料庫）方案。選方案前確認費用、備份與連線上限，不把免費試用當作正式資料的保存承諾。</p>
-<p>若只試玩，Render Free Web Service 在 15 分鐘沒有 HTTP 或 WebSocket 入站流量後會休眠，下一次請求可能經歷約一分鐘喚醒；這不是固定的延遲（latency）保證。Free Postgres 建立後 30 天到期，且不提供備份。免費 web service 沒有 pre-deploy command 與 shell；不能照抄需要這些功能的操作。需要免費練習時，先在可連 DB 的本機以外部 URL 手動執行同一份 migration，再部署單一測試 instance，正式資料另選合適方案。參考 <a href="https://render.com/docs/free">Render Free 限制</a> 與 <a href="https://render.com/docs/deploys#deploy-steps">Deploy steps</a>。</p>
+<p>本章的主要部署流程使用付費 Web Service 的 <strong><span class="kb-tip" tabindex="0" title="部署新版、切換流量之前先執行的一條指令。例如先跑 alembic upgrade head，成功才讓新版接流量；失敗則舊版繼續服務。">pre-deploy command</span></strong>，在 migration（資料庫結構遷移）成功後才將流量切換至新版。資料庫採用可保留資料的 managed PostgreSQL（由平台代管維運的資料庫）方案。選擇方案前，請確認費用、備份與連線上限。評估正式資料能否持久保存時，應以方案條件為準。</p>
+<p>Render Free Web Service 在 15 分鐘沒有 HTTP 或 WebSocket 入站流量後會休眠。下一次請求可能需等待約一分鐘讓服務喚醒，實際延遲（latency）會因情況而異。Free Postgres 建立後 30 天到期，且不提供備份。免費 Web Service 無法執行依賴 pre-deploy command 或 shell 的步驟。若使用免費方案練習，先在可連線至資料庫的本機以外部 URL 手動執行同一份 migration，再部署單一測試 instance。正式資料請另選合適的方案。參考 <a href="https://render.com/docs/free">Render Free 限制</a> 與 <a href="https://render.com/docs/deploys#deploy-steps">Deploy steps</a>。</p>
 <h2 id="_4">部署流程與連線位置<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/backend-series/render-deploy-flow.png" data-desc-position="bottom"><img alt="Render 部署流程：建 image、pre-deploy migration、啟動新容器、/ready 檢查都通過才切換流量，失敗時舊版繼續服務" src="../../assets/diagrams/backend-series/render-deploy-flow.png"></a></p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Client HTTPS -&gt; Render TLS proxy -&gt; FastAPI -&gt; internal PostgreSQL URL
 </span></code></pre></div>
-<p>Migration 在新版接流量前，但舊版此時可能還在服務，所以 schema（資料表結構）變更必須和舊版相容。不應先刪掉舊版仍讀取的欄位，再期待無縫切換。</p>
-<p>Render 不會把本機的 Compose stack 原樣搬上雲端；app 使用 repo 的 Dockerfile，DB 是獨立 managed service。容器裡的 <code>postgres</code> 名稱只存在於本機 Compose 網路，<code>localhost</code> 仍指向 app 自己。正式 DB 使用平台提供的 internal hostname（平台內部網路的主機名稱）。詳見 <a href="https://render.com/docs/docker">Docker on Render</a>。</p>
-<h2 id="_5">第一次部署：按順序填設定<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>先在自己的 GitHub repo 確認以下檔案已選擇性提交，且 <code>git ls-files -- .env</code> 沒有輸出：<code>app/</code>、<code>migrations/</code>（含 SQL）、<code>alembic.ini</code>、<code>requirements.txt</code>、<code>Dockerfile</code>、<code>.dockerignore</code>、測試與 README。避免提交真實履歷、密碼或 <code>.venv</code>。先跑 <code>python -m pytest -q</code>，並用 Docker build 確認依賴能在 Linux image 裡安裝。</p>
+<p>Migration 會在流量切換至新版之前執行，此時舊版可能仍在服務，因此 schema（資料表結構）變更必須與舊版相容。若要無縫切換，應保留舊版仍會讀取的欄位。</p>
+<p>在 Render 上，應用程式依 repo 的 Dockerfile 建置，資料庫則由獨立的代管服務提供。<code>postgres</code> 這個名稱只在本機 Compose 網路中有效，<code>localhost</code> 仍指向應用程式所在的容器。連線至正式資料庫時，請使用平台提供的 internal hostname（平台內部網路的主機名稱）。詳見 <a href="https://render.com/docs/docker">Docker on Render</a>。</p>
+<h2 id="_5">首次部署的設定步驟<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>先確認 GitHub repo 已提交所需檔案，包括 <code>app/</code>、<code>migrations/</code>（含 SQL）、<code>alembic.ini</code>、<code>requirements.txt</code>、<code>Dockerfile</code>、<code>.dockerignore</code>、測試與 README。執行 <code>git ls-files -- .env</code> 時應無輸出。避免提交真實履歷、密碼或 <code>.venv</code>。部署前先執行 <code>python -m pytest -q</code>，再以 Docker build 確認依賴能在 Linux image 中安裝。</p>
 <ol>
-<li>在 Render Dashboard 選 <strong>New → Postgres</strong>。設定名稱、區域與方案；本系列選 PostgreSQL 17，以便和本機一致。建立後等待 available，記下 DB 名稱與 internal connection URL；不要把 URL 貼進工單。</li>
+<li>在 Render Dashboard 選 <strong>New → Postgres</strong>。設定名稱、區域與方案。為了與本機一致，本系列選用 PostgreSQL 17。待狀態顯示 available 後，記下資料庫名稱與 internal connection URL，避免將 URL 貼進工單。</li>
 <li>選 <strong>New → Web Service</strong>，連結自己的 GitHub repo，選實際要部署的分支，例如 <code>main</code>。Language／Runtime 選 <strong>Docker</strong>，Dockerfile Path 為 <code>./Dockerfile</code>，root directory 為專案根目錄。</li>
-<li>Web Service 與 Postgres 選同一區域與可互通的 workspace private network。平台建議同區服務用 internal URL；本機管理工具用 external URL，兩者可通往同一個 DB，但可達網路不同。</li>
-<li>在 Web Service 的 Environment 設定下表。先關閉自動部署，讓第一次設定與驗收可控。</li>
-<li>設 <strong>Pre-Deploy Command</strong> 為 <code>python -m alembic upgrade head</code>。Docker Command 保留空白，使用 Dockerfile 的 <code>CMD</code>；不需另填 native Python 的 build command。</li>
-<li>Health Check Path 設 <code>/ready</code>，再啟動首次部署。依序查看 build、pre-deploy、runtime log 與 deploy status。</li>
+<li>將 Web Service 與 Postgres 設在同一區域，並使用可互通的 workspace private network。平台建議同區服務使用 internal URL，本機管理工具則使用 external URL。兩者可連到同一個資料庫，但可連線的網路不同。</li>
+<li>在 Web Service 的 Environment 填入下表的設定。先關閉自動部署，以便手動控制首次部署與驗收的時機。</li>
+<li>將 <strong>Pre-Deploy Command</strong> 設為 <code>python -m alembic upgrade head</code>。Docker Command 留空，讓服務使用 Dockerfile 的 <code>CMD</code>。無須另填 native Python 的 build command。</li>
+<li>將 Health Check Path 設為 <code>/ready</code>，再啟動首次部署。依序查看 build、pre-deploy 與 runtime 日誌，並確認部署狀態。</li>
 </ol>
 <table>
 <thead>
@@ -5671,34 +5671,34 @@
 <tbody>
 <tr>
 <td><code>DATABASE_URL</code></td>
-<td>Render Postgres 的完整 internal URL；第四章 <code>database_url()</code> 會轉成 <code>postgresql+psycopg://</code></td>
+<td>Render Postgres 的完整 internal URL。第四章的 <code>database_url()</code> 會轉成 <code>postgresql+psycopg://</code></td>
 </tr>
 <tr>
 <td><code>APP_API_KEY</code></td>
-<td>自行產生長隨機秘密，和本機 demo key 不同</td>
+<td>自行產生足夠長的隨機金鑰，與本機示範用的 API key 分開使用</td>
 </tr>
 <tr>
 <td><code>CORS_ORIGINS</code></td>
-<td>沒有瀏覽器前端先留空；有前端才填實際 origin，例如 <code>https://frontend.example.com</code></td>
+<td>有瀏覽器前端時填入實際 origin，例如 <code>https://frontend.example.com</code>。其餘情況留空</td>
 </tr>
 <tr>
 <td><code>PORT</code></td>
-<td>使用平台注入值；<code>app.start</code> 已讀取，不硬寫成 8000</td>
+<td>由 <code>app.start</code> 讀取平台注入的值，避免寫死為 8000</td>
 </tr>
 </tbody>
 </table>
-<p>必要時在安全的本機環境用 <code>python -c 'import secrets; print(secrets.token_urlsafe(32))'</code> 產生 key，再存進平台秘密設定；不要寫入 README。持有 key 的操作者能管理所有 user，不應把它公開在瀏覽器程式中。</p>
-<p>Render 要求 HTTP server 綁 <code>0.0.0.0</code> 並使用服務 port；目前預設期待 port 10000，但應讀 <code>PORT</code>，不靠記住平台預設值。第五章的 Python 啟動器已符合。平台提供 <code>onrender.com</code> URL，並管理 <span class="kb-tip" tabindex="0" title="把連線內容加密的機制，網址開頭的 https 就是靠它。例如使用者送出的 API key 不會以明文在網路上傳送。">TLS</span> 應證與 HTTP→HTTPS 轉向；自訂 domain 要先在平台加入，再依其提示設定 DNS。參考 <a href="https://render.com/docs/web-services">Web Services</a>、<a href="https://render.com/docs/postgresql-creating-connecting">Postgres connection</a> 與 <a href="https://render.com/docs/tls">TLS</a>。</p>
-<p>外部 DB 連線的 TLS／應證依平台要求設定，必要時在 URL 加合適的 <code>sslmode</code>；不應為了排除 SSL error 就一律關掉驗證。外部 URL 的網路存取規則也不等於 internal URL 的設定。</p>
-<h2 id="_6">部署成功後，必須真的寫入再讀回<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
-<p>從 Dashboard 複製實際 service URL，取代下方 <code>YOUR-SERVICE</code>。在自己的 shell 設定正式 <code>APP_API_KEY</code>；秘密不應貼到公開 log：</p>
+<p>必要時，在安全的本機環境用 <code>python -c 'import secrets; print(secrets.token_urlsafe(32))'</code> 產生 API key，再存入平台的機密設定，避免寫入 README。持有 API key 的操作者可以管理所有使用者資料，因此請勿在瀏覽器程式中公開金鑰。</p>
+<p>Render 要求 HTTP 伺服器在 <code>0.0.0.0</code> 監聽，並使用平台提供的連接埠。平台預設為 10000，程式應讀取 <code>PORT</code>。第五章的 Python 啟動器已符合這些要求。平台提供 <code>onrender.com</code> 網址，並管理 <span class="kb-tip" tabindex="0" title="把連線內容加密的機制，網址開頭的 https 就是靠它。例如使用者送出的 API key 不會以明文在網路上傳送。">TLS</span> 憑證與 HTTP 至 HTTPS 的重新導向。若使用自訂網域，請先在平台新增網域，再依提示設定 DNS。參考 <a href="https://render.com/docs/web-services">Web Services</a>、<a href="https://render.com/docs/postgresql-creating-connecting">Postgres connection</a> 與 <a href="https://render.com/docs/tls">TLS</a>。</p>
+<p>外部資料庫連線的 TLS 與憑證驗證應依平台要求設定，必要時在 URL 加入合適的 <code>sslmode</code>。排查 SSL 錯誤時，應確認連線與驗證設定，避免直接關閉驗證。外部 URL 與 internal URL 適用的網路存取規則也不同。</p>
+<h2 id="_6">部署後驗證資料寫入與讀取<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>從 Dashboard 複製實際服務網址，取代下方 <code>YOUR-SERVICE</code>。在自己的 shell 中設定正式的 <code>APP_API_KEY</code>，避免將金鑰貼到公開日誌。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">API_BASE</span><span class="o">=</span><span class="s1">'https://YOUR-SERVICE.onrender.com'</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="s2">"</span><span class="nv">$API_BASE</span><span class="s2">/health"</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="s2">"</span><span class="nv">$API_BASE</span><span class="s2">/ready"</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>curl<span class="w"> </span>-i<span class="w"> </span>--max-time<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="s2">"</span><span class="nv">$API_BASE</span><span class="s2">/resumes/1"</span>
 </span></code></pre></div>
-<p>前兩者預期 200；第三個沒帶 key，預期 401。健康檢查公開但不顯示 DB URL 或錯誤細節。Render 將 2xx／3xx 視為 healthy，4xx／5xx 為 unhealthy；<code>/ready</code> 在 DB 不可達時回 503，<code>/health</code> 仍可回答程序存活。平台可能依 healthcheck 重啟 instance，因此全 DB 故障不一定靠重啟 app 修得好。參考 <a href="https://render.com/docs/health-checks">Render Health Checks</a>。</p>
-<p>新增本機驗收工具 <code>smoke.py</code>，不把憑證寫入檔案。它每次產生不同 email，並儲存回傳 application ID：</p>
+<p>前兩個請求預期回傳 200。第三個請求未附 API key，預期回傳 401。健康檢查端點公開，但不會顯示資料庫 URL 或錯誤細節。Render 將 2xx／3xx 判定為健康，4xx／5xx 則判定為不健康。資料庫無法連線時，<code>/ready</code> 回傳 503，<code>/health</code> 仍可用來確認程序是否存活。平台可能依健康檢查結果重啟 instance。若資料庫全面故障，重啟應用程式未必能恢復服務。參考 <a href="https://render.com/docs/health-checks">Render Health Checks</a>。</p>
+<p>新增本機驗收工具 <code>smoke.py</code>，避免將憑證寫入檔案。工具每次都會產生不同的 email，並儲存 API 回傳的申請 ID。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
@@ -5730,62 +5730,62 @@
 </span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="n">Path</span><span class="p">(</span><span class="s2">".smoke-result.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"application_id"</span><span class="p">:</span> <span class="n">application</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]}))</span>
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"smoke passed; application_id="</span><span class="p">,</span> <span class="n">application</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
 </span></code></pre></div>
-<p>把 <code>.smoke-result.json</code> 加入練習 repo 的 <code>.gitignore</code>，再執行 <code>python smoke.py</code>。成功後在 Render 重新啟動或部署同一版本，使用記下的 ID 讀回：</p>
+<p>將 <code>.smoke-result.json</code> 加入練習 repo 的 <code>.gitignore</code>，再執行 <code>python smoke.py</code>。驗收成功後，在 Render 重新啟動服務或重新部署同一版本，再用記下的 ID 讀回申請。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">application_id</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import json; print(json.load(open(".smoke-result.json"))["application_id"])'</span><span class="k">)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>curl<span class="w"> </span>--fail-with-body<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$APP_API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$API_BASE</span><span class="s2">/applications/</span><span class="nv">$application_id</span><span class="s2">"</span>
 </span></code></pre></div>
-<p>預期仍回 200 與 50 分，表示資料已跨程序重啟保存。單看 <code>/health</code> 200，無法證明 schema 已建立或資料有提交。</p>
-<h2 id="log">讀 log 時，第一個失敗比最後一行有用<a class="headerlink" href="#log" title="Permanent link">¶</a></h2>
+<p>預期重啟後仍收到 200，並讀回 50 分的分析結果，表示資料在程序重啟後仍可讀取。<code>/health</code> 回傳 200 只代表程序能回應，schema 是否已建立、資料是否已提交，仍須靠寫入與讀取驗證。</p>
+<h2 id="_7">從日誌找出最早的失敗環節<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>第一個可信證據</th>
-<th>能得出的結論</th>
+<th>最早可確認的徵兆</th>
+<th>可能原因或狀態</th>
 <th>下一步</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>pip install</code> 找不到指定版本</td>
-<td>Build 尚未完成，新版 FastAPI 未啟動；舊版可能仍服務</td>
-<td>查 dependency 名稱、版本、Python／CPU wheel 支援，修依賴檔後重建</td>
+<td>建置未完成，新版 FastAPI 尚未啟動，舊版可能仍在服務</td>
+<td>檢查套件名稱、版本及 wheel 是否支援所用的 Python 與 CPU，修正依賴檔後重建</td>
 </tr>
 <tr>
-<td><code>Started server process</code> 後 import／startup 錯誤</td>
-<td>新程序曾開始，不代表 <span class="kb-tip" tabindex="0" title="/health 回答程序是否還活著；/ready 回答是否準備好處理請求，例如 DB 連得上才算。例如 DB 暫時斷線時，/health 回 200，/ready 回 503。">ready</span></td>
-<td>檢查缺 module、必要 env 與 import 路徑</td>
+<td><code>Started server process</code> 後出現匯入或啟動錯誤</td>
+<td>新程序已開始執行，仍須確認 <span class="kb-tip" tabindex="0" title="/health 回答程序是否還活著；/ready 回答是否準備好處理請求，例如 DB 連得上才算。例如 DB 暫時斷線時，/health 回 200，/ready 回 503。">ready</span> 狀態</td>
+<td>檢查是否缺少模組或必要的環境變數，並核對匯入路徑</td>
 </tr>
 <tr>
-<td>DB URL host 是 <code>localhost</code>，connection refused</td>
-<td>很可能設定指錯位置，也可能 DB 未監聽</td>
-<td>先核對 internal hostname、port、DB 狀態，再看網路</td>
+<td>資料庫 URL 的 host 為 <code>localhost</code>，且出現 connection refused</td>
+<td>很可能指向錯誤的主機，也可能是資料庫未監聽</td>
+<td>先核對 internal hostname、連接埠與資料庫狀態，再檢查網路</td>
 </tr>
 <tr>
 <td><code>password authentication failed</code></td>
-<td>已接觸 DB，但認證未通過</td>
-<td>核對 role、秘密輪替、URL encoding，不重寫 router</td>
+<td>已連到資料庫，但未通過認證</td>
+<td>核對 role、憑證是否已輪替及 URL 編碼，無須改寫 router</td>
 </tr>
 <tr>
 <td><code>relation ... does not exist</code></td>
-<td>連到的 DB 缺 schema，或連錯 DB／schema</td>
-<td>比對 migration revision、DB 名稱與部署環境</td>
+<td>目前的資料庫缺少 schema，或連錯資料庫或 schema</td>
+<td>比對 migration revision、資料庫名稱與部署環境</td>
 </tr>
 <tr>
-<td>無偵測到可用 port</td>
-<td>app 未正確監聽或尚未啟動</td>
-<td>查 <code>PORT</code>、<code>0.0.0.0</code>、啟動器與 runtime log</td>
+<td>未偵測到可用的連接埠</td>
+<td>應用程式未正確監聽或尚未啟動</td>
+<td>檢查 <code>PORT</code>、<code>0.0.0.0</code>、啟動器與 runtime 日誌</td>
 </tr>
 <tr>
-<td>curl 正常、瀏覽器跨來源失敗</td>
-<td>可能是 CORS／preflight；不是 SQL 問題</td>
-<td>檢查實際 Origin 與允許的 headers／methods</td>
+<td>curl 正常，但瀏覽器跨來源請求失敗</td>
+<td>問題可能出在 CORS 或 preflight，而非 SQL</td>
+<td>檢查實際 Origin 與允許的標頭及 HTTP 方法</td>
 </tr>
 </tbody>
 </table>
-<p>排錯練習常用的 <code>psycopg2==99.0.0</code> 是故意寫錯的版本，不能放進依賴檔。「開始 server process」也不能單憑一行證明整個服務部署成功；要對照同一次 deploy 的 commit、build 完成、migration 與 ready 結果。</p>
-<p>Runtime log 記錄請求路徑、狀態與必要錯誤代碼即可，不記錄 Authorization、履歷全文或完整 DATABASE_URL。平台設定變更後確認實際新 deploy 使用了該設定，不應假設 restart 一定會套用尚未部署的 environment 更新。</p>
+<p>排錯練習中的 <code>psycopg2==99.0.0</code> 是刻意使用的錯誤版本，請勿寫入依賴檔。要確認部署成功，請核對同一次部署的 commit、建置與 migration 結果，以及 ready 狀態。啟動程序的日誌只表示程序曾開始執行。</p>
+<p>執行階段的日誌只需記錄請求路徑、狀態與必要的錯誤代碼。請勿記錄 Authorization、履歷全文或完整的 DATABASE_URL。變更平台設定後，請確認新部署已套用設定。僅重新啟動服務，未必會套用尚未部署的環境變數變更。</p>
 <h2 id="ci">CI 與一次可回復的更新<a class="headerlink" href="#ci" title="Permanent link">¶</a></h2>
-<p>新增 <code>.github/workflows/test.yml</code> 到自己的練習 repo。Action major 版依官方 Python workflow 範例核對；若組織要求供應鏈固定版本，再改用審查過的 commit SHA：</p>
+<p>在練習 repo 中新增 <code>.github/workflows/test.yml</code>。請依官方 Python workflow 範例核對 Action 的主要版本。若組織要求將供應鏈依賴鎖定在固定版本，請改用審查過的 commit SHA。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">push</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pull_request</span><span class="p p-Indicator">]</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">permissions</span><span class="p">:</span>
@@ -5806,22 +5806,22 @@
 </span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python -m pytest -q</span>
 </span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build -t job-assistant:ci .</span>
 </span></code></pre></div>
-<p>這個 CI 只跑以記憶體 override 的 API 測試與 image build；假 DB URL 是為了載入 module，不會拿來執行 migration。它不能證明 PostgreSQL constraints 或正式環境可用，DB 整合仍依第四章實測。參考 <a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python">GitHub：Building and testing Python</a>。</p>
-<p>在 GitHub 讓 <code>test</code> 成為 main 的必要檢查，Render Auto-Deploy 設成 <strong>After <span class="kb-tip" tabindex="0" title="CI（持續整合）是每次提交程式就自動跑測試與建置；CD（持續交付）是把通過檢查的版本自動送上服務。例如 PR 的測試沒過，就不會觸發部署。">CI</span> Checks Pass</strong>；也確認沒有其他會被 skip 卻應阻擋部署的檢查。接著用一個小文件／API 說明變更走完 branch → commit → PR → merge → deploy，記下實際 commit SHA，再執行 smoke test。CI 通過表示已自動檢查的部分通過；CD 才負責把通過檢查的版本交付到服務。參考 <a href="https://render.com/docs/deploys#automatic-deploys">Render automatic deploys</a>。</p>
-<p>若新版出現程式錯誤，先暫停自動部署，從 Deploys 選已成功的版本執行 Rollback（回復到該版本），再重跑健康與讀取驗收，最後以新的修正／revert commit 修復分支，避免下一次部署把錯版送回去。Render 重用舊 build artifact；<strong>不會回復資料庫內容或把 schema 退回去</strong>。秘密若因事故被輪替，也不能回復成舊秘密。詳見 <a href="https://render.com/docs/rollbacks">Render Rollbacks</a>。</p>
-<p>Schema 更新可採 expand／contract（先擴充、再收斂）的做法：先新增允許空值或有相容預設值的欄位，部署可同時讀寫新舊格式的程式，再回填（為既有資料補上新欄位的值）與驗證，最後在確認舊版不再使用後移除舊欄位。大量回填建議另排批次，不應塞進長時間鎖表的 deploy transaction。資料庫備份需在獨立測試環境演練還原；有備份檔不等於已證明救得回來。</p>
-<h2 id="_7">自我檢核與交付紀錄<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>CI 會以記憶體 repository 取代資料庫 repository 來執行 API 測試，也會建置 image。範例的資料庫 URL 只用於載入模組。PostgreSQL 約束與正式環境是否可用，仍須另外驗證。資料庫整合依第四章的步驟實測。參考 <a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python">GitHub：Building and testing Python</a>。</p>
+<p>在 GitHub 將 <code>test</code> 設為 main 的必要檢查，並將 Render Auto-Deploy 設為 <strong>After <span class="kb-tip" tabindex="0" title="CI（持續整合）是每次提交程式就自動跑測試與建置；CD（持續交付）是把通過檢查的版本自動送上服務。例如 PR 的測試沒過，就不會觸發部署。">CI</span> Checks Pass</strong>。確認應阻擋部署的檢查都會實際執行。接著修改一小段文件或 API 說明，完成 branch → commit → PR → merge → deploy 流程，記下實際部署的 commit SHA，再執行 smoke test。CI 檢查涵蓋已設定的自動化項目，CD 負責將通過檢查的版本交付至服務。參考 <a href="https://render.com/docs/deploys#automatic-deploys">Render automatic deploys</a>。</p>
+<p>若新版出現程式錯誤，先暫停自動部署，再從 Deploys 選擇先前部署成功的版本，執行 Rollback（回復到該版本）。重新執行健康檢查與讀取驗收後，以修正或 revert commit 修復分支，避免下次重新部署有問題的版本。Render 會重用舊版的建置產物，<strong>資料庫內容與 schema 不會隨部署回復</strong>。若憑證因事故而輪替，應繼續使用輪替後的憑證。詳見 <a href="https://render.com/docs/rollbacks">Render Rollbacks</a>。</p>
+<p>Schema 更新可採 expand／contract（先擴充、再收斂）。先新增允許空值或有相容預設值的欄位，部署可同時讀寫新舊格式的程式，再回填既有資料的新欄位值並驗證。確認舊版已不再使用後，才移除舊欄位。大量回填建議另排批次，避免放入會長時間鎖表的部署交易。資料庫備份需在獨立的測試環境演練還原，才能確認備份可用。</p>
+<h2 id="_8">自我檢核與交付紀錄<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <ul>
-<li>[ ] 第一次部署：記下 repo branch、commit SHA、migration <code>0001</code>、實際 HTTPS URL 與方案。預期沒有 <code>.env</code> 進版控。</li>
-<li>[ ] 故障題：在測試環境設錯 DB hostname。預期能從 runtime／readiness 503 定位，不回頭改計分函式；修回後恢復。</li>
-<li>[ ] API 題：smoke test 完成四種資源的寫讀、50 分計算與重複申請 409。預期重啟後舊 ID 可讀。</li>
-<li>[ ] 設定題：說出本機、Compose、Render 的 DB host。預期分別是 host 位址、<code>postgres</code>、平台 internal hostname。</li>
-<li>[ ] 更新題：PR 合併後只部署 CI 通過的 commit。預期 Dashboard 與 GitHub SHA 一致。</li>
-<li>[ ] 回復題：在測試服務回到上一個成功 deploy。預期資料仍在，並能解釋哪種 schema 變更會讓舊程式無法回復。</li>
+<li>[ ] 首次部署時，記下 repo 的分支、commit SHA、migration <code>0001</code>、實際 HTTPS URL 與方案。確認 <code>.env</code> 未納入版控。</li>
+<li>[ ] 在測試環境設定錯誤的資料庫 hostname。預期能從 runtime 日誌或 readiness 回傳的 503 判斷問題出在連線設定，修正設定後恢復服務。</li>
+<li>[ ] 用 smoke test 驗證四種資源的寫入與讀取、50 分的分析結果，以及重複申請時回傳 409。重啟後應仍能用舊 ID 讀取資料。</li>
+<li>[ ] 說明本機、Compose 與 Render 使用的資料庫 host。預期分別為主機位址、<code>postgres</code> 與平台的 internal hostname。</li>
+<li>[ ] PR 合併後只部署通過 CI 的 commit，確認 Dashboard 與 GitHub 顯示的 SHA 一致。</li>
+<li>[ ] 將測試服務回復至上一次成功部署的版本。確認資料仍在，並說明哪些 schema 變更會使舊版程式無法回復。</li>
 </ul>
-<h2 id="_8">下一步<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
-<p>回到<a href="../backend-learning-path/">系列總覽</a>核對跨章成果。後續較值得做的擴充是不可變履歷版本與逐筆授權；接 LLM 前，也應把呼叫 timeout、失敗重試、輸出驗證與費用上限各自放在明確邊界。</p>
-<h2 id="_9">資料來源<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<h2 id="_9">下一步<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<p>回到<a href="../backend-learning-path/">系列總覽</a>核對各章成果。後續可優先擴充不可變的履歷版本與逐筆授權。整合 LLM 前，也應分別釐清呼叫逾時、失敗重試、輸出驗證與費用上限的處理責任。</p>
+<h2 id="_10">資料來源<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://render.com/docs/docker">Render：Docker</a></li>
 <li><a href="https://render.com/docs/web-services">Render：Web Services</a></li>
@@ -5853,7 +5853,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     

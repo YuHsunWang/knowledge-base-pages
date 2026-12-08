@@ -3856,7 +3856,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先決定資料的意思
+        定義資料關係與儲存方式
       
     </span>
   </a>
@@ -3911,12 +3911,12 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        實作驗收：持久化、競爭與交易
+        驗證持久化、併發操作與交易
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="實作驗收：持久化、競爭與交易">
+    <nav class="md-nav" aria-label="驗證持久化、併發操作與交易">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5401,7 +5401,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先決定資料的意思
+        定義資料關係與儲存方式
       
     </span>
   </a>
@@ -5456,12 +5456,12 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        實作驗收：持久化、競爭與交易
+        驗證持久化、併發操作與交易
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="實作驗收：持久化、競爭與交易">
+    <nav class="md-nav" aria-label="驗證持久化、併發操作與交易">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5623,7 +5623,7 @@
 
 <h1 id="postgresql">PostgreSQL 設計與整合：讓資料庫保護求職助理的資料<a class="headerlink" href="#postgresql" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>這一章把記憶體儲存換成 PostgreSQL，讓資料庫約束成為所有寫入者都要遵守的最後防線。</p>
+<p>本章改用 PostgreSQL 持久化儲存，由資料庫統一檢查寫入是否符合完整性約束。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5673,10 +5673,10 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>兩個 request 都先查不到 email，再各自 INSERT，仍可能產生重複帳號。API 驗證只能攔住部分錯誤；資料庫約束才是所有寫入者共同遵守的防線。本章把<a href="../backend-fastapi-api/">記憶體 API</a>換成 PostgreSQL，保留既有 router、schemas 與 service。</p>
-<p>完成後能設計五張表、解釋跨使用者關聯、以參數化 SQL 存取資料，並執行 migration、transaction 與持久化驗收。資料基準：2026-10-22；採 PostgreSQL 17、SQLAlchemy 2.0 Core、psycopg 3 與 <span class="kb-tip" tabindex="0" title="管理資料庫結構版本的工具。例如 0001 建立五張表，之後新增欄位就寫 0002，各環境依序執行即可。">Alembic</span>。先在本機備妥 PostgreSQL 17 server 與 <code>psql</code>；若尚未安裝，可先閱讀下一章的 postgres Compose 設定，只啟動該服務，再回本章完成 schema。</p>
-<h2 id="_3">先決定資料的意思<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>這是 OLTP：每個 API 讀寫少量資源，需要約束與交易，而不是以大量彙總查詢為主。PostgreSQL 也可以處理分析工作，<span class="kb-tip" tabindex="0" title="OLTP 指大量小筆讀寫的日常交易工作，OLAP 指對大量資料做彙總分析。例如新增一份履歷是 OLTP，統計全部履歷的平均分數是 OLAP。">OLTP／OLAP</span> 描述的是工作負載，不是互斥的產品分類。</p>
+<p>若兩個請求都查不到同一個 email，再各自執行 INSERT，仍可能建立重複帳號。API 驗證只能攔下部分錯誤，資料庫約束則適用於所有寫入操作。本章將<a href="../backend-fastapi-api/">原有 API</a>的儲存方式由記憶體改為 PostgreSQL，保留既有 router、schemas 與 service。</p>
+<p>完成後能設計五張表、說明如何限制跨使用者關聯，並以參數化 SQL 存取資料。實作會執行 migration 與交易，並驗證資料持久化。資料基準：2026-10-22。範例採用 PostgreSQL 17、SQLAlchemy 2.0 Core、psycopg 3 與 <span class="kb-tip" tabindex="0" title="管理資料庫結構版本的工具。例如 0001 建立五張表，之後新增欄位就寫 0002，各環境依序執行即可。">Alembic</span>。先在本機備妥 PostgreSQL 17 伺服器與 <code>psql</code>。若尚未安裝 PostgreSQL，可參照下一章的 Compose 設定，只啟動 postgres 服務，再回本章建立 schema。</p>
+<h2 id="_3">定義資料關係與儲存方式<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>本範例的 API 各端點每次讀寫少量資源，且需要約束與交易，屬於 OLTP。<span class="kb-tip" tabindex="0" title="OLTP 指大量小筆讀寫的日常交易工作，OLAP 指對大量資料做彙總分析。例如新增一份履歷是 OLTP，統計全部履歷的平均分數是 OLAP。">OLTP／OLAP</span> 描述兩類工作負載，即交易處理與大量彙總分析。PostgreSQL 可以處理兩者。</p>
 <table>
 <thead>
 <tr>
@@ -5695,32 +5695,32 @@
 </tr>
 <tr>
 <td>users → job_descriptions</td>
-<td>1:N，JD 是使用者私存資料，不是平台共享職缺</td>
+<td>1:N，JD 是各使用者分開儲存的私人資料</td>
 </tr>
 <tr>
 <td>resumes ↔ job_descriptions</td>
-<td>經 applications 表達 N:M；申請自己有狀態與分析快照</td>
+<td>透過 applications 建立 N:M 關係，每筆申請有自己的狀態與分析快照</td>
 </tr>
 <tr>
 <td>同一履歷對同一 JD</td>
-<td>一筆 application；重送回 409</td>
+<td>限建一筆申請，重複送出時回傳 409</td>
 </tr>
 <tr>
 <td>刪除 user／resume／JD</td>
 <td>有相依資料就 <span class="kb-tip" tabindex="0" title="RESTRICT 表示還有資料引用時禁止刪除，CASCADE 表示相關資料一併刪除。例如刪除履歷時，它的經歷會一起刪除；但已被申請引用的履歷不能刪。">RESTRICT</span>，避免誤刪歷史</td>
 </tr>
 <tr>
-<td>刪除 resume 的經歷</td>
-<td>經歷跟隨履歷 CASCADE；履歷若已被 application 引用仍不能刪</td>
+<td>刪除履歷時處理經歷</td>
+<td>以 CASCADE 一併刪除經歷。若履歷已被申請引用，仍禁止刪除履歷</td>
 </tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/backend-series/postgres-er.png" data-desc-position="bottom"><img alt="五張表的關係：users 對 resumes、job_descriptions、applications 都是一對多，applications 連接履歷與職缺，resume_experiences 隨履歷 CASCADE 刪除" src="../../assets/diagrams/backend-series/postgres-er.png"></a></p>
-<p>關聯欄位保留明確型別與約束；分析結果的命中、缺漏清單放 JSONB。需要單獨查詢、更新與驗證的工作經歷拆表比較直接；JSONB 也能查詢與建索引，但不會自動提供欄位間的外鍵與文件內部完整性。</p>
-<p>本系列先用 SQLAlchemy Core 的明確 SQL，讓資料庫行為可見；ORM 可以之後加，不必為了換儲存就先重寫 service。若採 ORM，<code>Session</code> 是一次工作單位，不能跨 request 分享；lazy relationship 在迴圈裡可能引發 <span class="kb-tip" tabindex="0" title="先查 1 次主資料，再為每一筆各查 1 次關聯資料，共 N+1 次查詢。例如列出 50 份履歷後逐份再查經歷，就會多出 50 次查詢。">N+1</span>，應檢查實際 SQL，再依情況用 join 或 <code>selectinload()</code>。</p>
+<p>關聯欄位有明確的型別與約束，分析結果中已符合及缺漏的技能清單則存入 JSONB。工作經歷需要單獨查詢、更新與驗證，因此獨立成表較直接。JSONB 也能查詢與建立索引，但欄位間的外鍵與文件內部的完整性仍須另外處理。</p>
+<p>本系列先透過 SQLAlchemy Core 直接撰寫 SQL，便於檢查資料庫執行的操作。可以日後再引入 ORM，目前改用 PostgreSQL 無須先重寫 service。若採用 ORM，<code>Session</code> 是一次工作單位，不能跨請求共用。在迴圈內存取延遲載入的關聯可能引發 <span class="kb-tip" tabindex="0" title="先查 1 次主資料，再為每一筆各查 1 次關聯資料，共 N+1 次查詢。例如列出 50 份履歷後逐份再查經歷，就會多出 50 次查詢。">N+1</span> 查詢，應檢查實際執行的 SQL，再視情況使用 join 或 <code>selectinload()</code>。</p>
 <h2 id="_4">建立資料庫與連線設定<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
-<p>如果你是用下一章 Compose 的 postgres 服務啟動資料庫，<code>job_assistant</code> 角色和資料庫已經由 <code>POSTGRES_USER</code>／<code>POSTGRES_DB</code> 建好，密碼就是 <code>.env</code> 的 <code>POSTGRES_PASSWORD</code>。這時跳過下面的 SQL，直接接著設定連線；再執行一次會出現「已存在」錯誤。</p>
-<p>自己安裝 PostgreSQL 的讀者，由本機管理者以 <code>psql</code> 執行以下指令；密碼由 <code>\password</code> 互動設定，不留在 SQL history。這個教學帳號同時執行 migration 與應用，正式環境宜分離 migration owner 與只具必要 DML 權限的 runtime role。</p>
+<p>若使用下一章 Compose 的 postgres 服務，<code>POSTGRES_USER</code> 與 <code>POSTGRES_DB</code> 已建立 <code>job_assistant</code> 角色與資料庫，密碼為 <code>.env</code> 中的 <code>POSTGRES_PASSWORD</code>。請跳過下方 SQL，直接設定連線，以免重複建立而出現「已存在」錯誤。</p>
+<p>若自行安裝 PostgreSQL，請以本機管理者身分在 <code>psql</code> 執行下列指令。用 <code>\password</code> 互動式設定密碼，可避免密碼留在 SQL 指令歷史中。範例共用一個帳號執行 migration 與應用程式。正式環境宜分開設定 migration owner 與 runtime role，後者僅授予必要的 DML 權限。</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">job_assistant</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">\</span><span class="n">password</span><span class="w"> </span><span class="n">job_assistant</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">job_assistant</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">job_assistant</span><span class="p">;</span>
@@ -5732,7 +5732,7 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>python<span class="w"> </span>-m<span class="w"> </span>alembic<span class="w"> </span>init<span class="w"> </span>migrations
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>migrations/sql
 </span></code></pre></div>
-<p>把密碼替換為自己設定的值；URL 裡的 <code>@</code>、<code>/</code> 等保留字元要 percent-encode。<code>postgresql+psycopg</code> 選用 psycopg 3，不能混用 psycopg2 的 dependency 名稱。<code>psql</code> 要用一般 <code>postgresql://</code> URL，不能直接使用 SQLAlchemy dialect 前綴。參考 <a href="https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#psycopg">SQLAlchemy psycopg dialect</a>。</p>
+<p>將範例中的密碼替換為實際設定的值，並對 URL 中的 <code>@</code>、<code>/</code> 等保留字元做百分比編碼。<code>postgresql+psycopg</code> 指定 psycopg 3，安裝依賴時請使用對應的套件名稱，避免混用 psycopg2。<code>psql</code> 使用標準的 <code>postgresql://</code> URL，無法直接使用 SQLAlchemy dialect 前綴。參考 <a href="https://docs.sqlalchemy.org/en/20/dialects/postgresql.html#psycopg">SQLAlchemy psycopg dialect</a>。</p>
 <p>新增 <code>app/database.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -5755,9 +5755,9 @@
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">pool_timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">connect_args</span><span class="o">=</span><span class="p">{</span><span class="s2">"connect_timeout"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>Engine 持有 pool，借出 connection 使用，不是每次 HTTP 都建永久連線。上面的 5 是本範例上限，並非通用最佳值；多 process 或多 instance 時各自都有 pool，要用「instance 數 × worker 數 × 每 pool 上限」估總量，再預留 migration 與管理連線。<code>pre_ping</code> 檢查借出時的連線存活，不會讓執行中失敗的 transaction 自動重試。</p>
+<p>Engine 管理連線池，供各次 HTTP 請求借用連線。範例將連線池上限設為 5，實際上限須依部署情況決定。每個 worker 程序各有連線池，可用「instance 數 × 每個 instance 的 worker 數 × 每個連線池的上限」估算總連線數，再預留 migration 與管理所需的連線。<code>pre_ping</code> 檢查借出時連線是否可用，執行中的交易若失敗，仍不會自動重試。</p>
 <h2 id="schema-sql">第一份 schema：可直接執行的 SQL<a class="headerlink" href="#schema-sql" title="Permanent link">¶</a></h2>
-<p>新增 <code>migrations/sql/0001_initial.sql</code>。這是第一版 migration 的固定輸入；部署過後不再修改它，後續變更另寫 revision。</p>
+<p>新增 <code>migrations/sql/0001_initial.sql</code> 作為第一版 migration 的固定輸入。部署後如需變更 schema，請另寫 revision，保留這份 SQL。</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">email</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
@@ -5820,10 +5820,10 @@
 </span><span id="__span-3-60"><a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">applications</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
 </span><span id="__span-3-61"><a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">applications_job_idx</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">applications</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">job_description_id</span><span class="p">);</span>
 </span></code></pre></div>
-<p><code>PRIMARY KEY</code> 同時保證唯一與非 NULL；identity 產生 ID，但不保證連號。<code>NOT NULL</code> 不會拒絕空字串，所以另加 CHECK。<code>TIMESTAMPTZ</code> 保存時間點，顯示時依 session 時區轉換，不會保留原始輸入的時區名稱。</p>
-<p>本產品把 email 全部轉成小寫再儲存，作為帳號識別政策。一般 <code>TEXT UNIQUE</code> 不等於忽略大小寫；service 正規化加上 DB 的 canonical CHECK，讓直接 SQL 也不能偷偷塞入另一種大小寫。這不是宣稱所有郵件服務都用相同語意；郵件格式仍由 API 驗證。</p>
-<p>若只分別驗證 <code>user_id</code>、<code>resume_id</code>、<code>job_description_id</code> 存在，仍可能把甲的履歷接到乙的申請。兩個複合 FK 保證引用者與所有者一致；對應的 <code>(user_id, id)</code> UNIQUE 是複合 FK 可參照的鍵。參考 <a href="https://www.postgresql.org/docs/17/ddl-constraints.html">PostgreSQL constraints</a>。</p>
-<p>PK／UNIQUE 會自動建索引，FK 的引用端不會自動建索引。<code>resumes</code>、<code>job_descriptions</code> 的複合鍵已支援以 <code>user_id</code> 為前綴查詢；applications 的 created index 支援某位 user 的時間排序。<code>applications_once_key</code> 已涵蓋 <code>(user_id, resume_id)</code> 前綴，不再替相同前綴建立重複 index。索引會增加寫入與儲存成本，應依查詢與刪除模式決定。</p>
+<p><code>PRIMARY KEY</code> 同時保證鍵值唯一且非 NULL。Identity 會產生 ID，但不保證連號。<code>NOT NULL</code> 仍允許空字串，因此另以 CHECK 限制。<code>TIMESTAMPTZ</code> 保存時間點，顯示時依 session 時區轉換，不會保留原始輸入的時區名稱。</p>
+<p>本產品一律將 email 轉成小寫儲存，作為帳號識別依據。一般 <code>TEXT UNIQUE</code> 會區分大小寫，因此由 service 正規化 email，再由資料庫的 canonical CHECK 拒絕以 SQL 直接寫入含大寫字元的 email。這項規則適用於本產品，個別郵件服務可能採用不同規則。郵件格式仍由 API 驗證。</p>
+<p>若只分別驗證 <code>user_id</code>、<code>resume_id</code>、<code>job_description_id</code> 是否存在，仍可能讓乙的申請引用甲的履歷。兩個複合 FK 確保申請、履歷與職缺屬於同一位使用者。對應的 <code>(user_id, id)</code> UNIQUE 提供複合 FK 可參照的鍵。參考 <a href="https://www.postgresql.org/docs/17/ddl-constraints.html">PostgreSQL constraints</a>。</p>
+<p>PK 與 UNIQUE 會自動建立索引。若需要 FK 引用端的索引，須另行建立。<code>resumes</code>、<code>job_descriptions</code> 的複合鍵已支援以 <code>user_id</code> 為前綴的查詢。applications 的建立時間索引可用來依時間列出特定使用者的申請。<code>applications_once_key</code> 已涵蓋 <code>(user_id, resume_id)</code> 前綴，無須重複建立相同前綴的索引。索引會增加寫入與儲存成本，應依查詢與刪除模式決定是否建立。</p>
 <h2 id="alembic-schema">Alembic 記錄 schema 版本<a class="headerlink" href="#alembic-schema" title="Permanent link">¶</a></h2>
 <p>替換產生的 <code>migrations/env.py</code>，不把秘密寫進 <code>alembic.ini</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">alembic</span><span class="w"> </span><span class="kn">import</span> <span class="n">context</span>
@@ -5873,12 +5873,12 @@
 </span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">downgrade</span><span class="p">():</span>
 </span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"initial schema removal requires an explicit data recovery plan"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>這個 split 只適用於上面的簡單 DDL；含函式本體或字串中分號的 migration 要用明確的 <code>op.execute()</code>，不能沿用簡單切割器。執行：</p>
+<p>這種按分號拆分 SQL 的做法只適用於上面的簡單 DDL。若 migration 包含函式本體或含分號的字串，應直接用 <code>op.execute()</code> 執行完整陳述式。接著執行下列指令。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>alembic<span class="w"> </span>upgrade<span class="w"> </span>head
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>-m<span class="w"> </span>alembic<span class="w"> </span>current
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python<span class="w"> </span>-m<span class="w"> </span>alembic<span class="w"> </span>upgrade<span class="w"> </span>head
 </span></code></pre></div>
-<p>預期 current 顯示 <code>0001 (head)</code>，第二次 upgrade 沒有額外建表。migration 與 SQL 一起進版控；不是每次啟動 API 就呼叫 <code>create_all()</code>。本系列的初始版本不提供刪表 downgrade，部署回復會保留資料，見<a href="../backend-deployment/">部署章</a>。</p>
+<p>預期 current 顯示 <code>0001 (head)</code>，第二次執行 upgrade 不會再建立資料表。migration 與 SQL 一併納入版本控制，由 migration 管理建表，無須每次啟動 API 都呼叫 <code>create_all()</code>。本系列的初始版本不提供刪表的 downgrade，部署回復會保留資料。詳見<a href="../backend-deployment/">部署章</a>。</p>
 <h2 id="postgresql-repository">PostgreSQL repository：沿用第三章介面<a class="headerlink" href="#postgresql-repository" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/postgres_repository.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">bindparam</span><span class="p">,</span> <span class="n">text</span>
@@ -5934,8 +5934,8 @@
 </span><span id="__span-7-51"><a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>        <span class="p">)</span><span class="o">.</span><span class="n">mappings</span><span class="p">()</span><span class="o">.</span><span class="n">one_or_none</span><span class="p">()</span>
 </span><span id="__span-7-52"><a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a>        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">if</span> <span class="n">row</span> <span class="k">else</span> <span class="kc">None</span>
 </span></code></pre></div>
-<p>值用 bind parameter 傳入，不應用 f-string 拼接使用者文字。表名與欄位名無法當作一般值參數綁定，這裡只從程式內固定 allowlist 選取；request 不接受任意 table 或 column。分析 dict 以 JSONB 型別綁定，不把 JSON 字串手動插進 SQL。</p>
-<p>在 <code>app/dependencies.py</code> 保留第三章的 <code>require_api_key</code> 與 bearer，移除 memory 的 import／實例，將 <code>get_repository()</code> 替換成以下版本，並補上列出的 import：</p>
+<p>資料值應透過繫結參數傳入，避免用 f-string 將使用者輸入拼接到 SQL。表名與欄位名無法當作一般值參數繫結，因此只從程式內固定的允許清單選取，請求不能指定任意表名或欄位名。分析結果的 dict 也以 JSONB 型別繫結，無須手動將 JSON 字串插入 SQL。</p>
+<p>在 <code>app/dependencies.py</code> 保留第三章的 <code>require_api_key</code> 與 bearer，移除記憶體 repository 的匯入與實例。將 <code>get_repository()</code> 改為下列版本，並補上列出的匯入項目。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.exc</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegrityError</span><span class="p">,</span> <span class="n">InterfaceError</span><span class="p">,</span> <span class="n">OperationalError</span><span class="p">,</span> <span class="ne">TimeoutError</span>
@@ -5964,8 +5964,8 @@
 </span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"database operation failed sqlstate=</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="s2">"orig"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"sqlstate"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
 </span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>        <span class="k">raise</span> <span class="n">Unavailable</span><span class="p">(</span><span class="s2">"database temporarily unavailable"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
 </span></code></pre></div>
-<p>在 <code>app/routers/api.py</code> 的 <code>get_service()</code> 把 repository 依賴改成 <code>Depends(get_repository, scope="function")</code>。這讓 yield dependency 在 endpoint 完成後、HTTP response 送出前結束：commit 如果失敗，仍能回傳錯誤，不能先送 201 再發現資料沒存下來。可先用 <code>python -c 'import inspect; from fastapi import Depends; assert "scope" in inspect.signature(Depends).parameters'</code> 確認安裝版本支援；參考 <a href="https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/">Dependencies with yield</a>。</p>
-<p><code>engine.begin()</code> 成功就 commit，有例外就 rollback。一次 endpoint 的 service 查詢與寫入共用同一連線。獨立 engine／connection 不能以這種方式拼成同一 transaction。<code>IntegrityError</code> 要在 rollback 後轉成業務錯誤；若使用 ORM Session，flush 失敗後也必須 rollback 才能重用。</p>
+<p>在 <code>app/routers/api.py</code> 的 <code>get_service()</code> 中，將 repository 的相依項目改成 <code>Depends(get_repository, scope="function")</code>。這會讓使用 yield 的相依項目在端點執行完畢後、送出 HTTP 回應前結束。若提交交易失敗，仍可回傳錯誤，避免資料尚未儲存就回傳 201。可先用 <code>python -c 'import inspect; from fastapi import Depends; assert "scope" in inspect.signature(Depends).parameters'</code> 確認安裝版本是否支援。參考 <a href="https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/">Dependencies with yield</a>。</p>
+<p><code>engine.begin()</code> 管理的區塊正常結束時會提交交易，發生例外時則回滾。同一次端點呼叫中，service 的查詢與寫入共用同一條連線。若各自使用獨立的 engine 或連線，便無法用這種方式組成同一筆交易。<code>IntegrityError</code> 要在回滾後轉成業務錯誤。若使用 ORM Session，flush 失敗後也必須先回滾才能重用該 Session。</p>
 <p>在 <code>app/main.py</code> 加入以下 import 與 route，保留其他程式：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">text</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.exc</span><span class="w"> </span><span class="kn">import</span> <span class="n">SQLAlchemyError</span>
@@ -5982,13 +5982,13 @@
 </span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">except</span> <span class="n">SQLAlchemyError</span><span class="p">:</span>
 </span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="k">return</span> <span class="n">JSONResponse</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">503</span><span class="p">,</span> <span class="n">content</span><span class="o">=</span><span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unavailable"</span><span class="p">})</span>
 </span></code></pre></div>
-<p><code>/health</code> 表示程序能處理 HTTP，<code>/ready</code> 檢查 DB 連通性。<code>SELECT 1</code> 不驗證資料表版本，因此還要另外驗證 migration 與真實寫讀流程。若要限制慢 SQL，可對 runtime role／DB 設定符合服務需求的 <code>statement_timeout</code>；連線 timeout 不是 SQL 執行 timeout。</p>
-<h2 id="_5">實作驗收：持久化、競爭與交易<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p><code>/health</code> 表示程序能處理 HTTP，<code>/ready</code> 檢查資料庫連通性。<code>SELECT 1</code> 不會檢查資料表版本，仍須確認 migration 版本並實際寫入、讀回資料。若要限制執行緩慢的 SQL，可在 runtime role 或資料庫層級設定符合服務需求的 <code>statement_timeout</code>。連線逾時設定只管建立連線，SQL 執行時間需另外限制。</p>
+<h2 id="_5">驗證持久化、併發操作與交易<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <p>先停止第三章程序，確認 <code>APP_API_KEY</code>、<code>DATABASE_URL</code> 都存在，再啟動：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>-m<span class="w"> </span>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/ready
 </span></code></pre></div>
-<p>用上一章的 curl 重建 user、resume、job、application，記下實際 ID。關閉並重開 Uvicorn，再 <code>GET /applications/{id}</code>；預期仍有原分數。第三章的六個 pytest 仍使用 override 的記憶體 repository，能檢查 API 契約，但<strong>不能取代 PostgreSQL 整合驗收</strong>。</p>
+<p>用上一章的 curl 指令重新建立使用者、履歷、職缺與申請，並記下實際回傳的 ID。重啟 Uvicorn，再呼叫 <code>GET /applications/{id}</code>，預期仍能讀到原本的分數。第三章的六個 pytest 測試仍使用替換後的記憶體 repository，可檢查 API 契約，<strong>PostgreSQL 整合仍須另行驗收</strong>。</p>
 <p>在 <code>psql</code> 連到教學資料庫後，檢查交易與經歷表。把 <code>:resume_id</code> 設為自己已建立的履歷 ID：</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="err">\</span><span class="k">set</span><span class="w"> </span><span class="n">resume_id</span><span class="w"> </span><span class="mi">1</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">BEGIN</span><span class="p">;</span>
@@ -5997,25 +5997,25 @@
 </span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">ROLLBACK</span><span class="p">;</span>
 </span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">resume_experiences</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">resume_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">resume_id</span><span class="p">;</span>
 </span></code></pre></div>
-<p>全新資料庫預期 count 為 0。ACID 在這裡可具體理解為：多個 SQL 一起成功或回復（atomicity）、約束維持有效狀態（consistency）、並行交易依隔離規則互動（isolation）、成功提交後依資料庫耐久性設定保存（durability）。隔離不代表所有請求自動串行。</p>
-<p>用兩個 <code>psql</code> session 對相同、尚不存在的 email 做 INSERT：A <code>BEGIN</code> 後 INSERT 尚不提交，B INSERT 相同 email 會等待；A COMMIT 後 B 得到 unique violation。若 A ROLLBACK，B 可以成功。這正是先 SELECT 不足、需要 UNIQUE 的原因；也可用 <code>INSERT ... ON CONFLICT</code> 設計明確的冪等行為。參考 <a href="https://www.postgresql.org/docs/17/index-unique-checks.html">PostgreSQL unique indexes 與併發</a>。</p>
+<p>全新資料庫的計數預期為 0。在本例中，ACID 的原子性（atomicity）使同一筆交易中的 SQL 一併成功或回滾，一致性（consistency）體現在由約束維持資料的有效狀態。並行交易依隔離規則互動（isolation），隔離不代表所有請求會自動串行。成功提交的結果則依資料庫的耐久性設定保存（durability）。</p>
+<p>用兩個 <code>psql</code> session 插入相同且尚未使用的 email。A 執行 <code>BEGIN</code> 後 INSERT，但先不提交。此時 B 嘗試 INSERT 相同的 email，會等待 A 完成。若 A COMMIT，B 會收到唯一性約束錯誤。若 A ROLLBACK，B 可以成功寫入。因此，即使程式先以 SELECT 查詢，仍須用 UNIQUE 防止併發寫入造成重複。也可用 <code>INSERT ... ON CONFLICT</code> 明確設計冪等行為。參考 <a href="https://www.postgresql.org/docs/17/index-unique-checks.html">PostgreSQL unique indexes 與併發</a>。</p>
 <p>查詢計畫練習：</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">applications</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 </span></code></pre></div>
-<p>小表選 sequential scan 可能合理；不應以「一定出現 Index Scan」判定是否通過。<code>ANALYZE</code> 會真的執行 SQL，寫入查詢需特別留意副作用。這裡只觀察 SELECT 的估計列數、實際列數、排序與 buffer 使用。</p>
+<p>資料表較小時，查詢計畫可能合理地選用 sequential scan，因此無須將出現 Index Scan 當作驗收條件。<code>ANALYZE</code> 會實際執行 SQL，若對寫入語句使用，須留意副作用。本例只觀察 SELECT 的估計列數、實際列數、排序與緩衝區使用情形。</p>
 <h3 id="_6">並行更新的限制<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
-<p>本版 PATCH 採最後寫入者覆蓋同欄位；不同欄位因只更新提供的欄位而可各自保留。建立 application 時 PostgreSQL 預設 Read Committed，每條 statement 看到的快照可能不同。若同時改履歷，分析可能基於修改前的文字；儲存的結果是當時計算結果，並不保證能從目前履歷重建。</p>
-<p>需要精確稽核時，下一步應把 resume／JD 做不可變版本，application 引用版本；或在同一 transaction 以固定順序 <code>SELECT ... FOR UPDATE</code> 鎖定相關資料，再計算與插入。樂觀鎖則需版本欄位與 <code>UPDATE ... WHERE version = :expected</code>，零列更新時回衝突。這些是不同產品契約，只提高隔離級別，並不能消除所有競爭。完整交易重試也只能在操作可安全重做、尚未寄信或收費時採用。</p>
+<p>本版 PATCH 只更新請求提供的欄位。並行請求若更新同一欄位，以最後寫入的值為準。若更新不同欄位，各自的變更可保留。建立申請時，PostgreSQL 預設使用 Read Committed，各 SQL 陳述式可能讀到不同的快照。若同時有人修改履歷，分析可能採用修改前的文字。保存的是當時計算的結果，日後以目前的履歷未必能重現。</p>
+<p>需要精確稽核時，應為履歷與 JD 建立不可變的版本，讓申請引用具體版本。也可在同一筆交易中，以固定順序執行 <code>SELECT ... FOR UPDATE</code> 鎖定相關資料，再計算與寫入。若採樂觀鎖，需以版本欄位搭配 <code>UPDATE ... WHERE version = :expected</code>，更新零列時回傳衝突。這些做法對應不同的產品契約，僅提高隔離級別仍無法消除所有競爭。只有在操作可安全重做，且尚未寄信或收費時，才能重試整筆交易。</p>
 <h2 id="_7">常見錯誤與自我檢核<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <ul>
-<li>[ ] Schema 題：以直接 SQL 插入甲 user、乙 resume 的 application。預期複合 FK 拒絕，不能只靠 API service。</li>
-<li>[ ] Bug 題：並行建立相同 email。預期最多一筆成功，API 將另一筆轉成 409，不回傳 DB 內部 SQL。</li>
-<li>[ ] SQL 題：經歷的結束日期早於開始日期。預期 CHECK 拒絕；NULL 結束日期可代表仍在職。</li>
-<li>[ ] 效能題：說出為何 PK／UNIQUE 不需再建相同 index，以及小表為何可能不用 index。</li>
-<li>[ ] 實作題：<code>alembic upgrade head</code> 重跑、API 重啟後讀取。預期 revision 不變、資料仍在。</li>
-<li>[ ] 邊界題：刪除已有履歷的 user。預期 RESTRICT；要真正刪除個資時，另訂經授權的清理、留存與備份政策。</li>
+<li>[ ] 直接以 SQL 插入一筆申請，讓甲的申請引用乙的履歷。即使未經 API service，複合 FK 也應拒絕寫入。</li>
+<li>[ ] 並行建立使用相同 email 的帳號。預期最多一筆成功，API 對另一筆回傳 409，且不回傳資料庫的內部 SQL。</li>
+<li>[ ] 新增結束日期早於開始日期的經歷，預期 CHECK 拒絕寫入。結束日期為 NULL 時可代表仍在職。</li>
+<li>[ ] 說明為何 PK 與 UNIQUE 無須再建相同的索引，以及資料表較小時為何可能不使用索引。</li>
+<li>[ ] 重跑 <code>alembic upgrade head</code>，再重啟 API 並讀取資料。預期 revision 不變，且仍能讀取資料。</li>
+<li>[ ] 嘗試刪除已有履歷的使用者，預期 RESTRICT 會拒絕刪除。若需刪除個資，應另訂經授權的清理、留存與備份政策。</li>
 </ul>
 <h2 id="_8">下一步<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <ul>
@@ -6053,7 +6053,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     

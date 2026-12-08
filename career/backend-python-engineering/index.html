@@ -5589,7 +5589,7 @@
 
 <h1 id="python">Python 工程化基礎：把履歷分析寫成可測試的套件<a class="headerlink" href="#python" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>這一章把履歷比對寫成純函式和 package，用測試鎖住計分規則；後面每一章都建立在它上面。</p>
+<p>這一章用純函式實作履歷比對，將程式整理成套件，並以測試確認計分規則。後續每一章都會沿用這個套件。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5639,24 +5639,24 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>履歷分析函式如果同時讀檔、計分、寫資料庫與寄信，測一次分數也可能寄出郵件。本章先把計算留在<span class="kb-tip" tabindex="0" title="相同輸入一定得到相同輸出，且不讀檔、不寫資料庫的函式。例如把兩個數字相加的函式，測試時不需要任何外部環境。">純函式</span>，把檔案與顯示交給呼叫端，完成 AI Job Application Assistant 的第一個可執行版本。</p>
-<p>完成後能建立 Python package、用 dataclass 回傳結構、替錯誤輸入定義例外，並以測試確認技能比對。已會 pandas、迴圈與基本函式即可開始。<a href="../backend-learning-path/">系列總覽</a>列出後續 API、資料庫與部署成果。</p>
-<p>資料基準：2026-10-22。以下範例採 Python 3.12；使用標準函式庫，測試工具另裝 pytest。</p>
+<p>履歷分析函式如果同時讀檔、計分、寫入資料庫與寄信，測試計分時，即使只執行一次函式也可能寄出郵件。本章用<span class="kb-tip" tabindex="0" title="相同輸入一定得到相同輸出，且不讀檔、不寫資料庫的函式。例如把兩個數字相加的函式，測試時不需要任何外部環境。">純函式</span>比對技能與計分，由呼叫端讀取檔案並輸出結果，完成 AI Job Application Assistant 的第一個可執行版本。</p>
+<p>完成後能建立 Python 套件、用 dataclass 回傳具名結果、為無效輸入定義例外，並以測試驗證技能比對結果。已會 pandas、迴圈與基本函式即可開始。後續 API、資料庫與部署的成果見<a href="../backend-learning-path/">系列總覽</a>。</p>
+<p>資料基準：2026-10-22。範例使用 Python 3.12 的標準函式庫，測試另需安裝 pytest。</p>
 <h2 id="_3">先把責任與資料契約寫清楚<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>分析腳本常由作者檢查結果；長期服務則要讓其他程式能使用結果、辨認錯誤。兩者都可以有良好結構，差別在於輸入是否受控、是否要多人維護，以及失敗後由誰處理。</p>
+<p>分析腳本通常由開發者自行檢查結果。長期運作的服務還需要讓其他程式使用結果並辨識錯誤。腳本與服務都可以有良好的程式結構，設計時的差異在於輸入是否受控、是否由多人維護，以及失敗時由誰處理。</p>
 <table>
 <thead>
 <tr>
 <th>函式或邊界</th>
-<th>負責</th>
-<th>不應順便執行</th>
+<th>職責</th>
+<th>職責範圍外的工作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>read_resume()</code></td>
 <td>讀取 UTF-8 文字檔</td>
-<td>計分、吞掉檔案錯誤</td>
+<td>計分、忽略檔案錯誤</td>
 </tr>
 <tr>
 <td><code>normalize_text()</code></td>
@@ -5675,8 +5675,8 @@
 </tr>
 <tr>
 <td><code>calculate_match_score()</code></td>
-<td>依技能集合算百分比</td>
-<td>再次解析履歷、print、存 DB</td>
+<td>根據技能集合計算百分比</td>
+<td>再次解析履歷、用 print 輸出、寫入資料庫</td>
 </tr>
 <tr>
 <td><code>analyze_resume()</code></td>
@@ -5690,8 +5690,8 @@
 </tr>
 </tbody>
 </table>
-<p>履歷與 JD 的解析目前共用同一個 helper，仍保留兩個領域入口。日後 JD 要區分「必要」與「加分」條件，可以單獨替換。這比一開始複製兩份相同解析器容易維護。</p>
-<p>本章規則刻意簡單：字典中的技能只要出現在 JD 就視為需求，否定句與加分條件也會被算入。分數是「命中需求技能數／需求技能數 × 100」，不是錄取機率，也不是語意理解。沒有辨認出需求時拒絕計分，避免讓 0 分混淆「不符合」與「無法分析」。</p>
+<p>履歷與職缺描述（JD）的解析目前共用同一個輔助函式，但保留兩個獨立入口。日後若要區分職缺的「必要」與「加分」條件，只需替換職缺的解析邏輯。共用輔助函式也比維護兩份相同的解析器容易。</p>
+<p>只要技能清單中的詞出現在 JD，就計入需求技能，否定句與加分條件也一併算入。分數按「命中需求技能數／需求技能數 × 100」計算，只反映技能詞的命中情況，無法判讀語意或估算錄取機率。若辨識不出任何需求技能，函式會拒絕計分，避免把「無法分析」誤判為 0 分的「不符合」。</p>
 <h2 id="_4">建立隔離環境與套件<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>在自己的練習目錄執行：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>ai-job-application-assistant
@@ -5703,8 +5703,8 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>app/services<span class="w"> </span>tests
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>touch<span class="w"> </span>app/__init__.py<span class="w"> </span>app/services/__init__.py
 </span></code></pre></div>
-<p><code>python -m pip</code> 使用目前 Python 對應的 pip。<code>.venv</code> 隔離已安裝套件；它不會固定套件版本，也不會隨 Git 搬到其他電腦。<code>pip freeze</code> 記錄目前環境實際安裝版本，應在乾淨環境產生。這份簡單快照未鎖定下載雜湊、作業系統與 CPU 架構；Docker 章會再處理執行環境。詳見 <a href="https://docs.python.org/3.12/tutorial/venv.html">Python venv 教學</a>。</p>
-<p>新增 <code>.gitignore</code>，在第一次 commit 以前排除產物與秘密：</p>
+<p><code>python -m pip</code> 使用目前 Python 對應的 pip。<code>.venv</code> 可隔離已安裝的套件，但無法固定版本，也不會隨 Git 移到其他電腦。<code>pip freeze</code> 記錄環境中實際安裝的套件版本，應在乾淨的環境中執行。這份快照未鎖定下載檔案的雜湊、作業系統與 CPU 架構。Docker 章會再說明如何建立執行環境。詳見 <a href="https://docs.python.org/3.12/tutorial/venv.html">Python venv 教學</a>。</p>
+<p>第一次 commit 前，先新增 <code>.gitignore</code>，排除產生的檔案與機密資料。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv/
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>__pycache__/
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>*.py[cod]
@@ -5713,7 +5713,7 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>.env.*
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>!.env.example
 </span></code></pre></div>
-<p><code>app</code> 與 <code>app.services</code> 都有 <code>__init__.py</code>，形成一般 package。從根目錄執行 <code>python -m app.cli</code>，Python 才能沿模組路徑找到它。不建議靠修改 <code>sys.path</code> 或把模組命名成 <code>json.py</code>、<code>logging.py</code> 解決 import 問題。</p>
+<p><code>app</code> 與 <code>app.services</code> 都有 <code>__init__.py</code>，因此是一般套件。在專案根目錄執行 <code>python -m app.cli</code>，讓 Python 能在模組搜尋路徑中找到它。不建議靠修改 <code>sys.path</code> 或把模組命名成 <code>json.py</code>、<code>logging.py</code> 來解決匯入問題。</p>
 <h2 id="_5">完整比對核心<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/services/matching.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -5773,8 +5773,8 @@
 </span><span id="__span-2-55"><a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>        <span class="n">missing_skills</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">required</span><span class="p">)</span> <span class="o">-</span> <span class="n">available</span><span class="p">),</span>
 </span><span id="__span-2-56"><a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>    <span class="p">)</span>
 </span></code></pre></div>
-<p>常見寫法直接用兩個 list 的長度相除，遇到重複技能或非需求技能會失真，甚至超過 100 分。這裡先正規化、去重，再驗證子集合。<code>matched_skills</code> 已經是輸入，計分函式不再偷讀未定義的 <code>resume_text</code>。</p>
-<p><code>skill in text</code> 會把 <code>sql</code> 誤配到 <code>postgresql</code>；此處用字元邊界避免這種子字串誤判。它仍有語言限制：連寫的中英文、同義詞與縮寫需要另訂規則。技能陣列排序後，API 與測試才有穩定順序。</p>
+<p>直接將兩個 list 的長度相除時，重複技能或不屬於需求的技能都可能造成分數失真，甚至超過 100 分。這裡先正規化並移除重複項目，再驗證命中技能是否為需求技能的子集合。計分函式透過參數接收 <code>matched_skills</code>，無須讀取未在函式內定義的 <code>resume_text</code>。</p>
+<p><code>skill in text</code> 會把 <code>postgresql</code> 裡的 <code>sql</code> 誤判為技能命中。這裡以字元邊界避免子字串誤判。中英文連寫、同義詞與縮寫仍需另訂比對規則。將技能清單排序，可讓 API 回應與測試結果維持一致的技能順序。</p>
 <p><span class="kb-tip" tabindex="0" title="Python 內建的語法，自動產生「只用來存資料的類別」所需的樣板。例如宣告 score 與 matched_skills 兩個欄位後，就能用 AnalysisResult(score=50.0, ...) 建立物件。">dataclass</span> 產生初始化與屬性等樣板，普通型別提示供 IDE 與靜態檢查器使用，兩者都不會自動驗證執行期輸入。<code>frozen=True</code> 阻止欄位重新賦值，但內部 list 仍可修改。第三章 API 會以 Pydantic 驗證外部輸入；核心保持不依賴 HTTP。參考 <a href="https://docs.python.org/3.12/library/dataclasses.html">dataclasses</a> 與 <a href="https://docs.python.org/3.12/library/typing.html">型別提示</a>。</p>
 <h2 id="json-logging">檔案、JSON、例外與 logging 放在呼叫端<a class="headerlink" href="#json-logging" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/cli.py</code>：</p>
@@ -5818,8 +5818,8 @@
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s1">'We require Python, SQL, AWS and Docker.'</span><span class="w"> </span>&gt;<span class="w"> </span>job.txt
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>python<span class="w"> </span>-m<span class="w"> </span>app.cli<span class="w"> </span>resume.txt<span class="w"> </span>job.txt
 </span></code></pre></div>
-<p>預期 JSON 的 <code>score</code> 是 <code>50.0</code>，<code>matched_skills</code> 是 <code>python, sql</code>，<code>missing_skills</code> 是 <code>aws, docker</code>。dataclass 先經 <code>asdict()</code> 才送給 JSON encoder；直接 <code>json.dumps(result)</code> 會出現 <code>TypeError</code>。</p>
-<p>logging 預設寫 stderr，成果 JSON 寫 stdout，便於管線接續處理。只在程式入口設定 handler，模組內取 logger 即可；不需要逐層重複加 handler。這裡的錯誤文字不含履歷內容，API 章也不會把 request body 寫入 log。新增 <code>resume.txt</code>、<code>job.txt</code> 若包含真實資料，應留在 repo 外。</p>
+<p>預期 JSON 的 <code>score</code> 是 <code>50.0</code>，<code>matched_skills</code> 是 <code>python, sql</code>，<code>missing_skills</code> 是 <code>aws, docker</code>。先用 <code>asdict()</code> 將 dataclass 物件轉成字典，再交給 JSON 編碼器。直接呼叫 <code>json.dumps(result)</code> 會引發 <code>TypeError</code>。</p>
+<p>logging 預設將日誌寫入 stderr，分析結果的 JSON 則輸出至 stdout，方便交由管線中的後續指令處理。只需在程式入口設定 handler，各模組取得 logger 即可。這裡的錯誤訊息不含履歷內容，API 章也不會把 request body 寫入日誌。若 <code>resume.txt</code>、<code>job.txt</code> 包含真實資料，請存放在 repo 之外。</p>
 <h2 id="_6">用測試確認契約<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <p>新增 <code>tests/test_matching.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
@@ -5853,11 +5853,11 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>-m<span class="w"> </span>compileall<span class="w"> </span>-q<span class="w"> </span>app
 </span></code></pre></div>
-<p>四個測試應全數通過。測試驗證計分意義與錯誤契約；<code>compileall</code> 只能抓語法錯誤，抓不到未執行路徑裡的 <code>NameError</code>。若失敗，先讀 traceback 最後的例外，再沿 stack 找回自己程式的行號。必要時在該行前用 <code>breakpoint()</code> 檢查變數，而不是加上 <code>except: pass</code>。</p>
+<p>四個測試應全數通過。測試驗證計分結果與無效輸入應引發的例外。<code>compileall</code> 只能檢查語法，無法找出未執行路徑中的 <code>NameError</code>。若檢查失敗，先從 traceback 末尾辨識例外，再沿呼叫堆疊找到自己程式中的對應行號。必要時在該行前用 <code>breakpoint()</code> 檢查變數，避免用 <code>except: pass</code> 掩蓋錯誤。</p>
 <h2 id="class-async">環境變數、class 與 async 的使用時機<a class="headerlink" href="#class-async" title="Permanent link">¶</a></h2>
-<p><code>AnalysisResult(...)</code> 建立一個物件，每次結果各自保存狀態。第三章的 repository class 會持有儲存狀態；純計算仍用函式。需要一起管理資料與生命週期時，才用 class。</p>
+<p><code>AnalysisResult(...)</code> 為每次分析建立一個物件，用來保存該次結果。第三章的 repository class 會持有儲存狀態，純計算仍由函式負責。需要一併管理資料與生命週期時，才使用 class。</p>
 <p>設定由執行環境提供。第三章會以 <code>os.environ["APP_API_KEY"]</code> 要求必要憑證，缺少就啟動失敗；<code>.env</code> 只是文字檔，Python 不會自動讀它。不應把預設的真實金鑰寫進程式。</p>
-<p>HTTP 是跨程序邊界，JSON 是其中一種資料格式。第三章啟動服務後，可用這段標準函式庫程式讀取健康狀態，並限制等待時間：</p>
+<p>HTTP 用於跨程序通訊，JSON 是其中一種可用的資料格式。第三章啟動服務後，可用以下標準函式庫範例讀取健康狀態，並限制等待時間。</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlopen</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
@@ -5865,7 +5865,7 @@
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">assert</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ok"</span>
 </span></code></pre></div>
-<p>呼叫 <code>async def</code> 函式只產生 <span class="kb-tip" tabindex="0" title="呼叫 async def 函式得到的「待執行工作」，函式本身還沒開始跑。例如只寫 fetch() 不會有結果，要寫 await fetch() 才會真的執行。">coroutine</span> 物件，需由 <code>await</code>、<code>asyncio.run()</code> 或 task 排程驅動執行。把同步網路呼叫、<code>time.sleep()</code> 或 CPU 密集計算放進 <code>async def</code>，不會自動讓它們不阻塞。第三章先用同步 <code>def</code> endpoint 配同步 repository；有支援非同步的 I/O client 時再採 async，並明確處理 timeout。詳見 <a href="https://fastapi.tiangolo.com/async/">FastAPI 的同步與非同步說明</a>。</p>
+<p>呼叫 <code>async def</code> 函式只會產生 <span class="kb-tip" tabindex="0" title="呼叫 async def 函式得到的「待執行工作」，函式本身還沒開始跑。例如只寫 fetch() 不會有結果，要寫 await fetch() 才會真的執行。">coroutine</span> 物件，還需要透過 <code>await</code>、<code>asyncio.run()</code> 或 task 排程才會執行。同步網路呼叫、<code>time.sleep()</code> 或 CPU 密集計算即使放在 <code>async def</code> 內，仍會阻塞。第三章先以同步 <code>def</code> endpoint 搭配同步 repository。有支援非同步 I/O 的 client 時，再採用 async 並明確處理逾時。詳見 <a href="https://fastapi.tiangolo.com/async/">FastAPI 的同步與非同步說明</a>。</p>
 <h2 id="_7">常見錯誤與自我檢核<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -5877,30 +5877,30 @@
 <tbody>
 <tr>
 <td><code>SyntaxError</code> 出現在 <code>ValueError(...)</code></td>
-<td>訊息要加引號；<code>return</code> 要放在函式縮排內</td>
+<td>確認訊息有加引號，並將 <code>return</code> 放在函式的縮排區塊內</td>
 </tr>
 <tr>
 <td><code>NameError: resume_text</code></td>
-<td>函式用了未傳入、也未定義的變數；修正責任與參數</td>
+<td>函式使用未傳入、也未定義的變數，應釐清函式職責與參數</td>
 </tr>
 <tr>
 <td>不同機器匯入結果不同</td>
 <td>確認啟用的環境、執行目錄、模組命名與依賴檔</td>
 </tr>
 <tr>
-<td>回傳只有分數</td>
-<td>API 還需要命中與缺漏；回傳具名結構</td>
+<td>只回傳分數</td>
+<td>回傳具名結構，提供 API 所需的分數、命中技能與缺漏技能</td>
 </tr>
 <tr>
-<td>所有錯誤都回空結果</td>
-<td>保留可預期的例外，讓邊界決定如何呈現</td>
+<td>所有錯誤都回傳空結果</td>
+<td>保留可預期的例外，在程式邊界決定如何呈現</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>[ ] Bug 題：把需求改成空集合。預期是明確 <code>ValueError</code>，不能出現除以零。</li>
-<li>[ ] 補程式題：為無命中但有需求的案例加測試。預期 0 分，所有需求都在缺漏清單。</li>
-<li>[ ] 設計題：加入寄信功能。預期新增獨立 client，不改 <code>calculate_match_score()</code> 的副作用。</li>
+<li>[ ] 將需求技能改成空集合，確認程式明確引發 <code>ValueError</code>，且不會除以零。</li>
+<li>[ ] 為職缺有需求技能、履歷沒有任何技能命中的案例新增測試。預期為 0 分，所有需求技能都列入缺漏清單。</li>
+<li>[ ] 以獨立的 client 加入寄信功能，讓 <code>calculate_match_score()</code> 維持無副作用。</li>
 <li>[ ] 實作題：從乾淨 <span class="kb-tip" tabindex="0" title="為單一專案建立的獨立 Python 套件資料夾。例如專案 A 裝 pandas 1.5、專案 B 裝 pandas 2.2，兩者不會互相影響。">venv</span> 以 <code>python -m pip install -r requirements.txt</code> 重裝，執行 CLI 與測試。預期得到相同的四個測試結果與 50 分 JSON。</li>
 </ul>
 <h2 id="_8">下一步<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
@@ -5938,7 +5938,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     

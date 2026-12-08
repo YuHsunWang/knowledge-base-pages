@@ -5472,7 +5472,7 @@
 
 <h1 id="da-de-1">DA 轉 DE 1 · 總覽：五個階段，一條水管<a class="headerlink" href="#da-de-1" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>分析師想走向資料工程師時，可以照這五個階段補工程習慣；每一關都有過關標準和練習專案。</p>
+<p>從資料分析轉向資料工程，可以依循五個階段補強工程實務。各階段都有能力檢核與練習專案。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5507,39 +5507,39 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>2025–2026 年各大學習路線的順序大致相同：先把 SQL 和 Python 練到工程等級，接著學資料建模（Kimball 的 fact／dimension 與 <span class="kb-tip" tabindex="0" title="一張表裡「一列代表什麼」。例如銷售表的一列是「某門市在某一天賣出的某個商品」，grain 就是「門市 × 日期 × 商品」。">grain</span>），然後自己做一條完整的 batch pipeline（批次資料管線，ingest → raw → staging → mart，加上排程和資料品質檢查），再進到 Docker、雲端和 CI/CD。Spark、Kafka 串流和 Iceberg 這類 Lakehouse 技術放在最後，等真的碰到需要時再學 (<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">DataTalks.Club podwiki</a>)。</p>
-<p>已經會寫程式的人，專心投入大約 3–6 個月可以走完主線；從零開始、利用下班時間學，則要 12–18 個月 (<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>; <a href="https://datawithbaraa.substack.com/p/the-ultimate-data-engineering-roadmap">Data with Baraa</a>)。對已經熟悉 Python、SQL 和 BI 工具的資料分析師來說，SQL 入門、star schema 概念和商業領域知識都可以直接跳過。真正要補的是工程習慣：Git、CLI、Docker、可上線的 Python、測試，以及 <span class="kb-tip" tabindex="0" title="同一份資料重跑多次，結果都和只跑一次相同。例如某天的資料有 1,000 列，重跑 3 次後仍是 1,000 列，而不是 3,000 列。">idempotent</span>（可重跑）的寫入方式。</p>
-<p>2026 年工具版圖變動很大：Fivetran 和 dbt Labs 在 6 月完成合併，IBM 在 3 月買下 Confluent，Iceberg 也成了四大平台都支援的開放表格格式 (<a href="https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents">Fivetran</a>; <a href="https://www.stocktitan.net/news/IBM/ibm-completes-acquisition-of-confluent-making-real-time-data-the-lbuwdbharsqe.html">StockTitan / IBM</a>; <a href="https://datalakehousehub.com/blog/iceberg-market-2026">Data Lakehouse Hub</a>)。所以學概念比背工具重要。上線之後最常讓人頭痛的也不是技術難題，而是不容易察覺的資料錯誤、重跑導致的重複資料、指標定義不一致，還有沒人負責的告警。</p>
+<p>2025–2026 年主流學習路線的順序大致相同。先把 SQL 和 Python 練到能用於資料工程，再學資料建模（Kimball 的 fact／dimension 與 <span class="kb-tip" tabindex="0" title="一張表裡「一列代表什麼」。例如銷售表的一列是「某門市在某一天賣出的某個商品」，grain 就是「門市 × 日期 × 商品」。">grain</span>）。接著實作一條完整的 batch pipeline（批次資料管線，ingest → raw → staging → mart，加上排程和資料品質檢查），再學 Docker、雲端和 CI/CD。Spark、Kafka 串流，以及 Iceberg 等 Lakehouse 技術排在最後，等實際遇到需求時再學（<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">DataTalks.Club podwiki</a>）。</p>
+<p>已經會寫程式的人，專心投入約 3–6 個月可以學完主線。從零開始並利用下班時間學習，則估計需要 12–18 個月（<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>、<a href="https://datawithbaraa.substack.com/p/the-ultimate-data-engineering-roadmap">Data with Baraa</a>）。已熟悉 Python、SQL 和 BI 工具的資料分析師，可以略過 SQL 入門、star schema 概念和商業領域知識，將時間用來補強 Git、CLI、Docker、適合正式環境的 Python 開發、測試，以及 <span class="kb-tip" tabindex="0" title="同一份資料重跑多次，結果都和只跑一次相同。例如某天的資料有 1,000 列，重跑 3 次後仍是 1,000 列，而不是 3,000 列。">idempotent</span>（冪等）的寫入方式。</p>
+<p>2026 年資料工程工具版圖大幅變動。Fivetran 和 dbt Labs 在 6 月完成合併，IBM 在 3 月收購 Confluent，Iceberg 則成為四大平台都支援的開放表格格式（<a href="https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents">Fivetran</a>、<a href="https://www.stocktitan.net/news/IBM/ibm-completes-acquisition-of-confluent-making-real-time-data-the-lbuwdbharsqe.html">StockTitan / IBM</a>、<a href="https://datalakehousehub.com/blog/iceberg-market-2026">Data Lakehouse Hub</a>）。因此，學習時應優先掌握各工具共通的概念。正式上線後，最棘手的往往是不易察覺的資料錯誤、重跑產生的重複資料、指標定義不一致，以及無人處理的告警。</p>
 <h2 id="_3">學習地圖總覽：五個階段，一條水管<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>用比喻來說：<strong>資料工程師就是蓋水管的人。</strong> 每家店、每台收銀機、每個 App 都是一口井，水（資料）從這裡冒出來，有的乾淨，有的混了泥沙，有時候還會晚到。資料工程師負責把水管接到每口井，把水引進水庫存好，用濾網過濾乾淨，再按時把水送到每個需要的人家裡：老闆的報表、分析師的 Power BI、AI 模型。水管破了要有警報，水髒了要在進門前攔下來，水費（雲端費用）也不能失控。</p>
-<p>Reis 和 Housley 把這條流程整理成 Generate、Store、Ingest、Transform、Serve 五步，再加上安全、資料管理、DataOps、架構、排程和軟體工程六條貫穿各步驟的支撐領域（undercurrents，原文稱「暗流」）。Reis 在 2026 年回顧時說，這個框架四年後依然成立，因為它講的是抽象概念而不是工具清單；他也認為成本（FinOps）可能該列為第七條暗流 (<a href="https://joereis.substack.com/p/the-data-engineering-lifecycle-and">Joe Reis 2026</a>)。</p>
+<p>可以把資料工程師想成<strong>鋪設水管的人</strong>。每家店、每台收銀機、每個 App 都像一口井，流出的水就是資料，有的乾淨，有的混了泥沙，也可能來晚了。資料工程師把各處的水接進管線，引入水庫儲存，過濾後按時送到需要的地方，例如主管的報表、分析師的 Power BI 或 AI 模型。水管破損時要告警，水質有問題時要在送達前攔截，水費（雲端支出）也要控制。</p>
+<p>Reis 和 Housley 將資料工程生命週期整理成 Generate、Store、Ingest、Transform、Serve 五步，並列出貫穿各步驟的六個領域（undercurrents，可譯為「暗流」），包括安全、資料管理、DataOps、架構、排程和軟體工程。Reis 在 2026 年回顧時指出，這個框架四年後仍適用，因為它描述的是跨工具的概念。他也認為成本（FinOps）或可列為第七條暗流（<a href="https://joereis.substack.com/p/the-data-engineering-lifecycle-and">Joe Reis 2026</a>）。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/da-to-de-roadmap/roadmap.png" data-desc-position="bottom"><img alt="DA 到 DE 學習流程圖" src="../../assets/diagrams/da-to-de-roadmap/roadmap.png"></a></p>
-<p>這張圖的順序和 DataTalks.Club、Analytics Vidhya 與 DataExpert.io 的課綱一致。最後一關畫成岔路，因為 podwiki 明白寫著 Spark、Kafka、Kubernetes、Iceberg 這類進階工具要「等限制出現才學」(<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">podwiki</a>)。</p>
+<p>這張圖的順序和 DataTalks.Club、Analytics Vidhya 與 DataExpert.io 的課綱一致。圖中把最後一個階段畫成分支，呼應 podwiki 的建議，先用現有做法，遇到限制時才學 Spark、Kafka、Kubernetes、Iceberg 等進階工具（<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">podwiki</a>）。</p>
 <blockquote>
 <p><strong>常見誤解：要先學 Hadoop</strong></p>
-<p>有個常見的過時建議是先學 Hadoop。現在主流課綱（Zoomcamp、DataExpert、podwiki）都已經沒有 Hadoop 或 MapReduce 單元，Analytics Vidhya 也只建議知道 HDFS、YARN、MapReduce 當初是為了解決什麼問題就好 (<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>; <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Zoomcamp</a>)。</p>
+<p>Zoomcamp、DataExpert 與 podwiki 的課綱已沒有 Hadoop 或 MapReduce 單元。Analytics Vidhya 也建議，入門時了解 HDFS、YARN、MapReduce 原本要解決的問題即可（<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>、<a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Zoomcamp</a>）。</p>
 </blockquote>
 <h2 id="_4">一筆銷售資料的旅程<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
-<p>用一筆交易走一遍，比較容易看出每一關在學什麼。假設 A 門市下午 3:05 賣出一瓶綠茶。</p>
+<p>以下用一筆交易對照各學習階段。假設 A 門市下午 3:05 賣出一瓶綠茶。</p>
 <table>
 <thead>
 <tr>
 <th>步驟</th>
-<th>發生什麼</th>
+<th>資料處理</th>
 <th>對應階段</th>
-<th>出錯時長什麼樣子</th>
+<th>異常範例</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1. 產生</td>
-<td>POS 寫進門市資料庫：時間、門市、商品、數量、金額</td>
+<td>POS 將時間、門市、商品、數量和金額寫入門市資料庫</td>
 <td>—</td>
-<td>收銀機時間沒校正，交易落到前一天</td>
+<td>收銀機時間未校正，交易被歸到前一天</td>
 </tr>
 <tr>
 <td>2. 擷取</td>
-<td>每 15 分鐘把新交易拉到雲端的 <span class="kb-tip" tabindex="0" title="原樣保存上游資料的地方，不做任何修改。例如上游送錯了，還能從 raw 區重新算一次，不必再跟上游要資料。">raw 區</span>，原樣保存</td>
+<td>每 15 分鐘擷取新交易，原樣儲存到雲端的 <span class="kb-tip" tabindex="0" title="原樣保存上游資料的地方，不做任何修改。例如上游送錯了，還能從 raw 區重新算一次，不必再跟上游要資料。">raw 區</span></td>
 <td>階段 2</td>
 <td>網路斷線，該時段的資料晚到</td>
 </tr>
@@ -5551,7 +5551,7 @@
 </tr>
 <tr>
 <td>4. 建模</td>
-<td>寫進 <code>fact_sales</code>，用 <code>dim_store</code>、<code>dim_product</code> 描述門市與商品</td>
+<td>將交易寫入 <code>fact_sales</code>，以 <code>dim_store</code>、<code>dim_product</code> 描述門市與商品</td>
 <td>階段 1</td>
 <td>商品改價後，舊交易被套上新價格</td>
 </tr>
@@ -5569,23 +5569,23 @@
 </tr>
 </tbody>
 </table>
-<p>DA 平常只看到第 5 步的結果。DE 要對第 2 到第 6 步負責：資料能不能準時到、重跑會不會變多、定義是不是只有一份。</p>
+<p>DA 平時只看到第 5 步的結果。DE 要為第 2 到第 6 步負責，確保資料準時送達、重跑不產生重複資料，並讓下游使用同一套定義。</p>
 <h2 id="_5">自我評估：你現在在哪一關<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>每一題能做到就打勾。從第一個沒勾的地方開始讀第 2 站。</p>
+<p>勾選已能完成的項目，再到第 2 站從第一個未勾選的階段讀起。</p>
 <ul>
 <li>[ ] 能用 window function 找出每個門市銷售前三名的商品，不靠 Excel。（階段 0）</li>
 <li>[ ] 能說清楚一張表「一列代表什麼」，並畫出 fact 與 dimension 的關係。（階段 1）</li>
-<li>[ ] 寫過一支排程程式，同一天重跑兩次，結果不會變兩倍。（階段 2）</li>
-<li>[ ] 能用 Docker 讓別人一行指令跑起你的專案。（階段 3）</li>
+<li>[ ] 寫過一支排程程式，同一天重跑兩次，結果也不會變成兩倍。（階段 2）</li>
+<li>[ ] 能用 Docker 讓其他人用一行指令啟動專案。（階段 3）</li>
 <li>[ ] 知道 Spark 的 shuffle 是什麼，看過一次 Spark UI。（階段 4）</li>
 </ul>
 <h2 id="_6">下一步<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>想知道每一關要學什麼、怎樣算過關</strong> → <a href="../da-to-de-handbook/">第 2 站：學習手冊</a></li>
 <li><strong>想知道工具怎麼挑、台灣怎麼求職</strong> → <a href="../da-to-de-tools-and-jobs/">第 3 站：工具選擇與台灣求職</a></li>
-<li><strong>pipeline 已經上線，數字對不起來</strong> → <a href="../data-pipeline-troubleshooting/">第 4 站：零售資料管線排錯手冊</a></li>
+<li><strong>資料管線已上線，數字不符預期</strong> → <a href="../data-pipeline-troubleshooting/">第 4 站：零售資料管線排錯手冊</a></li>
 </ul>
-<p>完整資料來源列在第 3 站結尾；本篇引用的連結都已附在內文。</p>
+<p>本篇引用的連結均附在內文，完整資料來源見第 3 站文末。</p>
 
 
 
@@ -5608,7 +5608,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     

@@ -3861,7 +3861,7 @@
   <a href="#service" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Service 保留產品規則
+        在 Service 實作產品規則
       
     </span>
   </a>
@@ -3894,7 +3894,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        啟動與實際送請求
+        啟動服務並傳送請求
       
     </span>
   </a>
@@ -5439,7 +5439,7 @@
   <a href="#service" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Service 保留產品規則
+        在 Service 實作產品規則
       
     </span>
   </a>
@@ -5472,7 +5472,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        啟動與實際送請求
+        啟動服務並傳送請求
       
     </span>
   </a>
@@ -5633,7 +5633,7 @@
 
 <h1 id="fastapi-api-http">FastAPI API 實作：從 HTTP 請求走到履歷分析結果<a class="headerlink" href="#fastapi-api-http" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>這一章把比對核心接成 HTTP API。每個錯誤碼都要知道是在哪一層產生的，才知道該修哪裡。</p>
+<p>本章將履歷比對功能接上 HTTP API，並說明如何從錯誤碼與請求流程找出需要修正的程式層。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5683,13 +5683,13 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p><code>GET /healthy</code> 得到 404，和 <code>/health</code> 函式除以零得到 500，修正的位置不同。先追蹤請求經過哪個邊界，再加入資料驗證與業務邏輯，才能知道該修 URL、輸入格式，還是 Python 程式。</p>
-<p>本章把<a href="../backend-python-engineering/">第一章的比對核心</a>接成完整記憶體 API。完成後能新增 route、分開 <span class="kb-tip" tabindex="0" title="三層分工。router 接 HTTP 請求，service 放產品規則，repository 負責存取資料。例如「同一組申請不可重複」屬於 service，把資料寫進資料庫屬於 repository。">router／service／repository</span>、處理 PATCH、保護資料端點，並用測試檢查 HTTP 契約。先完成 <a href="../backend-git-collaboration/">Git 分支練習</a>，在練習專案的 feature branch 工作。</p>
-<p>資料基準：2026-10-22。採 FastAPI 與 <span class="kb-tip" tabindex="0" title="檢查資料格式的 Python 套件。例如規定 limit 必須是 1 到 100 的整數，傳入 101 時會自動回 422。">Pydantic</span> 2 API；以下檔案均在 <code>ai-job-application-assistant/</code> 內。</p>
+<p>在本例中，<code>GET /healthy</code> 因路由不存在而回傳 404，若在 <code>/health</code> 函式中除以零，則會回傳 500。先追蹤請求流程，再逐步加入資料驗證與業務邏輯，有助於判斷該修正 URL、輸入格式或 Python 程式。</p>
+<p>本章沿用<a href="../backend-python-engineering/">第一章的比對核心</a>，建立以記憶體儲存資料的 HTTP API。完成後能新增路由、劃分 <span class="kb-tip" tabindex="0" title="三層分工。router 接 HTTP 請求，service 放產品規則，repository 負責存取資料。例如「同一組申請不可重複」屬於 service，把資料寫進資料庫屬於 repository。">router／service／repository</span> 的職責、處理 PATCH、保護資料端點，並用測試檢查 HTTP 契約。先完成 <a href="../backend-git-collaboration/">Git 分支練習</a>，再於練習專案的功能分支上實作。</p>
+<p>資料基準：2026-10-22。範例採用 FastAPI 與 <span class="kb-tip" tabindex="0" title="檢查資料格式的 Python 套件。例如規定 limit 必須是 1 到 100 的整數，傳入 101 時會自動回 422。">Pydantic</span> 2 API。以下檔案均位於 <code>ai-job-application-assistant/</code> 內。</p>
 <h2 id="http">HTTP 方法與錯誤要一起設計<a class="headerlink" href="#http" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/backend-series/fastapi-request-flow.png" data-desc-position="bottom"><img alt="FastAPI 請求流程：找路由、檢查 API key、驗證輸入、服務層、回傳 JSON，前四步各有提早結束的錯誤碼" src="../../assets/diagrams/backend-series/fastapi-request-flow.png"></a></p>
-<p>API key 這類 dependency 會先於 body 驗證執行：key 錯、body 也錯時，回的是 401，不是 422（FastAPI 0.159.1 實測）。</p>
-<p>依賴與驗證可能在進入 endpoint 前就結束請求，不應假定所有失敗都經過 service。<code>GET /health</code> 只觀察狀態，不需 body；GET 的安全語意是讀取不要求改變資源。POST 用於建立或執行操作；PUT 通常完整替換，PATCH 只修改提供的欄位，DELETE 刪除。HTTP 方法的語意不會自動替應用完成冪等或權限管理。參考 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-method-definitions">HTTP Semantics</a>。</p>
+<p>API key 這類相依項目會先於請求本文的驗證執行。以 FastAPI 0.159.1 實測，若 API key 錯誤，且請求本文也不符驗證規則，伺服器會先因憑證錯誤回傳 401，尚未進入可能回傳 422 的本文驗證階段。</p>
+<p>相依項目或輸入驗證可能在端點執行前就回傳錯誤，因此有些失敗不會進到 service。<code>GET /health</code> 只讀取狀態，無須提供請求本文。GET 的安全語意是讀取時不要求變更資源。POST 用於建立資源或執行操作，PUT 通常完整替換資源，PATCH 只修改提供的欄位，DELETE 則刪除資源。應用程式仍須自行處理冪等性與權限管理。參考 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-method-definitions">HTTP Semantics</a>。</p>
 <table>
 <thead>
 <tr>
@@ -5707,16 +5707,16 @@
 <td>200</td>
 </tr>
 <tr>
-<td>規則無法分析，例如 JD 沒有已知技能</td>
+<td>依比對規則無法分析，例如 JD 沒有已知技能</td>
 <td>400</td>
 </tr>
 <tr>
-<td>缺少或錯誤操作者 key</td>
-<td>401，帶 Bearer challenge</td>
+<td>缺少操作者的 API key，或 API key 錯誤</td>
+<td>401，附 Bearer challenge</td>
 </tr>
 <tr>
-<td>路由不存在／資源不存在</td>
-<td>404；兩者要靠 log 與 route 判斷</td>
+<td>路由或資源不存在</td>
+<td>404，查閱日誌與路由設定以區分原因</td>
 </tr>
 <tr>
 <td>路徑存在但方法不支援</td>
@@ -5727,12 +5727,12 @@
 <td>409</td>
 </tr>
 <tr>
-<td>輸入型別、欄位限制不符</td>
+<td>輸入型別或欄位值不符規定</td>
 <td>422</td>
 </tr>
 <tr>
-<td>未處理程式錯誤／回應結構錯誤</td>
-<td>500；修伺服器，不回傳 traceback 給 client</td>
+<td>未處理的程式錯誤，或回應結構錯誤</td>
+<td>500，須修正伺服器端程式，且不得將 traceback 回傳給用戶端</td>
 </tr>
 </tbody>
 </table>
@@ -5743,8 +5743,8 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>app/routers
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>touch<span class="w"> </span>app/routers/__init__.py
 </span></code></pre></div>
-<p>FastAPI 使用 Pydantic 處理輸入與輸出；<code>EmailStr</code> 另需 email 驗證套件，由 extra 安裝。以下用同步 <code>def</code>，FastAPI 會把同步 endpoint 放到 thread pool；直接從 <code>async def</code> 呼叫同步工具函式時，工具函式不會自動搬到 thread pool。計分若變成長時間 CPU 工作，應交給背景工作系統。參考 <a href="https://fastapi.tiangolo.com/async/">FastAPI async</a>。</p>
-<p>新版 Starlette 的 TestClient 已改以 <code>httpx2</code> 為主，舊 <code>httpx</code> 後端已標示 deprecated；這裡安裝 <code>httpx2</code> 供測試，另保留 <code>httpx</code> 給部署章的 HTTP 驗收工具。以 <a href="https://starlette.dev/testclient/">Starlette TestClient 文件</a>與實際安裝版本核對，不只依賴仍示範舊後端的教學頁。</p>
+<p>FastAPI 使用 Pydantic 處理輸入與輸出。<code>EmailStr</code> 所需的 email 驗證套件由 extra 安裝。以下端點以同步 <code>def</code> 宣告，FastAPI 會在 thread pool 中執行。若從 <code>async def</code> 直接呼叫同步工具函式，該函式不會自動改由 thread pool 執行。計分若需長時間占用 CPU，應交給背景工作系統。參考 <a href="https://fastapi.tiangolo.com/async/">FastAPI async</a>。</p>
+<p>新版 Starlette 的 TestClient 已改以 <code>httpx2</code> 為主，舊 <code>httpx</code> 後端已標示為棄用。這裡安裝 <code>httpx2</code> 供測試，另保留 <code>httpx</code> 給部署章的 HTTP 驗收工具。有些教學仍使用舊後端，請以實際安裝版本與 <a href="https://starlette.dev/testclient/">Starlette TestClient 文件</a>核對。</p>
 <p>新增 <code>app/errors.py</code>、<code>app/schemas.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">DomainError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">status_code</span> <span class="o">=</span> <span class="mi">400</span>
@@ -5839,8 +5839,8 @@
 </span><span id="__span-2-76"><a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a>    <span class="n">match_score</span><span class="p">:</span> <span class="nb">float</span>
 </span><span id="__span-2-77"><a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a>    <span class="n">analysis</span><span class="p">:</span> <span class="n">AnalysisOut</span>
 </span></code></pre></div>
-<p>輸入 model 拒絕未知欄位，輸出 model 則忽略 repository 額外回傳的欄位，例如第四章的 <code>created_at</code>。否則把 <code>extra="forbid"</code> 原封不動繼承到輸出，PostgreSQL 的完整資料列會觸發回應驗證錯誤。</p>
-<p>Pydantic 預設可能轉換型別，例如把可解析的字串轉成整數；若契約要求禁止轉換，另用 strict 設定並加測試。<code>extra="forbid"</code> 拒絕未知欄位。PATCH 透過 <code>model_dump(exclude_unset=True)</code> 區分未提供與有提供的欄位，本系列再拒絕顯式 <code>null</code>，因為資料庫不允許清空它們。詳見 <a href="https://docs.pydantic.dev/latest/concepts/models/">Pydantic models</a> 與 <a href="https://fastapi.tiangolo.com/tutorial/body-updates/">FastAPI 部分更新</a>。</p>
+<p>輸入模型拒絕未知欄位，輸出模型則忽略 repository 額外回傳的欄位，例如第四章的 <code>created_at</code>。若輸出模型也沿用 <code>extra="forbid"</code>，PostgreSQL 的完整資料列會因額外欄位而無法通過回應驗證。</p>
+<p>Pydantic 預設可能轉換型別，例如把可解析的字串轉成整數。若契約禁止轉換，請啟用 strict 設定並加入測試。<code>extra="forbid"</code> 拒絕未知欄位。PATCH 透過 <code>model_dump(exclude_unset=True)</code> 區分有提供與未提供的欄位。由於資料庫不允許將這些欄位設為空值，本系列也拒絕明確傳入的 <code>null</code>。詳見 <a href="https://docs.pydantic.dev/latest/concepts/models/">Pydantic models</a> 與 <a href="https://fastapi.tiangolo.com/tutorial/body-updates/">FastAPI 部分更新</a>。</p>
 <h2 id="repository">記憶體 repository：先練契約<a class="headerlink" href="#repository" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/repositories.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
@@ -5890,8 +5890,8 @@
 </span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>            <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">changes</span><span class="p">)</span>
 </span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>            <span class="k">return</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 </span></code></pre></div>
-<p>鎖保護單次操作，並回傳副本，避免呼叫端直接改壞儲存內容。它沒有跨多個 method 的 transaction，也不跨 process 共用。重啟、reload 或開多 worker 都會產生資料遺失或彼此不同的狀態；這個階段只開一個 worker，第四章換成 PostgreSQL。</p>
-<h2 id="service">Service 保留產品規則<a class="headerlink" href="#service" title="Permanent link">¶</a></h2>
+<p>Repository 用鎖保護單次操作，並回傳副本，避免呼叫端直接修改已儲存的資料。這個實作不支援跨多個方法的交易，記憶體資料也無法跨程序共用。重啟或 reload 會遺失資料，多個 worker 則各自保存資料。這個階段只開一個 worker，第四章改用 PostgreSQL。</p>
+<h2 id="service">在 Service 實作產品規則<a class="headerlink" href="#service" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/services/assistant.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
@@ -5942,7 +5942,7 @@
 </span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>            <span class="s2">"analysis"</span><span class="p">:</span> <span class="n">asdict</span><span class="p">(</span><span class="n">result</span><span class="p">),</span>
 </span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a>        <span class="p">})</span>
 </span></code></pre></div>
-<p>Application 代表一份履歷對一份職缺的申請。本系列把同一組合限制為一筆；若產品允許多輪申請，應新增 attempt 或版本欄位，再改 unique 規則。分析存的是建立當下的結果，日後 PATCH 履歷不會改寫舊分數。並行修改時要對應更嚴格的版本快照，第四章會說明限制。</p>
+<p>Application 代表一份履歷對一份職缺的申請。本系列規定同一組合只能建立一筆申請。若產品允許多輪申請，應新增 attempt 或版本欄位，再調整唯一性規則。系統會儲存建立申請時計算的分析結果，日後以 PATCH 修改履歷也不會改寫舊分數。若要處理並行修改，需更嚴格地記錄分析所用的版本快照。第四章會說明這項限制。</p>
 <h2 id="_4">注入儲存與操作者憑證<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/dependencies.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -5976,8 +5976,8 @@
 </span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>            <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"WWW-Authenticate"</span><span class="p">:</span> <span class="s2">"Bearer"</span><span class="p">},</span>
 </span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>        <span class="p">)</span>
 </span></code></pre></div>
-<p><code>Depends</code> 讓測試與後續資料庫章能替換 repository。<code>HTTPBearer</code> 解析 header 並讓 <code>/docs</code> 顯示授權入口；實際憑證判斷仍由應用完成。參考 <a href="https://fastapi.tiangolo.com/reference/security/">FastAPI security tools</a>。</p>
-<p>這個 key 是單一操作者權限，可管理所有求職者。它不是每位 user 的登入 token，不應靠 body 裡的 <code>user_id</code> 授權；若發展成多人 SaaS，service 必須從可信登入憑證取得身分，再限制每筆讀寫。操作者 key 不應放進公開前端 JavaScript。</p>
+<p><code>Depends</code> 讓測試與後續的資料庫實作能替換 repository。<code>HTTPBearer</code> 解析請求標頭，並讓 <code>/docs</code> 顯示授權入口。應用程式仍須自行驗證憑證。參考 <a href="https://fastapi.tiangolo.com/reference/security/">FastAPI security tools</a>。</p>
+<p>這個 API key 授權單一操作者管理所有求職者資料。若發展為多人 SaaS，service 必須從個別使用者的可信登入憑證取得身分，再逐筆限制讀寫權限。請求本文中的 <code>user_id</code> 不能作為授權依據，操作者的 API key 也不應寫入公開的前端 JavaScript。</p>
 <h2 id="router">Router 與入口<a class="headerlink" href="#router" title="Permanent link">¶</a></h2>
 <p>新增 <code>app/routers/api.py</code> 與 <code>app/main.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
@@ -6089,12 +6089,12 @@
 </span><span id="__span-7-39"><a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"job-application-assistant"</span><span class="p">}</span>
 </span></code></pre></div>
 <p><span class="kb-tip" tabindex="0" title="瀏覽器限制網頁讀取不同網址（來源）資料的規則。例如網頁在 http://localhost:5173，要呼叫 http://127.0.0.1:8000 的 API，API 必須先允許該來源。">CORS</span> 以 scheme、host、port 的組合判斷 origin，限制的是瀏覽器跨來源讀取，不能取代伺服器認證。預設不開跨來源存取；本機前端若是 <code>http://localhost:5173</code>，要明確加入 <code>CORS_ORIGINS</code>，<code>http://127.0.0.1:5173</code> 是另一個 origin。詳見 <a href="https://fastapi.tiangolo.com/tutorial/cors/">FastAPI CORS</a>。</p>
-<h2 id="_5">啟動與實際送請求<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>第一個終端啟用 venv，在根目錄執行；key 每次產生不同，不要提交：</p>
+<h2 id="_5">啟動服務並傳送請求<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>在第一個終端啟用 venv，並於專案根目錄執行下列指令。每次都會產生不同的 API key，請勿提交至版控。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">APP_API_KEY</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_urlsafe(32))'</span><span class="k">)</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>python<span class="w"> </span>-m<span class="w"> </span>uvicorn<span class="w"> </span>app.main:app<span class="w"> </span>--reload<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>
 </span></code></pre></div>
-<p><code>app.main</code> 是 module，冒號後的 <code>app</code> 是其中的 FastAPI 物件。<code>ModuleNotFoundError</code> 先查執行目錄、檔案與環境；<code>--reload</code> 只供開發。第二個終端需設定相同的 <code>APP_API_KEY</code>，不應重新產生另一把；在第二個終端以 <code>export APP_API_KEY='同一把實際的 key'</code> 設定。依序送請求：</p>
+<p><code>app.main</code> 是模組，冒號後的 <code>app</code> 是其中的 FastAPI 物件。遇到 <code>ModuleNotFoundError</code> 時，先檢查執行目錄、檔案與環境。<code>--reload</code> 只供開發使用。請在第二個終端以 <code>export APP_API_KEY='同一把實際的 key'</code> 設定與第一個終端相同的 <code>APP_API_KEY</code>，再依序傳送下列請求。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/health
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>curl<span class="w"> </span>-i<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$APP_API_KEY</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"email":"learner@example.com","name":"Learner"}'</span><span class="w"> </span>http://127.0.0.1:8000/users
@@ -6108,7 +6108,7 @@
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"title":"Updated Resume"}'</span><span class="w"> </span>http://127.0.0.1:8000/resumes/1
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>curl<span class="w"> </span>-i<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$APP_API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="s1">'http://127.0.0.1:8000/resumes?user_id=1&amp;limit=20'</span>
 </span></code></pre></div>
-<p>上例 ID 只在全新記憶體程序成立；已有資料時用實際回傳 ID。POST 應回 201；申請分數 50，PATCH 只改標題，履歷文字保留。也可開 <code>/docs</code>，在 Authorize 輸入 key，再用產生的 OpenAPI 文件呼叫。把 Python 物件回傳後，FastAPI 會驗證 response model、序列化並建立 HTTP response；函式 <code>return</code> 本身並不是網路傳輸。</p>
+<p>上例的 ID 適用於記憶體中尚無資料的程序。若已有資料，請使用 API 實際回傳的 ID。POST 應回傳 201，申請分數應為 50。PATCH 只修改標題，保留履歷文字。也可以開啟 <code>/docs</code>，在 Authorize 輸入 API key，再從互動式 OpenAPI 文件呼叫端點。函式以 <code>return</code> 傳回 Python 物件後，FastAPI 才會依回應模型驗證資料，序列化後建立 HTTP 回應。</p>
 <h2 id="_6">自動驗證完整流程<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <p>新增 <code>tests/test_api.py</code>：</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
@@ -6168,15 +6168,15 @@
 </span></code></pre></div>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
 </span></code></pre></div>
-<p>連同第一章應有六個測試通過。每個 API 測試使用全新 repository，不能依賴執行順序。測試預設會把未處理的伺服器例外重新拋給測試端；若刻意檢查 500 HTTP 回應，用 <code>TestClient(app, raise_server_exceptions=False)</code>，並在 context manager 中啟動 lifespan。</p>
+<p>加上第一章的測試，預期共有六個測試通過。每個 API 測試使用全新的 repository，不能依賴執行順序。測試預設會將未處理的伺服器例外重新拋給測試端。若要檢查 HTTP 500 回應，請使用 <code>TestClient(app, raise_server_exceptions=False)</code>，並透過 context manager 啟動 lifespan。</p>
 <h2 id="_7">常見錯誤與自我檢核<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <ul>
-<li>[ ] 路由題：呼叫 <code>/healthy</code>、<code>POST /health</code>。預期分別 404、405，<code>health_check()</code> 都不會以該方法執行。</li>
-<li>[ ] 驗證題：送空白文字、負數 ID、<code>limit=101</code>。預期 422；將路徑參數、query 與 body 的來源說清楚。</li>
-<li>[ ] 商業規則題：建立兩位 user，混用其中一人的履歷與另一人的 job。預期 409；不存在的 user 先回 404。</li>
-<li>[ ] Bug 題：在暫時的測試 route 中除以零。預期 log 有 traceback，client 收到 500；完成後移除故障 route。</li>
-<li>[ ] 設計題：把同步 DB 呼叫改包在 <code>async def</code>。預期指出 event loop 仍會被阻塞，不能只改宣告。</li>
-<li>[ ] 實作題：新增 API 前，先寫 method、輸入、狀態碼、service 規則與測試。預期 router 不直接計分，也不自己操作 SQL。</li>
+<li>[ ] 呼叫 <code>/healthy</code> 與 <code>POST /health</code>。預期分別回傳 404 與 405，兩次請求都不會執行 <code>health_check()</code>。</li>
+<li>[ ] 傳入空白文字、負數 ID 或 <code>limit=101</code>。預期回傳 422，並能指出出錯的是請求本文、路徑參數或查詢參數。</li>
+<li>[ ] 建立兩位使用者，用其中一人的履歷申請另一人的職缺。預期回傳 409。若指定的使用者不存在，會先回傳 404。</li>
+<li>[ ] 在臨時測試路由中執行除以零。預期日誌中有 traceback，用戶端收到 500。驗證後移除故障路由。</li>
+<li>[ ] 將同步資料庫呼叫放進 <code>async def</code>，說明為何只改函式宣告仍會阻塞 event loop。</li>
+<li>[ ] 新增 API 前，先定義 HTTP 方法、輸入、狀態碼與 service 規則，並撰寫測試。確認 router 未直接計分或執行 SQL。</li>
 </ul>
 <h2 id="_8">下一步<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <ul>
@@ -6213,7 +6213,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     

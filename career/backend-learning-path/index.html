@@ -3733,7 +3733,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        學習順序與每關成果
+        學習順序與各章成果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        求職助理的架構與 API
       
     </span>
   </a>
@@ -3744,7 +3755,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        完成品會怎麼工作
+        共用名稱與執行環境
       
     </span>
   </a>
@@ -3755,7 +3766,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        共用名稱與執行環境
+        自我檢核：跨章驗收
       
     </span>
   </a>
@@ -3766,17 +3777,6 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        自我檢核：跨章驗收
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         延伸閱讀（本站）
       
     </span>
@@ -3785,7 +3785,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料來源
@@ -5329,7 +5329,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        學習順序與每關成果
+        學習順序與各章成果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        求職助理的架構與 API
       
     </span>
   </a>
@@ -5340,7 +5351,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        完成品會怎麼工作
+        共用名稱與執行環境
       
     </span>
   </a>
@@ -5351,7 +5362,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        共用名稱與執行環境
+        自我檢核：跨章驗收
       
     </span>
   </a>
@@ -5362,17 +5373,6 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        自我檢核：跨章驗收
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         延伸閱讀（本站）
       
     </span>
@@ -5381,7 +5381,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         資料來源
@@ -5501,19 +5501,19 @@
 
 <h1 id="python">後端工程學習路線：從 Python 到可部署的求職助理<a class="headerlink" href="#python" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>這個系列用一個求職助理專案，把 Python 腳本一路做成有測試、有資料庫、能上線的 HTTPS 服務。</p>
+<p>本系列以一個求職助理專案為例，說明如何為 Python 腳本加入測試、整合資料庫，並部署成 HTTPS 服務。</p>
 </blockquote>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>一份履歷分析腳本可以算出分數，卻還不能替別人保存履歷、處理重複帳號，或在重啟後留下結果。這套教材用 <strong>AI Job Application Assistant</strong> 把這些缺口逐一補上，適合會 Python 函式與 SQL 查詢、尚未獨立完成後端服務的讀者。</p>
-<p>六章共用同一個專案。先實作可測試的技能比對，再加 HTTP API、資料庫與部署。完成後能透過有 API key 保護的 HTTPS 介面管理使用者資料、履歷、職缺與申請紀錄。比對先用規則完成；LLM、PDF 解析與寄信是後續擴充，教材不把關鍵字命中率稱為模型預測。</p>
-<p>資料基準：2026-10-22。教學採 Python 3.12、Pydantic 2、SQLAlchemy 2.0 API 與 PostgreSQL 17；這是本系列的相容性選擇，不代表它們是最新版。套件實際解析版本由讀者環境產生的 <code>requirements.txt</code> 記錄。</p>
-<h2 id="_2">學習順序與每關成果<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>一份履歷分析腳本可以算出分數。要把它做成後端服務，還需要能保存履歷、處理重複帳號，並在重啟後讀回分析結果。本系列用 <strong>AI Job Application Assistant</strong> 示範如何補齊這些功能，適合會撰寫 Python 函式及 SQL 查詢、尚未獨立完成後端服務的讀者。</p>
+<p>六章共用同一個專案。先實作可測試的技能比對，再加入 HTTP API 與資料庫，最後部署服務。完成後能透過有 API key 保護的 HTTPS 介面管理使用者資料、履歷、職缺與申請紀錄。技能比對依規則計算，結果只表示關鍵字命中率。LLM、PDF 解析與寄信留待後續擴充。</p>
+<p>資料基準：2026-10-22。本系列以 Python 3.12、Pydantic 2、SQLAlchemy 2.0 API 與 PostgreSQL 17 作為範例的相容版本。實際安裝的套件版本記錄在練習環境產生的 <code>requirements.txt</code>。</p>
+<h2 id="_2">學習順序與各章成果<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>順序</th>
 <th>文章</th>
-<th>做完後應交付</th>
+<th>預期成果</th>
 </tr>
 </thead>
 <tbody>
@@ -5525,7 +5525,7 @@
 <tr>
 <td>2</td>
 <td><a href="../backend-git-collaboration/">Git 協作實戰</a></td>
-<td>精準提交、功能分支、衝突解決與 PR 說明</td>
+<td>範圍清楚的提交、功能分支、衝突解決與 PR 說明</td>
 </tr>
 <tr>
 <td>3</td>
@@ -5549,11 +5549,11 @@
 </tr>
 </tbody>
 </table>
-<p>標成「新增」的檔案建立一次；標成「替換」的檔案用該章完整版本取代。除非另有說明，指令都在 <strong>練習專案</strong> <code>ai-job-application-assistant/</code> 根目錄執行。程式碼區塊上方標示目的檔案時，把完整區塊存到該路徑。</p>
-<p>建議依序完成。尤其應先讓 API 在本機通過測試，再開始處理 Docker。已有後端經驗可以跳章，但要先滿足該章的前置成果。</p>
-<h2 id="_3">完成品會怎麼工作<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>標示「新增」的檔案只需建立一次。標示「替換」時，請用該章提供的完整版本覆蓋原檔。除非另有說明，指令都在 <strong>練習專案</strong> <code>ai-job-application-assistant/</code> 根目錄執行。程式碼區塊上方若標示檔案路徑，請將整段程式碼存至該路徑。</p>
+<p>建議依序完成各章，並先在本機確認 API 通過測試，再進行 Docker 化。已有後端經驗的讀者可以跳章，但仍需先備妥該章要求的前置成果。</p>
+<h2 id="api">求職助理的架構與 API<a class="headerlink" href="#api" title="Permanent link">¶</a></h2>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/backend-series/overview.png" data-desc-position="bottom"><img alt="完成品架構：用戶端經 Render、FastAPI、服務層、資料存取層到 PostgreSQL，服務層呼叫技能比對並把結果存成 JSONB 快照" src="../../assets/diagrams/backend-series/overview.png"></a></p>
-<p>範例的 <code>users</code> 是操作者管理的求職者資料。<code>APP_API_KEY</code> 是單一操作者的憑證，能存取全部資料；<code>user_id</code> 只是關聯鍵。要開放多人自行登入，需要另做身分驗證與逐筆授權，不應把來自 request body 的 <code>user_id</code> 當成登入身分。練習只使用虛構履歷。</p>
+<p>範例的 <code>users</code> 是由操作者管理的求職者資料。單一操作者持有 <code>APP_API_KEY</code>，可存取全部資料。<code>user_id</code> 僅用來關聯資料。若要開放多人自行登入，需要另外實作身分驗證與逐筆授權，不應把 request body 傳入的 <code>user_id</code> 當成登入身分。練習只使用虛構履歷。</p>
 <table>
 <thead>
 <tr>
@@ -5564,11 +5564,11 @@
 <tbody>
 <tr>
 <td><code>GET /health</code>、<code>GET /ready</code></td>
-<td>程序存活、資料庫可用性；<code>/ready</code> 在資料庫章加入</td>
+<td>分別檢查程序是否存活與資料庫是否可用。<code>/ready</code> 在資料庫章加入</td>
 </tr>
 <tr>
 <td><code>POST /users</code></td>
-<td>新增求職者；相同 email 回 409</td>
+<td>新增求職者，email 重複時回傳 409</td>
 </tr>
 <tr>
 <td><code>POST /resumes</code>、<code>GET /resumes/{id}</code></td>
@@ -5576,7 +5576,7 @@
 </tr>
 <tr>
 <td><code>GET /resumes?user_id=1&amp;limit=20</code></td>
-<td>有上限地列出履歷</td>
+<td>列出履歷，限制回傳筆數</td>
 </tr>
 <tr>
 <td><code>PATCH /resumes/{id}</code></td>
@@ -5592,8 +5592,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_4">共用名稱與執行環境<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
-<p>專案使用 <code>app/</code> 作為 Python package、<code>app.main:app</code> 作為 <span class="kb-tip" tabindex="0" title="Python 網頁程式與伺服器之間的溝通規則。例如 app.main:app 表示伺服器（如 uvicorn）會到 app/main.py 載入名為 app 的物件來處理請求。">ASGI</span> 入口、<code>job_assistant</code> 作為本機資料庫名稱。API 路徑叫 <code>/jobs</code>，SQL table 固定叫 <code>job_descriptions</code>。Docker Compose 的服務名稱固定是 <code>app</code> 與 <code>postgres</code>。</p>
+<h2 id="_3">共用名稱與執行環境<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>Python 套件位於 <code>app/</code>，<span class="kb-tip" tabindex="0" title="Python 網頁程式與伺服器之間的溝通規則。例如 app.main:app 表示伺服器（如 uvicorn）會到 app/main.py 載入名為 app 的物件來處理請求。">ASGI</span> 入口為 <code>app.main:app</code>，本機資料庫名稱為 <code>job_assistant</code>。職缺 API 的路徑是 <code>/jobs</code>，對應的資料表是 <code>job_descriptions</code>。Docker Compose 的服務名稱為 <code>app</code> 與 <code>postgres</code>。</p>
 <table>
 <thead>
 <tr>
@@ -5608,7 +5608,7 @@
 <td><code>DATABASE_URL</code></td>
 <td><code>postgresql+psycopg://...@127.0.0.1:5432/job_assistant</code></td>
 <td>同格式，host 改成 <code>postgres</code></td>
-<td>由平台 internal URL 轉成 psycopg dialect</td>
+<td>將平台的內部連線 URL 轉成 psycopg dialect 格式</td>
 </tr>
 <tr>
 <td><code>APP_API_KEY</code></td>
@@ -5630,22 +5630,22 @@
 </tr>
 </tbody>
 </table>
-<p>Bash 指令適用 Linux、macOS 與 WSL。先備工具為 Python 3.12 與 Git；第四章另需 PostgreSQL 17 及 <code>psql</code>，第五章另需 Docker Engine／Desktop 與 Compose plugin，第六章需自己的 GitHub 與 Render 帳號。安裝方式依各平台官方文件；部署所需付費方案由讀者自行選擇。</p>
-<h2 id="_5">自我檢核：跨章驗收<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>Bash 指令適用於 Linux、macOS 與 WSL。請先備妥 Python 3.12 與 Git。第四章另需 PostgreSQL 17 及 <code>psql</code>，第五章需要 Docker Engine／Desktop 與 Compose plugin，第六章需要自己的 GitHub 與 Render 帳號。安裝方式請參考各平台官方文件。部署所需的付費方案可自行選擇。</p>
+<h2 id="_4">自我檢核：跨章驗收<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
-<li>[ ] 用 Python 輸入含 Python、SQL 的履歷，以及要求 Python、SQL、AWS、Docker 的職缺，得到 50 分、兩項命中與兩項缺漏。</li>
-<li>[ ] 以 API 建立 user、resume、job、application，保存回傳 ID；重啟 API 後仍讀得到 application。</li>
-<li>[ ] 同一組申請重送回 409；不存在的履歷回 404；空白履歷回 422；沒有憑證回 401。</li>
-<li>[ ] 更新履歷後，舊 application 仍保留原分析快照；它不會自動重算。</li>
+<li>[ ] 用 Python 比對包含 Python、SQL 的履歷與要求 Python、SQL、AWS、Docker 的職缺，確認結果是 50 分、兩項命中與兩項缺漏。</li>
+<li>[ ] 以 API 建立 user、resume、job、application 並記下回傳的 ID。重啟 API 後，確認仍可讀取 application。</li>
+<li>[ ] 確認各種錯誤的狀態碼。重送同一組申請回傳 409，查詢不存在的履歷回傳 404，送出空白履歷回傳 422，未提供憑證回傳 401。</li>
+<li>[ ] 更新履歷後，確認既有 application 仍保留原分析快照，且未自動重算。</li>
 <li>[ ] 在另一個環境以同一份依賴檔和 image 設定啟動，不依賴原電腦的 <code>.venv</code>。</li>
-<li>[ ] 能在 Render 記下實際 deploy commit、執行 smoke test，並解釋程式回復與資料庫回復的差別。</li>
+<li>[ ] 記錄 Render 實際部署的 commit，執行 smoke test，並說明程式回復與資料庫回復的差別。</li>
 </ul>
-<h2 id="_6">延伸閱讀（本站）<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h2 id="_5">延伸閱讀（本站）<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../da-to-de-roadmap/">DA 轉 DE 1 · 總覽</a> — 想往資料管線與平台發展</li>
 <li><a href="../da-to-ds-roadmap/">DA 轉 DS 1 · 總覽</a> — 想往模型與實驗發展</li>
 </ul>
-<h2 id="_7">資料來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h2 id="_6">資料來源<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <p>各章文末另列該章的技術核對來源。</p>
 <ul>
 <li><a href="https://docs.python.org/3.12/tutorial/venv.html">Python：虛擬環境與套件</a></li>
@@ -5676,7 +5676,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月7日 09:46:04 UTC">2026年12月7日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
   </span>
 
     
