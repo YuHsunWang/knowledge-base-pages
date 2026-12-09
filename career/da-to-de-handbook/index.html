@@ -3622,6 +3622,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-rag-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分支：AI 資料管線（RAG 與 embedding）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5392,6 +5403,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-rag-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分支：AI 資料管線（RAG 與 embedding）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5551,10 +5573,11 @@
 </tbody>
 </table>
 <p>以下時程以<strong>每週約 10 小時</strong>估算，參考 podwiki 的 12 週學習安排和 Analytics Vidhya 的 6 個月計畫，再依讀者背景調整。podwiki 也提醒，12 週是參考時程，已熟悉 SQL 和 Python 的讀者可以更快完成（<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">podwiki</a>）。</p>
+<p><strong>搭配 AI 學習。</strong> 每個階段的核心範例建議先自己寫一次，再請 AI 產生同一份程式，比較兩者的差異。各階段的過關標準也加入一項審查要求：讓 AI 產生程式，找出其中的錯誤，並寫一個能抓到這個錯誤的測試。實際工作中，程式愈來愈常由 AI 產生，判斷程式是否正確的能力，比從零寫出程式更常用到。</p>
 <h2 id="0-12-sql34">階段 0：基礎工具，分析師約需 1–2 週補強 SQL、3–4 週練習工程實務<a class="headerlink" href="#0-12-sql34" title="Permanent link">¶</a></h2>
 <p><strong>要學什麼。</strong> 進階 SQL 著重 CTE、window function、recursive CTE、EXPLAIN 與 query plan 的判讀、partition pruning，以及 nested/struct 型別。練習用 Python 串接各系統，包括處理 API 分頁、重試與異常資料，並熟悉檔案 I/O、標準函式庫、Polars 或 pandas，以及 pytest。也要掌握 Linux/bash、Git 的分支與 PR 流程，以及基礎網路觀念（<a href="https://www.startdataengineering.com/">Start Data Engineering</a>、<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>）。</p>
-<p><strong>為什麼。</strong> 在 Machado 看來，學進階 SQL 時，能有效率地建立資料模型比記住冷門語法更重要（<a href="https://www.startdataengineering.com/post/how-to-get-better-at-advanced-sql/">Start Data Engineering</a>）。他在 2026 年整理 AI 時代資料工程師的六項技能，第一項是「用 SQL 定義轉換，用 Python 黏合系統」，最後一項是「看懂 LLM 生成的程式碼」（<a href="https://www.startdataengineering.com/post/data-engineering-skills-in-age-of-ai/">Start Data Engineering 2026</a>）。使用 AI 輔助開發時，仍要能判斷生成的程式碼是否正確。</p>
-<p><strong>過關標準。</strong> 能判讀一段 SQL 的 grain 和資料掃描量。能寫出處理 API 分頁、失敗時自動重試的 Python 腳本，並加上 logging、型別提示與 pytest 測試。能在終端機完成 clone、建立分支、commit 與開 PR。網路方面可將 port、localhost 與容器網路的差異、SSH、環境變數與 secrets，以及 VPC 和防火牆的基本概念列為入門目標。</p>
+<p><strong>為什麼。</strong> 在 Machado 看來，學進階 SQL 時，能有效率地建立資料模型比記住冷門語法更重要（<a href="https://www.startdataengineering.com/post/how-to-get-better-at-advanced-sql/">Start Data Engineering</a>）。他在 2026 年 6 月整理 AI 時代資料工程師的六項技能，第一項是「用 SQL 定義轉換，用 Python 串接各系統」，第六項是「LLM 能產生程式碼，但你必須看懂它」（<a href="https://www.startdataengineering.com/post/data-engineering-skills-in-age-of-ai/">Start Data Engineering 2026</a>）。AI 能很快寫出分頁與重試邏輯，學習重點因此從「寫得出來」轉向「判斷寫得對不對」。</p>
+<p><strong>過關標準。</strong> 能判讀一段 SQL 的 grain 和資料掃描量。能寫出處理 API 分頁、失敗時自動重試的 Python 腳本，並加上 logging、型別提示與 pytest 測試。能在終端機完成 clone、建立分支、commit 與開 PR。網路方面可將 port、localhost 與容器網路的差異、SSH、環境變數與 secrets，以及 VPC 和防火牆的基本概念列為入門目標。另請 AI 產生同一支 API 腳本，找出它漏處理的邊界情況，例如最後一頁、速率限制，或重試後重複寫入，並寫一個 pytest 測試抓到這個錯誤。</p>
 <p><strong>快速通道。</strong> 工作上已使用 SQL 和 Python 的分析師，技能可能已接近 DE 的入門水準。建議用 1–2 週補強 query plan 和 partition pruning，再用約 3–4 週練習工程實務。將 notebook 改寫成 package，加入 logging、retry 和 pytest，並練習使用 CLI 和 Git。</p>
 <p><strong>推薦資源。</strong> Start Data Engineering 的<a href="https://www.startdataengineering.com/post/advanced-sql/">進階 SQL 系列</a>，以及 <a href="https://www.dataexpert.io/program/free-community-boot-camp">DataExpert.io 免費 Community Boot Camp</a> 的 analytical patterns 模組。</p>
 <p><strong>階段專案。</strong> 選一段每週都要手動重跑的報表 SQL，改寫成可從 CLI 傳入日期參數的腳本，並用 Git 管理版本。</p>
@@ -5581,10 +5604,10 @@
 <li><code>COUNT(column)</code> 只計算該欄位非 NULL 的列，<code>COUNT(*)</code> 則計算所有列。兩個計數不一致時，可先檢查這項差異。</li>
 </ul>
 <h2 id="1-bi">階段 1：運用 BI 經驗學資料建模<a class="headerlink" href="#1-bi" title="Permanent link">¶</a></h2>
-<p><strong>要學什麼。</strong> 依序學正規化與 OLTP、Kimball 維度建模（<span class="kb-tip" tabindex="0" title="fact table 記錄「發生了什麼事」的數字，例如每筆銷售的金額；dimension table 描述事件的背景，例如商品、門市、日期。SCD（Slowly Changing Dimension，緩慢變動維度）指 dimension 的資料會隨時間改變時怎麼記錄。例如某商品 4 月售價 30 元、5 月改為 35 元，SCD2 會保留兩列並各自記下有效期間，所以 4 月的銷售仍對得上 30 元。">fact</span>、dimension、grain、conformed dimension、Bus Matrix），接著學 SCD Type 0/1/2 與每日儲存完整快照的替代做法，最後學供下游使用的 OBT（One Big Table）。Data Vault 先知道有這種方法即可。</p>
-<p><strong>為什麼。</strong> Reis 將因欄式儲存和算力便宜就忽略 Kimball 的想法稱為「危險的無知」（<a href="https://joereis.substack.com/p/is-kimball-still-relevant">Joe Reis</a>）。他在 2026 年 2 月的調查（n=1,101）中，<strong>89% 的受訪者表示建模讓他們感到痛苦，只有 5% 使用 semantic model（語意模型）</strong>（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）。就學習規劃而言，可將建模視為目前最明顯、也最少人補強的技能缺口。</p>
+<p><strong>要學什麼。</strong> 依序學正規化與 OLTP、Kimball 維度建模（<span class="kb-tip" tabindex="0" title="fact table 記錄「發生了什麼事」的數字，例如每筆銷售的金額；dimension table 描述事件的背景，例如商品、門市、日期。SCD（Slowly Changing Dimension，緩慢變動維度）指 dimension 的資料會隨時間改變時怎麼記錄。例如某商品 4 月售價 30 元、5 月改為 35 元，SCD2 會保留兩列並各自記下有效期間，所以 4 月的銷售仍對得上 30 元。">fact</span>、dimension、grain、conformed dimension、Bus Matrix），接著學 SCD Type 0/1/2 與每日儲存完整快照的替代做法，再學供下游使用的 OBT（One Big Table），最後在 semantic layer 定義共用指標。Data Vault 先知道有這種方法即可。</p>
+<p><strong>為什麼。</strong> Reis 將因欄式儲存和算力便宜就忽略 Kimball 的想法稱為「危險的無知」（<a href="https://joereis.substack.com/p/is-kimball-still-relevant">Joe Reis</a>）。他在 2026 年 2 月的調查（n=1,101）中，<strong>89% 的受訪者回報至少一項建模上的痛點，只有 5% 使用 semantic model（語意模型）</strong>（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）。就學習規劃而言，可將建模視為目前最明顯、也最少人補強的技能缺口。AI agent 普及後，semantic layer 也從進階主題變成基礎能力。agent 要靠明確的指標定義與欄位說明，才能產生口徑正確的查詢。Reis 在 2026 年 3 月的調查中，49% 的受訪者認為建模與 semantic layer 會是 2027 年最重要的技能（<a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis</a>）。</p>
 <p><strong>SCD2 的替代做法。</strong> Beauchemin 建議每次執行都將整張 dimension 存為新的 partition 快照，以取代維護 SCD2 的 upsert。他認為這樣較簡單、可重現，且儲存成本低於工程師的時間成本（<a href="https://maximebeauchemin.medium.com/functional-data-engineering-a-modern-paradigm-for-batch-data-processing-2327ec32c42a">Maxime Beauchemin</a>）。建議練習兩種做法，面試時能說明其中的取捨也可加分。</p>
-<p><strong>過關標準。</strong> 能根據業務問題繪製 Bus Matrix，說明每張 fact table 的 grain，並用 SQL 或 dbt 建立 fact 和 dim。能為商品價格或門市屬性實作 SCD2，並使用 <span class="kb-tip" tabindex="0" title="倉儲自己產生的流水號，例如上表的 product_key。同一個商品可以有多個版本，每個版本有自己的 key。">surrogate key</span>。</p>
+<p><strong>過關標準。</strong> 能根據業務問題繪製 Bus Matrix，說明每張 fact table 的 grain，並用 SQL 或 dbt 建立 fact 和 dim。能為商品價格或門市屬性實作 SCD2，並使用 <span class="kb-tip" tabindex="0" title="倉儲自己產生的流水號，例如上表的 product_key。同一個商品可以有多個版本，每個版本有自己的 key。">surrogate key</span>。能為每個 model 與關鍵欄位撰寫 description，並在 semantic layer 定義至少一個指標，例如既存店營收。選配練習是透過 dbt MCP server 讓 AI 工具讀取專案，詢問同一個指標，再核對回答與 SQL 結果是否一致。</p>
 <p><strong>快速通道。</strong> 經常使用 BI 工具的人，通常已熟悉資料表關聯、fact/dim 和 grain，可以快速複習。重點是把原本在 BI 模型中定義的關聯移到上游，用 SQL 在倉儲建立模型。零售業的 POS 資料可用來對照 Kimball 的零售銷售案例。</p>
 <p><strong>推薦資源。</strong> Kimball 與 Ross 的 <em>The Data Warehouse Toolkit</em>、Start Data Engineering 的 fact/dim 與 SCD2 系列、DataExpert 的維度建模模組。</p>
 <p><strong>階段專案。</strong> 設計一套零售 star schema，包含 <code>fact_sales</code>、<code>dim_store</code>、<code>dim_product</code> 和 <code>dim_date</code>。用 SCD2 保留商品價格的歷史版本，並撰寫 grain 說明文件（<a href="https://datadriven.io/data-engineer-portfolio">DataDriven</a>）。</p>
@@ -5628,9 +5651,9 @@
 </ul>
 <p><strong>預估時間。</strong> 從零開始 3–4 週，分析師 1–2 週。</p>
 <h2 id="2">階段 2：以第一條資料管線檢驗入門能力<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
-<p><strong>要學什麼。</strong> 用 dlt 練習 ingestion，掌握 incremental load、schema 推斷和 state。用 dbt 建立 staging 和 mart，實作 test、snapshot 與 incremental model，再選一個排程工具（優先考慮 Airflow 3）。資料品質方面，練習 freshness、volume、schema、uniqueness、null 與 referential 檢查，以及 write-audit-publish。尤其要掌握 <strong>idempotent 寫入與 <span class="kb-tip" tabindex="0" title="資料漏抓或算錯之後，回頭把過去某段日期重新計算補上。例如 3 月 5 日的資料漏抓，修好後只重跑 3 月 5 日那一天，而不是整年重來。">backfill</span></strong>。</p>
+<p><strong>要學什麼。</strong> 用 dlt 練習 ingestion，掌握 incremental load、schema 推斷和 state。用 dbt 建立 staging 和 mart，實作 test、snapshot 與 incremental model，再選一個排程工具（優先考慮 Airflow 3）。資料品質方面，練習 freshness、volume、schema、uniqueness、null 與 referential 檢查，以及 write-audit-publish。尤其要掌握 <strong>idempotent 寫入與 <span class="kb-tip" tabindex="0" title="資料漏抓或算錯之後，回頭把過去某段日期重新計算補上。例如 3 月 5 日的資料漏抓，修好後只重跑 3 月 5 日那一天，而不是整年重來。">backfill</span></strong>。若管線中有 LLM 步驟，例如將商品評論分類，Airflow 3.4 的 common.ai provider 已提供 <code>@task.llm</code> 與 <code>@task.agent</code>，並能在 agent 呼叫工具前要求人工核准（<a href="https://airflow.apache.org/blog/airflow-3.4.0/">Apache Airflow</a>）。入門階段知道有這個選項即可。</p>
 <p><strong>為什麼。</strong> Idempotency 是資料管線可靠性的基本要求。依照 Beauchemin 的做法，task 要維持純粹且結果確定，寫入時覆寫整個 partition，以取代 UPDATE 或 APPEND，確保重試與回補的安全。驗證時，用同一份輸入執行兩次，確認輸出的列數和內容完全一致（<a href="https://datalakehousehub.com/blog/2026-02-de-best-practices-04-idempotent-pipelines">DataLakehouseHub</a>）。</p>
-<p><strong>過關標準。</strong> 管線能每天自動執行，並在模擬單日失敗後安全回補。上游新增欄位或變更型別時，管線會明確報錯，避免悄悄寫入 NULL。README 包含架構圖、grain 定義、執行方式，以及一則故障處理紀錄。</p>
+<p><strong>過關標準。</strong> 管線能每天自動執行，並在模擬單日失敗後安全回補。上游新增欄位或變更型別時，管線會明確報錯，避免悄悄寫入 NULL。README 包含架構圖、grain 定義、執行方式，以及一則故障處理紀錄。由 AI 產生的 dbt model，須和手寫的 model 一樣通過 unique、not null 與筆數檢查，才能合併。</p>
 <p><strong>推薦資源。</strong> <a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">DataTalksClub Data Engineering Zoomcamp</a> 模組 2–4（排程、dlt、BigQuery、dbt）。課程免費，約 9 週。取得證書須參加 live cohort、完成期末專案並通過互評。另可參考 Start Data Engineering 的<a href="https://www.startdataengineering.com/post/data-engineering-project-for-beginners-batch-edition/">新手 batch 專案</a>。</p>
 <p><strong>階段專案。</strong> 對分析師而言，可優先採用 Machado 建議的做法。選一個反覆出現的 ad hoc 查詢，釐清使用者、要解決的問題和更新頻率，再改成定期執行的 SQL 資料管線，並套用 fact/dim 和 SCD2。向使用者示範成果，再請資深 DE 提供意見（<a href="https://www.startdataengineering.com/post/data-analyst-to-data-engineer/">Start Data Engineering</a>）。在工作之外，則依公開 API → dlt → DuckDB/Postgres → dbt → Airflow → Power BI 的順序實作一條本機管線，整套放進 Docker Compose。</p>
 <p><strong>動手範例。</strong> 要讓每日載入可以安全重跑，最簡單的做法是在同一個 transaction 內分兩步處理，先刪除當天的資料，再重新寫入。</p>
@@ -5652,8 +5675,8 @@
 <p><strong>預估時間。</strong> 約 6–8 週，分析師在這個階段能縮短的時間有限。</p>
 <h2 id="3">階段 3：雲端部署與工程實務<a class="headerlink" href="#3" title="Permanent link">¶</a></h2>
 <p><strong>要學什麼。</strong> 熟悉 Docker/Compose，選擇一個雲端平台（在台灣可優先考慮 GCP BigQuery 或 AWS）。掌握 IAM、PII 與資料治理的基本觀念、BigQuery 的 partitioning 與 clustering、Parquet，以及 Terraform 入門。用 GitHub Actions 在每個 PR 執行 <code>dbt build</code>。</p>
-<p><strong>為什麼。</strong> Stack Overflow 2026 年調查中，Docker/Compose 使用率 <strong>59.1%</strong>，Kubernetes 26%，Terraform 18.3%（<a href="https://virtualizationreview.com/articles/2026/10/06/stack-overflow-survey-aws-leads-cloud-usage-azure-and-google-nearly-tied.aspx">Virtualization Review</a>）。建議把 Docker 列為必修，Terraform 和 K8s 則可作為加分項。雲端費用跟處理的資料量成正比，所以儲存要為讀取最佳化。</p>
-<p><strong>過關標準。</strong> 其他人執行 <code>git clone</code> 後，能用一行指令在本機啟動專案。用 Terraform 建立的雲端資源，刪除後可以重建。PR 須通過測試才可合併。也要能說明一項查詢的掃描量（bytes）與費用。</p>
+<p><strong>為什麼。</strong> Stack Overflow 2026 年調查中，Docker/Compose 使用率 <strong>59.1%</strong>，Kubernetes 26%，Terraform 18.3%（<a href="https://virtualizationreview.com/articles/2026/10/06/stack-overflow-survey-aws-leads-cloud-usage-azure-and-google-nearly-tied.aspx">Virtualization Review</a>）。建議把 Docker 列為必修，Terraform 和 K8s 則可作為加分項。雲端費用跟處理的資料量成正比，所以儲存要為讀取最佳化。程式多由 AI 產生時，CI 是合併前的最後一道關卡。每個 PR 自動執行 <code>dbt build</code> 與測試，才能在上線前攔下 AI 寫錯的 SQL。</p>
+<p><strong>過關標準。</strong> 其他人執行 <code>git clone</code> 後，能用一行指令在本機啟動專案。用 Terraform 建立的雲端資源，刪除後可以重建。PR 須通過測試才可合併。也要能說明一項查詢的掃描量（bytes）與費用。讓 AI 工具連線倉儲時，使用唯讀且只開放 mart 的服務帳號，並設定單次查詢的 maximum bytes billed。</p>
 <p><strong>推薦資源。</strong> Zoomcamp 模組 1（Docker、Postgres、Terraform、GCP）。證照可考慮 GCP Professional Data Engineer（US$200）或 AWS Data Engineer Associate（US$150，65 題、130 分鐘）(<a href="https://www.datacamp.com/blog/best-data-engineer-certifications">DataCamp</a>; <a href="https://careery.pro/blog/data-engineer-careers/aws-data-engineer-certification-guide">Careery</a>)。</p>
 <p><strong>階段專案。</strong> 用公開的零售類資料將階段 2 的管線部署至 BigQuery。專案應包含 star schema、SCD2 商品維度、一次 backfill 示範和一次 schema 變更示範，並由 Terraform 和 GitHub Actions 管理。</p>
 <p><strong>動手範例。</strong> 以下是讓 Postgres 與資料管線一起執行的最小 <code>compose.yaml</code> 設定。</p>
@@ -5682,7 +5705,7 @@
 </ul>
 <p><strong>預估時間。</strong> 階段 2 加階段 3 合計約 8–12 週。</p>
 <h2 id="4">階段 4：遇到實務限制時再學進階技術<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
-<p><strong>要學什麼。</strong> 深入理解 Spark 的 shuffle、broadcast join、AQE 和 skew，以及 Lakehouse 與 Iceberg 的 snapshot、catalog 和 time travel。掌握 Kafka 的 topic、partition、consumer group、exactly-once 和 schema registry，需要時再學 Flink。其他進階主題包括成本管理（FinOps）、治理、lineage 與 catalog、semantic layer，以及 RAG 與 embedding pipeline。</p>
+<p><strong>要學什麼。</strong> 深入理解 Spark 的 shuffle、broadcast join、AQE 和 skew，以及 Lakehouse 與 Iceberg 的 snapshot、catalog 和 time travel。掌握 Kafka 的 topic、partition、consumer group、exactly-once 和 schema registry，需要時再學 Flink。其他進階主題包括成本管理（FinOps）、治理、lineage 與 catalog。RAG 與 embedding pipeline 另列為下方的 AI 資料管線分支。</p>
 <p><strong>為什麼。</strong> 各平台對開放表格格式的支援逐漸趨同。Snowflake 與 Databricks 對 Iceberg v3 的支援均已正式發布（GA），Apache Polaris 則在 2026 年 2 月 18 日成為 Apache 頂級專案（<a href="https://datalakehousehub.com/blog/iceberg-market-2026">Data Lakehouse Hub</a>，該文作者任職 Dremio，觀點可能偏向廠商）。Reis 的調查顯示 <strong>44% 的團隊用 warehouse、27% 用 lakehouse、12% 混合</strong>（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）。</p>
 <p><strong>過關標準。</strong> 能在 Spark UI 找出因 skew 而拖慢整個 stage 的 task，並解決傾斜問題。能解釋 Iceberg 刪除資料後舊檔案仍在的原因。能以 Kafka 建一條模擬 POS 事件的串流，說明 at-least-once 如何造成重複資料，以及如何去重。</p>
 <p><strong>階段專案。</strong> 模擬 POS 事件 → Kafka/Redpanda → Flink 或 Spark → Iceberg；或用 Spark 處理比記憶體還大的資料集，加上成本監控。</p>
@@ -5704,6 +5727,12 @@
 <li>串流沒分清「事件時間」和「處理時間」，晚到的資料被算進錯的時段。</li>
 </ul>
 <p><strong>預估時間。</strong> 3–6 個月，視目標職缺而定。</p>
+<h2 id="ai-rag-embedding">分支：AI 資料管線（RAG 與 embedding）<a class="headerlink" href="#ai-rag-embedding" title="Permanent link">¶</a></h2>
+<p>這條分支與階段 4 平行，完成階段 2 後即可開始。目標職缺若提到 RAG、向量資料庫或 LLM 應用，建議優先學習這條分支。</p>
+<p><strong>要學什麼。</strong> 文件擷取與解析、切塊（chunking）、embedding 產生、向量資料庫（例如 pgvector），以及 <span class="kb-tip" tabindex="0" title="Retrieval-Augmented Generation，先從資料中檢索相關段落，再交給 LLM 根據這些段落回答。例如客服 AI 先找出退貨規定的段落，再回答顧客問題。">RAG</span> 的檢索流程。工程重點與一般資料管線相同，包括增量更新、冪等寫入，以及來源刪除時同步刪除向量。</p>
+<p><strong>為什麼。</strong> 台灣已有職缺把這類經驗列為必要條件。例如華邦電子 2026 年 11 月刊登的高雄「資料與 AI 應用工程師」職缺，要求 3 年以上經驗，並具備 RAG 架構設計、embedding 流程建置與向量資料庫整合的實作經驗（<a href="https://freehire.me/jobs/gao-xiong-zi-liao-yu-ai-ying-yong-gong-cheng-shi-winbond-electronics-qiecicwx">freehire 職缺頁</a>）。單一職缺無法代表整體市場，但可看出 DE 與 AI 應用的分工正在重疊。</p>
+<p><strong>過關標準。</strong> 能建立一條增量的 embedding 管線，同一份文件重跑不會產生重複向量。來源文件刪除或修改後，向量庫會同步更新。能說明切塊大小如何影響檢索結果，並用一組固定問題比較調整前後的檢索品質。</p>
+<p><strong>階段專案。</strong> 以商品說明或門市常見問題建立 pgvector 索引，用 Airflow 每日增量更新，並記錄 embedding 模型的版本，以便日後重建索引。</p>
 <h2 id="_2">分析師可沿用的能力與專案<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>統計與實驗設計的訓練也適用於資料工程。DataExpert 將 KPI 與實驗設計列為獨立模組，semantic layer 和指標治理則是本文建議在 2026 年優先補強的技能缺口。既有的分析專案（例如擷取評論做情緒分析）可以加上定期執行的增量爬取、idempotent 載入、dbt test、CI 和資料品質儀表板，藉此展示工程能力（<a href="https://datadriven.io/data-engineer-portfolio">DataDriven</a>）。</p>
 <h2 id="_3">下一步<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
@@ -5734,7 +5763,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月9日 05:18:50 UTC">2026年12月9日</span>
   </span>
 
     

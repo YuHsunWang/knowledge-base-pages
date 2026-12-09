@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="2026 年資料工程工具怎麼挑、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
+        <meta name="description" content="2026 年資料工程工具怎麼挑、AI 對 DE 求職的影響、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
       
       
       
@@ -67,7 +67,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="DA 轉 DE 3 · 工具選擇與台灣求職 - Shane's Knowledge Base">
-<meta property="og:description" content="2026 年資料工程工具怎麼挑、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
+<meta property="og:description" content="2026 年資料工程工具怎麼挑、AI 對 DE 求職的影響、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
 <meta property="og:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/career/da-to-de-tools-and-jobs.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -75,7 +75,7 @@
 <meta property="og:url" content="https://yuhsunwang.github.io/knowledge-base-pages/career/da-to-de-tools-and-jobs/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="DA 轉 DE 3 · 工具選擇與台灣求職 - Shane's Knowledge Base">
-<meta property="twitter:description" content="2026 年資料工程工具怎麼挑、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
+<meta property="twitter:description" content="2026 年資料工程工具怎麼挑、AI 對 DE 求職的影響、台灣 DE 職缺與薪資、從 analytics engineer 轉 DE 的路徑、作品集與證照。">
 <meta property="twitter:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/career/da-to-de-tools-and-jobs.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -3620,7 +3620,7 @@
   <a href="#analytics-engineer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        台灣求職：建議先從 analytics engineer 做起
+        台灣求職：先在公司內部累積經驗，再以 analytics engineer 為跳板
       
     </span>
   </a>
@@ -5362,7 +5362,7 @@
   <a href="#analytics-engineer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        台灣求職：建議先從 analytics engineer 做起
+        台灣求職：先在公司內部累積經驗，再以 analytics engineer 為跳板
       
     </span>
   </a>
@@ -5623,10 +5623,16 @@
 <td>Docker 使用率 59.1% (<a href="https://virtualizationreview.com/articles/2026/10/06/stack-overflow-survey-aws-leads-cloud-usage-azure-and-google-nearly-tied.aspx">Virtualization Review</a>)</td>
 </tr>
 <tr>
-<td>AI 時代</td>
-<td>建模 + semantic layer</td>
-<td>RAG/embedding pipeline、pgvector</td>
-<td>82% 的受訪者每天用 AI，只有 10% 將 AI 納入工作流程（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）</td>
+<td>AI 輔助開發</td>
+<td>一項 AI coding 工具，加上審查與測試習慣</td>
+<td>dbt MCP server、agent 工作流程</td>
+<td>2026 年 1 月調查（n=1,101）中 82% 的受訪者每天用 AI，但只有約 10% 將 AI 嵌入多數工作流程（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）；3 月調查（n=194）中 57% 表示 AI 讓寫程式明顯變快（<a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis</a>）</td>
+</tr>
+<tr>
+<td>給 AI 用的資料</td>
+<td>建模 + semantic layer + 欄位說明</td>
+<td>RAG/embedding pipeline、pgvector、Airflow common.ai</td>
+<td>remote dbt MCP server 於 2025 年 10 月正式推出（<a href="https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics">dbt Labs</a>）；Airflow 3.4 的 common.ai provider 可在 DAG 中執行 LLM 與 agent 任務（<a href="https://airflow.apache.org/blog/airflow-3.4.0/">Apache Airflow</a>）</td>
 </tr>
 <tr>
 <td>雲端平台</td>
@@ -5638,8 +5644,8 @@
 </table>
 <p>掌握 DAG、retry、backfill 和資料感知相依等排程概念後，選一項工具練習即可。若以台灣職缺為目標，可優先考慮 Airflow 3。Cake 上台北「Airflow」搜尋結果的第一頁 10 筆職缺都提到 Airflow。這類搜尋快照無法用來估算市占率。Power BI 使用者也可留意 Microsoft Fabric 的 DP-700 證照（約 US$165）。這項考試推出時間較短，對求職的幫助仍待驗證（<a href="https://www.datacamp.com/blog/best-data-engineer-certifications">DataCamp</a>）。</p>
 <h2 id="_2">實務上會遇到的問題：多半不會報錯，只是數字不對<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>資料管線上線後，最常見的問題是資料已出錯，排程卻沒有報錯。常見情境有資料晚到、重複、重跑後結果有誤，以及指標定義不一致。第 4 站「零售資料管線排錯手冊」整理了四類情境的排查順序，涵蓋資料品質、可靠性、效能與成本、組織與治理，可依症狀查閱。</p>
-<h2 id="analytics-engineer">台灣求職：建議先從 analytics engineer 做起<a class="headerlink" href="#analytics-engineer" title="Permanent link">¶</a></h2>
+<p>資料管線上線後，最常見的問題是資料已出錯，排程卻沒有報錯。常見情境有資料晚到、重複、重跑後結果有誤，以及指標定義不一致。第 4 站「零售資料管線排錯手冊」整理了五類情境的排查順序，涵蓋資料品質、可靠性、效能與成本、組織與治理，以及 AI 相關情境，可依症狀查閱。</p>
+<h2 id="analytics-engineer">台灣求職：先在公司內部累積經驗，再以 analytics engineer 為跳板<a class="headerlink" href="#analytics-engineer" title="Permanent link">¶</a></h2>
 <p>台灣 DE 職缺通常要求 Python、進階 SQL、ETL 與資料管線經驗、熟悉一個雲端平台，以及 Git 和 Linux。Airflow、Docker/K8s、Spark/Hadoop 常列為加分項（<a href="https://blog.104.com.tw/data-engineer-career/">104職場力</a>、<a href="https://www.michaelpage.com.tw/zh/job-detail/sr-data-engineer-%E5%85%A8%E7%90%83%E9%A0%98%E5%85%88%E8%A3%BD%E9%80%A0%E6%A5%AD/ref/jn-092025-6842730?lang=en">Michael Page TW</a>）。以下是對各產業職缺特徵的粗略歸納。</p>
 <ul>
 <li><strong>金融與傳產</strong>　使用地端 Hadoop/Hive 與 MSSQL/Oracle，正逐步移至雲端。</li>
@@ -5648,23 +5654,25 @@
 <li><strong>外商或區域型科技公司</strong>　薪資明顯較高。</li>
 </ul>
 <p><strong>薪資資料很分散，參考價值有限。</strong> 104 薪資情報列出的平均月薪為 3 年以下約 <strong>5.9 萬</strong>、3–5 年約 6.4 萬、5–10 年約 6.6 萬，資料年份與計算方法未列明（<a href="https://blog.104.com.tw/data-engineer-career/">104職場力</a>）。CakeResume 上的金融科技 Senior DE 職缺（4 年經驗）年薪為 120–160 萬，Sr. BigData Engineer/TL（5 年經驗）為 180–250 萬，其中一份職缺說明明列「AI coding tools」（<a href="https://www.cake.me/jobs/Kafka/in-Taiwan">CakeResume</a>）。薪資規劃上，建議把 104 的平均值當作下限參考。</p>
-<p><strong>轉職路徑。</strong> 分析師可沿用 SQL、判斷資料品質的經驗、領域知識與溝通能力，並補強 pandas 以外的 Python 開發能力、ETL 設計、Spark/Kafka、雲端，以及 Docker、Terraform 和 Git（<a href="https://www.interviewquery.com/p/data-analyst-to-data-engineer">Interview Query</a>）。Analytics engineer 通常較容易入門，在成熟團隊裡薪資也常接近 DE（<a href="https://dataengineeracademy.com/blog/analytics-engineer-vs-data-engineer/">Data Engineer Academy</a>）。對分析師而言，以下是較穩健的轉職順序。</p>
+<p><strong>初階職缺變少。</strong> Indeed Hiring Lab 的美國資料顯示，截至 2026 年 5 月，初階職缺年減 7.5%，資深職缺年增 14.7%。2026 年第一季軟體開發職缺中，初階職缺只占 4.5%。Indeed 認為 AI、遠端工作與利率環境都可能是原因，並未歸因於單一因素（<a href="https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/">Indeed Hiring Lab</a>）。台灣目前沒有可直接對照的統計，但這個趨勢讓「沒有正式管線經驗、直接應徵 DE」的路線更難走。另一個變化是 DE 與 AI 應用的分工開始重疊，部分台灣職缺已把 RAG 與向量資料庫列為必要條件，學習方式見第 2 站的 AI 資料管線分支。</p>
+<p><strong>轉職路徑。</strong> 分析師可沿用 SQL、判斷資料品質的經驗、領域知識與溝通能力，並補強 pandas 以外的 Python 開發能力、ETL 設計、Spark/Kafka、雲端，以及 Docker、Terraform 和 Git（<a href="https://www.interviewquery.com/p/data-analyst-to-data-engineer">Interview Query</a>）。Analytics engineer 通常較容易入門，在成熟團隊裡薪資也常接近 DE（<a href="https://dataengineeracademy.com/blog/analytics-engineer-vs-data-engineer/">Data Engineer Academy</a>）。不過 AE 的工作內容也在改變。dbt Labs 在 2026 年 6 月把 AE 描述為系統設計者、治理負責人與 AI context provider（<a href="https://www.getdbt.com/blog/the-analytics-engineer-in-2026-system-designer-governance-owner-ai-context-provider">dbt Labs</a>）；Zach Wilson 則把撰寫 Spark/SQL 程式列為被 AI 取代風險偏高的工作，概念性建模列為風險低的工作（<a href="https://blog.dataexpert.io/p/the-2026-ai-data-engineer-roadmap">DataExpert.io</a>）。轉向 AE 時，重點應放在建模、指標定義與治理，單純撰寫 SQL 轉換的工作最容易交給 AI。對分析師而言，以下是較穩健的轉職順序。</p>
 <ol>
-<li>分析師 → AE：dbt、倉儲建模、Git/CI。</li>
+<li>分析師 → AE：dbt、倉儲建模、semantic layer、Git/CI。</li>
 <li>AE → DE：排程、ingestion、IaC、Spark/串流。</li>
 </ol>
 <blockquote>
 <p><strong>實務提醒：從公司內部轉，風險最低</strong></p>
-<p>若有內部轉職機會，建議接手一條既有的報表管線（例如 POS 或會員資料 → DW → BI），重構為有測試、受版控的 dbt model，再交由排程器執行。這樣可在職稱變更前累積維運正式資料管線的經驗。台灣的 DE 工作可能使用「資料工程師」、「大數據工程師」或「Backend (Data)」等職稱，須從職缺說明判斷實際工作內容。</p>
+<p>若有內部轉職機會，建議接手一條既有的報表管線（例如 POS 或會員資料 → DW → BI），重構為有測試、受版控的 dbt model，再交由排程器執行。這樣可在職稱變更前累積維運正式資料管線的經驗。初階職缺減少後，這類實績的價值更高，建議優先於對外投遞。台灣的 DE 工作可能使用「資料工程師」、「大數據工程師」或「Backend (Data)」等職稱，須從職缺說明判斷實際工作內容。</p>
 </blockquote>
-<p><strong>作品集與面試。</strong> 建議做兩三個完整的端到端專案，使用真實且持續更新的資料，以呈現獨立實作的能力。作品應附上 README，並避免照抄教學或將 secrets 寫死在程式裡。提供架構圖、加入測試與 CI，以及採用符合目標職缺的技術，都能加分。資料品質監控系統較少出現在作品集中，因此較容易讓人留下印象（<a href="https://datadriven.io/data-engineer-portfolio">DataDriven</a>）。面試常見題型包括去重、sessionization、每組取 top-N、SCD 和 partition 技巧，建議同時用 SQL 和 Python 做限時練習。台灣的專案題材包括政府資料開放平台或 TWSE 每日行情的增量擷取，以及 YouBike 即時資料串流。</p>
-<p><strong>作品集 README 要回答的五個問題。</strong> 面試官通常只能快速瀏覽 repo，因此建議在 README 開頭交代以下內容。</p>
+<p><strong>作品集與面試。</strong> 建議做兩三個完整的端到端專案，使用真實且持續更新的資料，以呈現獨立實作的能力。作品應附上 README，並避免照抄教學或將 secrets 寫死在程式裡。提供架構圖、加入測試與 CI，以及採用符合目標職缺的技術，都能加分。資料品質監控系統較少出現在作品集中，因此較容易讓人留下印象（<a href="https://datadriven.io/data-engineer-portfolio">DataDriven</a>）。面試常見題型包括去重、sessionization、每組取 top-N、SCD 和 partition 技巧，建議同時用 SQL 和 Python 做限時練習。練習時也可以先請 AI 寫出解答，再自行找出其中的錯誤，這和工作中審查 AI 產出的情境相同。台灣的專案題材包括政府資料開放平台或 TWSE 每日行情的增量擷取，以及 YouBike 即時資料串流。</p>
+<p><strong>作品集 README 要回答的六個問題。</strong> 面試官通常只能快速瀏覽 repo，因此建議在 README 開頭交代以下內容。</p>
 <ol>
 <li>要解決什麼問題？例如「每天把 50 家門市的 POS 資料整理成銷售日報」。</li>
 <li>資料如何流動？用架構圖標出資料來源、處理步驟和使用者。</li>
 <li>如何啟動專案？提供一行指令，例如 <code>docker compose up</code>。</li>
 <li>如何驗證資料正確性？列出採用的測試，並說明重跑是否會產生重複資料。</li>
 <li>如何取捨？說明選用工具的理由，以及資料量增加到原本的十倍時，最早遇到的瓶頸。</li>
+<li>AI 參與了哪些部分？說明哪些程式由 AI 產生，以及用哪些測試或檢查確認它正確。</li>
 </ol>
 <p><strong>系統設計題的作答順序。</strong> 以常見的題目「設計一條每天彙整全台門市銷售的 pipeline」為例，可依下表說明。</p>
 <table>
@@ -5711,7 +5719,7 @@
 <li>補強系統設計，讀 <a href="https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"><em>Designing Data-Intensive Applications</em> 第二版</a>（2026 年 2 月出版，新增 vector embeddings、durable execution）。</li>
 </ol>
 <h2 id="_3">結語<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>面對 2026 年 AI 與工具併購帶來的變動，建議優先掌握跨工具的基本概念，包括 grain、idempotency、data contract（資料合約，上下游事先約定的欄位與品質要求）與指標定義。Reis 預測，到了 2026 年底，雇主會將使用 AI 輔助視為基本能力，職缺說明因而會省去「AI-assisted」字樣（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）。若情況如他所預測，能展現工程能力的地方會是驗證 AI 生成的管線，以及在發生問題時循 lineage（資料血緣，即資料從哪裡來、經過哪些轉換）找出根因。</p>
+<p>面對 2026 年 AI 與工具併購帶來的變動，建議優先掌握跨工具的基本概念，包括 grain、idempotency、data contract（資料合約，上下游事先約定的欄位與品質要求）與指標定義。Reis 在 2026 年 2 月預測，到了 2026 年底，使用 AI 輔助會被視為理所當然，職缺說明因而不再特別標註「AI-assisted」（<a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis</a>）。他在 3 月的後續調查將結論總結為「AI 改變了一切，除了困難的部分」（<a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis</a>）。在這樣的環境下，能展現工程能力的地方會是驗證 AI 生成的管線，以及在發生問題時循 lineage（資料血緣，即資料從哪裡來、經過哪些轉換）找出根因。</p>
 <p>有產業經驗的分析師，最大的優勢在於熟悉業務細節，例如零售業的「既存店」有哪些算法、POS 半夜斷網會造成什麼問題。建議先改造公司裡一條既有的報表管線，讓它有測試、可安全重跑，並有明確的 owner。以 AE 為轉職第一步，再往 Spark、串流和 Lakehouse 延伸。這條路取得 DE 職稱較慢，但各階段的成果都能作為實作佐證。</p>
 <h2 id="_4">下一步<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
@@ -5728,6 +5736,13 @@
 <li><a href="https://joereis.substack.com/p/the-data-engineering-lifecycle-and">Joe Reis, The Data Engineering Lifecycle and Undercurrents, 4 Years Later</a></li>
 <li><a href="https://joereis.substack.com/p/where-data-engineering-is-heading">Joe Reis, Where Data Engineering Is Heading</a></li>
 <li><a href="https://joereis.substack.com/p/is-kimball-still-relevant">Joe Reis, Is Kimball Still Relevant?</a></li>
+<li><a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis, AI Is Here, But The Hard Parts Haven't Changed</a></li>
+<li><a href="https://blog.dataexpert.io/p/the-2026-ai-data-engineer-roadmap">Zach Wilson, The 2026 AI Data Engineer Roadmap</a></li>
+<li><a href="https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics">dbt Labs, dbt Agents &amp; remote dbt MCP Server</a></li>
+<li><a href="https://www.getdbt.com/blog/the-analytics-engineer-in-2026-system-designer-governance-owner-ai-context-provider">dbt Labs, The analytics engineer in 2026</a></li>
+<li><a href="https://airflow.apache.org/blog/airflow-3.4.0/">Apache Airflow 3.4.0 release</a></li>
+<li><a href="https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/">Indeed Hiring Lab, The Labor Market Is Tilting Toward Seniority</a></li>
+<li><a href="https://freehire.me/jobs/gao-xiong-zi-liao-yu-ai-ying-yong-gong-cheng-shi-winbond-electronics-qiecicwx">freehire, 華邦電子「資料與 AI 應用工程師」職缺（2026-11）</a></li>
 <li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">DataTalksClub Data Engineering Zoomcamp</a></li>
 <li><a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">DataTalks.Club podwiki, Data Engineer Roadmap</a></li>
 <li><a href="https://www.dataexpert.io/program/free-community-boot-camp">DataExpert.io Free Community Boot Camp</a></li>
@@ -5789,7 +5804,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月9日 05:18:50 UTC">2026年12月9日</span>
   </span>
 
     

@@ -3561,6 +3561,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 改變了什麼、沒有改變什麼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5337,6 +5348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 改變了什麼、沒有改變什麼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5508,10 +5530,11 @@
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>2025–2026 年主流學習路線的順序大致相同。先把 SQL 和 Python 練到能用於資料工程，再學資料建模（Kimball 的 fact／dimension 與 <span class="kb-tip" tabindex="0" title="一張表裡「一列代表什麼」。例如銷售表的一列是「某門市在某一天賣出的某個商品」，grain 就是「門市 × 日期 × 商品」。">grain</span>）。接著實作一條完整的 batch pipeline（批次資料管線，ingest → raw → staging → mart，加上排程和資料品質檢查），再學 Docker、雲端和 CI/CD。Spark、Kafka 串流，以及 Iceberg 等 Lakehouse 技術排在最後，等實際遇到需求時再學（<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">DataTalks.Club podwiki</a>）。</p>
-<p>已經會寫程式的人，專心投入約 3–6 個月可以學完主線。從零開始並利用下班時間學習，則估計需要 12–18 個月（<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>、<a href="https://datawithbaraa.substack.com/p/the-ultimate-data-engineering-roadmap">Data with Baraa</a>）。已熟悉 Python、SQL 和 BI 工具的資料分析師，可以略過 SQL 入門、star schema 概念和商業領域知識，將時間用來補強 Git、CLI、Docker、適合正式環境的 Python 開發、測試，以及 <span class="kb-tip" tabindex="0" title="同一份資料重跑多次，結果都和只跑一次相同。例如某天的資料有 1,000 列，重跑 3 次後仍是 1,000 列，而不是 3,000 列。">idempotent</span>（冪等）的寫入方式。</p>
+<p>已經會寫程式的人，專心投入約 3–6 個月可以學完主線。從零開始並利用下班時間學習，則估計需要 12–18 個月（<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>、<a href="https://datawithbaraa.substack.com/p/the-ultimate-data-engineering-roadmap">Data with Baraa</a>）。已熟悉 Python、SQL 和 BI 工具的資料分析師，可以略過 SQL 入門、star schema 概念和商業領域知識，將時間用來補強 Git、CLI、Docker、適合正式環境的 Python 開發、測試，以及 <span class="kb-tip" tabindex="0" title="同一份資料重跑多次，結果都和只跑一次相同。例如某天的資料有 1,000 列，重跑 3 次後仍是 1,000 列，而不是 3,000 列。">idempotent</span>（冪等）的寫入方式。這些時程來自 AI 輔助開發普及前的課綱。AI 能縮短撰寫程式的時間，但判斷資料模型與管線設計是否正確所需的經驗，仍要靠實作累積。</p>
 <p>2026 年資料工程工具版圖大幅變動。Fivetran 和 dbt Labs 在 6 月完成合併，IBM 在 3 月收購 Confluent，Iceberg 則成為四大平台都支援的開放表格格式（<a href="https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents">Fivetran</a>、<a href="https://www.stocktitan.net/news/IBM/ibm-completes-acquisition-of-confluent-making-real-time-data-the-lbuwdbharsqe.html">StockTitan / IBM</a>、<a href="https://datalakehousehub.com/blog/iceberg-market-2026">Data Lakehouse Hub</a>）。因此，學習時應優先掌握各工具共通的概念。正式上線後，最棘手的往往是不易察覺的資料錯誤、重跑產生的重複資料、指標定義不一致，以及無人處理的告警。</p>
+<p>AI 也改變了資料工程的工作方式。程式碼愈來愈常由 AI 產生，資料的使用者也多了直接查詢倉儲的 AI agent。不過建模、冪等與資料測試這些基本功並未過時，反而是確認 AI 產出是否正確的依據，詳見下方「AI 改變了什麼、沒有改變什麼」。</p>
 <h2 id="_3">學習地圖總覽：五個階段，一條水管<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>可以把資料工程師想成<strong>鋪設水管的人</strong>。每家店、每台收銀機、每個 App 都像一口井，流出的水就是資料，有的乾淨，有的混了泥沙，也可能來晚了。資料工程師把各處的水接進管線，引入水庫儲存，過濾後按時送到需要的地方，例如主管的報表、分析師的 Power BI 或 AI 模型。水管破損時要告警，水質有問題時要在送達前攔截，水費（雲端支出）也要控制。</p>
+<p>可以把資料工程師想成<strong>鋪設水管的人</strong>。每家店、每台收銀機、每個 App 都像一口井，流出的水就是資料，有的乾淨，有的混了泥沙，也可能來晚了。資料工程師把各處的水接進管線，引入水庫儲存，過濾後按時送到需要的地方，例如主管的報表、分析師的 Power BI、AI 模型，以及直接查詢資料的 AI agent。水管破損時要告警，水質有問題時要在送達前攔截，水費（雲端支出）也要控制。</p>
 <p>Reis 和 Housley 將資料工程生命週期整理成 Generate、Store、Ingest、Transform、Serve 五步，並列出貫穿各步驟的六個領域（undercurrents，可譯為「暗流」），包括安全、資料管理、DataOps、架構、排程和軟體工程。Reis 在 2026 年回顧時指出，這個框架四年後仍適用，因為它描述的是跨工具的概念。他也認為成本（FinOps）或可列為第七條暗流（<a href="https://joereis.substack.com/p/the-data-engineering-lifecycle-and">Joe Reis 2026</a>）。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/da-to-de-roadmap/roadmap.png" data-desc-position="bottom"><img alt="DA 到 DE 學習流程圖" src="../../assets/diagrams/da-to-de-roadmap/roadmap.png"></a></p>
 <p>這張圖的順序和 DataTalks.Club、Analytics Vidhya 與 DataExpert.io 的課綱一致。圖中把最後一個階段畫成分支，呼應 podwiki 的建議，先用現有做法，遇到限制時才學 Spark、Kafka、Kubernetes、Iceberg 等進階工具（<a href="https://datatalks.club/podwiki/roadmaps/data-engineer-roadmap/">podwiki</a>）。</p>
@@ -5519,6 +5542,18 @@
 <p><strong>常見誤解：要先學 Hadoop</strong></p>
 <p>Zoomcamp、DataExpert 與 podwiki 的課綱已沒有 Hadoop 或 MapReduce 單元。Analytics Vidhya 也建議，入門時了解 HDFS、YARN、MapReduce 原本要解決的問題即可（<a href="https://www.analyticsvidhya.com/blog/2026/01/data-engineer-roadmap/">Analytics Vidhya</a>、<a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Zoomcamp</a>）。</p>
 </blockquote>
+<h2 id="ai">AI 改變了什麼、沒有改變什麼<a class="headerlink" href="#ai" title="Permanent link">¶</a></h2>
+<p><strong>撰寫程式的方式改變了。</strong> Reis 在 2026 年 3 月的調查（n=194）中，57% 的受訪者表示 AI 讓他們寫程式明顯變快（<a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis</a>）。dbt Labs 引用的 2026 年 analytics engineering 調查也指出，72% 的受訪者使用 AI 輔助撰寫程式（<a href="https://www.getdbt.com/blog/the-analytics-engineer-in-2026-system-designer-governance-owner-ai-context-provider">dbt Labs</a>）。DataExpert.io 創辦人 Zach Wilson 認為，手動撰寫複雜資料管線的工作已大多被 AI 取代，概念性的知識成為工作的核心（<a href="https://blog.dataexpert.io/p/the-2026-ai-data-engineer-roadmap">DataExpert.io</a>，作者經營付費課程）。實務上，工作重心從親手撰寫，轉為寫清楚需求、審查 AI 產生的程式，並以測試和 CI 把關。</p>
+<ol>
+<li>寫下需求與驗收條件，例如 grain、更新頻率、重跑時的預期結果。</li>
+<li>由 AI 產生 SQL、dbt model 或排程程式。</li>
+<li>讀懂產出的程式，確認 join 鍵、grain 與寫入方式。</li>
+<li>用資料測試與 CI 驗證，例如筆數、唯一性與總額對帳。</li>
+<li>合併後持續監控，出錯時補上對應的測試。</li>
+</ol>
+<p><strong>資料的使用者多了 AI agent。</strong> dbt Labs 在 2025 年 10 月正式推出 remote dbt MCP server，讓 AI 工具透過 <span class="kb-tip" tabindex="0" title="Model Context Protocol，讓 AI 工具連接外部系統與資料的開放協定。例如 AI 助手可以透過 MCP 讀取 dbt 專案的 model 說明，再產生查詢。">MCP</span> 讀取 dbt 專案的 model 與指標定義，當時已有超過 900 個資料團隊與合作夥伴採用（<a href="https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics">dbt Labs</a>）。dbt Labs 在 2026 年 6 月也把 analytics engineer 的角色描述為系統設計者、治理負責人與 AI context provider，因為 AI agent 需要正確的脈絡才能可靠推論（<a href="https://www.getdbt.com/blog/the-analytics-engineer-in-2026-system-designer-governance-owner-ai-context-provider">dbt Labs</a>）。指標沒有明確定義時，agent 仍會給出答案，只是答案可能建立在錯誤的口徑上。</p>
+<p><strong>初階職缺變少。</strong> Indeed Hiring Lab 的美國資料顯示，截至 2026 年 5 月，初階職缺年減 7.5%，資深職缺年增 14.7%。2026 年第一季軟體開發職缺中，初階職缺只占 4.5%。Indeed 也指出，原因可能包括 AI、遠端工作與利率環境，並非只有 AI（<a href="https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/">Indeed Hiring Lab</a>）。台灣目前沒有可直接對照的統計，求職策略見第 3 站。</p>
+<p><strong>沒有改變的是基本功。</strong> Reis 將 2026 年 3 月的調查結論總結為「AI 改變了一切，除了困難的部分」，49% 的受訪者認為建模與 semantic layer 會是 2027 年最重要的技能（<a href="https://joereis.substack.com/p/ai-is-here-but-the-hard-parts-havent">Joe Reis</a>）。Wilson 的評估也把概念性資料建模列為被 AI 取代風險最低的工作之一。Grain、冪等、資料測試與指標定義，正是判斷 AI 產出是否正確的依據。</p>
 <h2 id="_4">一筆銷售資料的旅程<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>以下用一筆交易對照各學習階段。假設 A 門市下午 3:05 賣出一瓶綠茶。</p>
 <table>
@@ -5557,9 +5592,9 @@
 </tr>
 <tr>
 <td>5. 服務</td>
-<td>儀表板、補貨模型、財務報表讀同一張表</td>
+<td>儀表板、補貨模型、財務報表與 AI agent 讀同一張表</td>
 <td>階段 1、3</td>
-<td>三份報表的「營收」定義不同</td>
+<td>三份報表的「營收」定義不同，agent 也無從判斷該用哪一種</td>
 </tr>
 <tr>
 <td>6. 監控</td>
@@ -5575,6 +5610,7 @@
 <ul>
 <li>[ ] 能用 window function 找出每個門市銷售前三名的商品，不靠 Excel。（階段 0）</li>
 <li>[ ] 能說清楚一張表「一列代表什麼」，並畫出 fact 與 dimension 的關係。（階段 1）</li>
+<li>[ ] 能看出 AI 產生的 SQL 是否用錯 grain，並寫一個測試抓到這個錯誤。（階段 1、2）</li>
 <li>[ ] 寫過一支排程程式，同一天重跑兩次，結果也不會變成兩倍。（階段 2）</li>
 <li>[ ] 能用 Docker 讓其他人用一行指令啟動專案。（階段 3）</li>
 <li>[ ] 知道 Spark 的 shuffle 是什麼，看過一次 Spark UI。（階段 4）</li>
@@ -5608,7 +5644,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月9日 05:18:50 UTC">2026年12月9日</span>
   </span>
 
     

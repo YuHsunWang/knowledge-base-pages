@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理四類情境，以及出事後怎麼沿 lineage 找根因。">
+        <meta name="description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理與 AI 相關五類情境，以及出事後怎麼沿 lineage 找根因。">
       
       
       
@@ -67,7 +67,7 @@
   
 <meta property="og:type" content="website">
 <meta property="og:title" content="DA 轉 DE 4 · 零售資料管線排錯手冊 - Shane's Knowledge Base">
-<meta property="og:description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理四類情境，以及出事後怎麼沿 lineage 找根因。">
+<meta property="og:description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理與 AI 相關五類情境，以及出事後怎麼沿 lineage 找根因。">
 <meta property="og:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/career/data-pipeline-troubleshooting.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -75,7 +75,7 @@
 <meta property="og:url" content="https://yuhsunwang.github.io/knowledge-base-pages/career/data-pipeline-troubleshooting/">
 <meta property="twitter:card" content="summary_large_image">
 <meta property="twitter:title" content="DA 轉 DE 4 · 零售資料管線排錯手冊 - Shane's Knowledge Base">
-<meta property="twitter:description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理四類情境，以及出事後怎麼沿 lineage 找根因。">
+<meta property="twitter:description" content="資料管線上線後常見的靜默錯誤：資料品質、可靠性、效能成本、組織治理與 AI 相關五類情境，以及出事後怎麼沿 lineage 找根因。">
 <meta property="twitter:image" content="https://yuhsunwang.github.io/knowledge-base-pages/assets/images/social/career/data-pipeline-troubleshooting.png">
 <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -3634,10 +3634,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15" class="md-nav__link">
+  <a href="#18" class="md-nav__link">
     <span class="md-ellipsis">
       
-        依症狀查找 15 個排錯情境
+        依症狀查找 18 個排錯情境
       
     </span>
   </a>
@@ -3694,6 +3694,17 @@
     <span class="md-ellipsis">
       
         組織與治理類
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 相關類
       
     </span>
   </a>
@@ -5398,10 +5409,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#15" class="md-nav__link">
+  <a href="#18" class="md-nav__link">
     <span class="md-ellipsis">
       
-        依症狀查找 15 個排錯情境
+        依症狀查找 18 個排錯情境
       
     </span>
   </a>
@@ -5458,6 +5469,17 @@
     <span class="md-ellipsis">
       
         組織與治理類
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 相關類
       
     </span>
   </a>
@@ -5616,7 +5638,7 @@
 
 <h1 id="da-de-4">DA 轉 DE 4 · 零售資料管線排錯手冊<a class="headerlink" href="#da-de-4" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>管線上線後數字不對、卻沒有報錯時，可以依症狀查這 15 個情境，找到原因和處理方式。</p>
+<p>管線上線後數字不對、卻沒有報錯時，可以依症狀查這 18 個情境，找到原因和處理方式。</p>
 </blockquote>
 <h2 id="_1">系列目錄<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
@@ -5651,9 +5673,9 @@
 </tbody>
 </table>
 <h2 id="_2">摘要<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>資料管線上線後，最常見的問題是資料有誤，排程卻未報錯。手冊涵蓋資料品質、可靠性、效能與成本、組織與治理四類情境，各自說明症狀、原因與處理方式。最後一節說明如何循 lineage（資料血緣，即資料從來源到報表所經的處理步驟）找出根因，並補上一個對應的測試。資料基準 2026-10。</p>
+<p>資料管線上線後，最常見的問題是資料有誤，排程卻未報錯。手冊涵蓋資料品質、可靠性、效能與成本、組織與治理，以及 AI 相關五類情境，各自說明症狀、原因與處理方式。最後一節說明如何循 lineage（資料血緣，即資料從來源到報表所經的處理步驟）找出根因，並補上一個對應的測試。資料基準 2026-10。</p>
 <p>本篇是 DA 轉 DE 系列第 4 站。各階段的學習內容見第 2 站，工具選擇與求職見第 3 站。</p>
-<h2 id="15">依症狀查找 15 個排錯情境<a class="headerlink" href="#15" title="Permanent link">¶</a></h2>
+<h2 id="18">依症狀查找 18 個排錯情境<a class="headerlink" href="#18" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5737,6 +5759,21 @@
 <td>組織與治理</td>
 <td>15. 系統遷移後對帳不符</td>
 <td>總數相同，明細有差異</td>
+</tr>
+<tr>
+<td>AI 相關</td>
+<td>16. AI 產生的 SQL 靜默出錯</td>
+<td>CI 全部通過，報表數字卻偏高</td>
+</tr>
+<tr>
+<td>AI 相關</td>
+<td>17. LLM 步驟破壞冪等</td>
+<td>同一批資料重跑後，分類結果不同</td>
+</tr>
+<tr>
+<td>AI 相關</td>
+<td>18. AI agent 的查詢成本與權限</td>
+<td>帳單暴增，或 agent 的回答出現會員個資</td>
 </tr>
 </tbody>
 </table>
@@ -5851,6 +5888,29 @@
 <li><strong>原因：</strong> 對帳只靠人工核對列數，容易漏掉明細差異。明細差異常來自時間戳語意、金額小數精度、NULL 與空字串、排序規則或整數除法。</li>
 <li><strong>怎麼處理：</strong> 從第一天就排程驗證，依序檢查列數、欄位加總、schema、雙向 EXCEPT（找出只存在於單側的資料列）與逐列 hash。<strong>列數和加總都對，不代表每一列都對</strong>（<a href="https://community.databricks.com/t5/technical-blog/speed-up-data-warehouse-migration-validation/ba-p/157067">Databricks Community</a>）。</li>
 </ul>
+<h3 id="ai">AI 相關類<a class="headerlink" href="#ai" title="Permanent link">¶</a></h3>
+<p>以下三個情境依 AI 輔助開發與 AI agent 的運作方式推導，未引用公開事故報告。</p>
+<p><strong>16. AI 產生的 SQL 靜默出錯</strong></p>
+<ul>
+<li><strong>症狀：</strong> CI 全部通過，報表數字卻比過去偏高或偏低。</li>
+<li><strong>原因：</strong> AI 依欄位名稱猜測 join 鍵，例如用 <code>product_id</code> join SCD2 商品表，或沒有遵守 fact 表的 grain。現有測試只檢查 schema 與非空值，沒有檢查業務數字。</li>
+<li><strong>怎麼處理：</strong> AI 產生的 model 與手寫的 model 適用相同的 review 標準，PR 說明要寫出 grain 與 join 鍵。加入能抓到這類錯誤的測試，例如 join 後筆數不得增加、新舊 model 的總額對帳。</li>
+<li><strong>例子（示意）：</strong> AI 產生的週報 model 用 <code>product_id</code> join 商品維度表，改過價的商品被重複計算，營收多算 8%。</li>
+</ul>
+<p><strong>17. 管線中的 LLM 步驟破壞冪等</strong></p>
+<ul>
+<li><strong>症狀：</strong> 同一批商品評論重跑後，情緒分類結果不同，歷史報表的數字跟著變動。</li>
+<li><strong>原因：</strong> LLM 的輸出不保證每次相同，模型版本更新後差異更大。把 LLM 呼叫放進每次重算的轉換步驟，等於讓管線失去冪等性。</li>
+<li><strong>怎麼處理：</strong> 把 LLM 的輸出當成上游資料，原樣存入 raw 區，並記錄模型版本與 prompt 版本。回補時重用既有結果，只對新資料呼叫 LLM。高風險步驟可用 Airflow 3.4 common.ai provider 的人工核准機制（<a href="https://airflow.apache.org/blog/airflow-3.4.0/">Apache Airflow</a>）。</li>
+<li><strong>例子（示意）：</strong> 修正一個無關的欄位後回補 90 天，上個月的「負評比例」從 12% 變成 15%。</li>
+</ul>
+<p><strong>18. AI agent 的查詢成本與權限</strong></p>
+<ul>
+<li><strong>症狀：</strong> 帳單暴增，或 agent 的回答中出現會員手機號碼。</li>
+<li><strong>原因：</strong> agent 使用高權限帳號，能直接讀取明細表與原始會員表，並為了回答一個問題反覆全表掃描。</li>
+<li><strong>怎麼處理：</strong> agent 使用唯讀、只開放 mart 與 semantic layer 的服務帳號。設定 maximum bytes billed 與使用者配額（見情境 9），對 PII 欄位套用遮罩（見情境 14），並保留 agent 的查詢日誌以便追查。</li>
+<li><strong>例子（示意）：</strong> 門市主管透過 AI 助手詢問「上週哪些會員回購」，agent 直接查詢原始會員表，回答中列出完整手機號碼。</li>
+</ul>
 <h3 id="sql">四支常用的排錯 SQL<a class="headerlink" href="#sql" title="Permanent link">¶</a></h3>
 <p>大多數情境可先用以下四支查詢縮小範圍。執行前，請換成實際使用的表名。</p>
 <p><strong>1. 新鮮度：最新資料是什麼時候？</strong>（情境 1、7）</p>
@@ -5946,7 +6006,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月8日 06:33:49 UTC">2026年12月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月9日 05:18:50 UTC">2026年12月9日</span>
   </span>
 
     
