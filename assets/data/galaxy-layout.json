@@ -76,6 +76,17 @@
       },
       "size": "medium",
       "kind": "domain"
+    },
+    "g8": {
+      "anchorId": "agent-production",
+      "x": 0.5,
+      "y": 0.84,
+      "mobile": {
+        "x": 0.66,
+        "y": 0.89
+      },
+      "size": "medium",
+      "kind": "domain"
     }
   },
   "machine-learning": {

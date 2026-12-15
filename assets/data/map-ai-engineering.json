@@ -121,6 +121,17 @@
     "claude-md-obsidian-llm-wiki-maintainer",
     "my-obsidian-vault-claude-md"
    ]
+  },
+  {
+   "id": "g8",
+   "column": "c",
+   "name": "Agent 上線：安全、身分與長時間執行",
+   "desc": "讓 agent 安全地長時間跑",
+   "items": [
+    "agent-skill-supply-chain-security",
+    "agent-workload-identity-authorization",
+    "long-running-agents-async-tools"
+   ]
   }
  ],
  "items": [
@@ -139,8 +150,8 @@
    "note": "介紹開源本機 AI 路由器 9Router：格式翻譯、三層 Fallback 路由與 Token 壓縮（RTK），並說明 Claude Code/Cursor 等整合設定。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -231,6 +242,52 @@
    ]
   },
   {
+   "id": "agent-skill-supply-chain-security",
+   "label": "第三方 Skill 安全審查",
+   "href": "agent-skill-supply-chain-security/",
+   "step": "1",
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-12-15"
+    ]
+   ],
+   "note": "以 TrojanPony 冒牌 skill 事件與 Okta、arXiv 研究為例，說明靜態掃描為何漏抓惡意 skill，以及安裝前讀碼、沙箱實測、釘版本的審查流程。",
+   "fresh": {
+    "state": "fresh",
+    "days": 0,
+    "label": "每季複查｜2026-12-15 起算｜92 天內有效"
+   },
+   "backlinks": [
+    {
+     "label": "AI Agent 怎麼取得授權：從共用 API Key 到 Workload Authorization Grant",
+     "href": "agent-workload-identity-authorization/",
+     "section": "ai"
+    }
+   ]
+  },
+  {
+   "id": "agent-workload-identity-authorization",
+   "label": "Agent 身分與授權",
+   "href": "agent-workload-identity-authorization/",
+   "step": "2",
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-12-15"
+    ]
+   ],
+   "note": "說明共用 API key 與 service account 在多 agent 環境的問題，拆解 Workload Authorization Grant 草案與 MCP workload identity 擴充的流程、驗證步驟與現況限制。",
+   "fresh": {
+    "state": "fresh",
+    "days": 0,
+    "label": "每季複查｜2026-12-15 起算｜92 天內有效"
+   },
+   "backlinks": []
+  },
+  {
    "id": "agentic-rag-2026",
    "label": "Agentic RAG：換控制流",
    "href": "agentic-rag-2026/",
@@ -245,8 +302,8 @@
    "note": "RAG 完整指南續篇：比較 Naive/Advanced/Agentic/GraphRAG/Adaptive RAG 架構光譜、GraphRAG 家族、混合檢索與 query 轉換技巧及評估指標。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -315,6 +372,11 @@
      "section": "ai"
     },
     {
+     "label": "長時間執行的 AI Agent：非同步工具、Persistent Mode 與可續跑的 Workflow",
+     "href": "long-running-agents-async-tools/",
+     "section": "ai"
+    },
+    {
      "label": "MCP 生態系指南：Server 類型、Local vs Remote、Auth 與 Security Boundary",
      "href": "mcp-ecosystem-guide/",
      "section": "ai"
@@ -360,6 +422,16 @@
    },
    "backlinks": [
     {
+     "label": "第三方 Agent Skill 安全審查：從讀原始碼到沙箱實測",
+     "href": "agent-skill-supply-chain-security/",
+     "section": "ai"
+    },
+    {
+     "label": "AI Agent 怎麼取得授權：從共用 API Key 到 Workload Authorization Grant",
+     "href": "agent-workload-identity-authorization/",
+     "section": "ai"
+    },
+    {
      "label": "Multi-Agent 協作：Orchestration 模式、通訊協定與失敗隔離",
      "href": "multi-agent-orchestration/",
      "section": "ai"
@@ -386,10 +458,15 @@
    "note": "整理 Anthropic 官方文件：Agent Skills 漸進揭露架構（L1-L3）、官方 Document Skills（PPTX/XLSX/DOCX/PDF）用法與跨平台差異、第三方 skill 安全提醒。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
+    {
+     "label": "第三方 Agent Skill 安全審查：從讀原始碼到沙箱實測",
+     "href": "agent-skill-supply-chain-security/",
+     "section": "ai"
+    },
     {
      "label": "MCP Builder：用 Skill 引導蓋出生產級 MCP Server",
      "href": "mcp-builder-skill/",
@@ -412,8 +489,8 @@
    "note": "介紹 Caveman 4.x：從「穴居人語氣」skill 長成六件省 token 工具，說明各件做什麼、作者自己量到多少，以及舊版「省 65%」說法為什麼不能再用。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -453,8 +530,8 @@
    "note": "整理自 multica-ai/andrej-karpathy-skills 的 CLAUDE.md，作為 coding agent 執行程式任務時的行為準則參考。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -479,8 +556,8 @@
    "note": "對比 Claude Code 三個紀律框架 Superpowers、GSD、gstack 各自約束的軸線（流程/環境/角色）與疊用方式。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -510,8 +587,8 @@
    "note": "整理 Anthropic Claude Code 團隊的 code review 流程：AI 寫九成程式碼時，用七層檢查、風險分級核准、事故轉 eval 與審查輪數上限，讓人花更少時間卻不增加 revert。",
    "fresh": {
     "state": "fresh",
-    "days": 51,
-    "label": "每季複查｜2026-10-19 起算｜41 天內有效"
+    "days": 57,
+    "label": "每季複查｜2026-10-19 起算｜35 天內有效"
    },
    "backlinks": [
     {
@@ -536,8 +613,8 @@
    "note": "將 vault-specific CLAUDE.md 整理成公開筆記，說明如何用 AI 維護 Obsidian / LLM Wiki。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -702,8 +779,8 @@
    "note": "整理 embedding 模型選型（MTEB 評測）、向量資料庫比較（Pinecone/Weaviate/Milvus/Qdrant）與 HNSW/IVF 等 ANN 索引取捨。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -778,8 +855,8 @@
    "note": "整理 Matt Pocock 在 AI Engineer 大會的演講：AI 讓 PR 暴增時，怎麼用自動檢查、AI 審查與人工審查三層把關，讓人審得更少、更快。",
    "fresh": {
     "state": "fresh",
-    "days": 62,
-    "label": "每季複查｜2026-10-08 起算｜30 天內有效"
+    "days": 68,
+    "label": "每季複查｜2026-10-08 起算｜24 天內有效"
    },
    "backlinks": [
     {
@@ -900,6 +977,26 @@
    ]
   },
   {
+   "id": "long-running-agents-async-tools",
+   "label": "長時間執行的 Agent",
+   "href": "long-running-agents-async-tools/",
+   "step": "3",
+   "cluster": null,
+   "meta": [
+    [
+     "首次發布",
+     "2026-12-15"
+    ]
+   ],
+   "note": "比較 Claude API async tools、GPT-6.3 Astra persistent mode、Claude Code 可續跑 workflow 與背景 skill，說明各自解決的問題，以及等待、取消與中斷恢復的設計。",
+   "fresh": {
+    "state": "fresh",
+    "days": 0,
+    "label": "每季複查｜2026-12-15 起算｜92 天內有效"
+   },
+   "backlinks": []
+  },
+  {
    "id": "mcp-builder-skill",
    "label": "MCP Builder Skill",
    "href": "mcp-builder-skill/",
@@ -914,8 +1011,8 @@
    "note": "介紹 Claude Code skill MCP Builder：用四階段工作流（研究規劃、實作、審查、建評估）引導蓋出生產級 MCP Server。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -940,13 +1037,23 @@
    "note": "MCP 生態系概念地圖：Host/Client/Server 三方角色、Tools/Resources/Prompts 三種 primitive、Local vs Remote 傳輸與信任邊界。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
      "label": "Agent Observability：用 Trace 看清 Agent 在做什麼（Tool Calls、Cost、Latency、Failure Modes）",
      "href": "agent-observability/",
+     "section": "ai"
+    },
+    {
+     "label": "第三方 Agent Skill 安全審查：從讀原始碼到沙箱實測",
+     "href": "agent-skill-supply-chain-security/",
+     "section": "ai"
+    },
+    {
+     "label": "AI Agent 怎麼取得授權：從共用 API Key 到 Workload Authorization Grant",
+     "href": "agent-workload-identity-authorization/",
      "section": "ai"
     },
     {
@@ -982,6 +1089,11 @@
     {
      "label": "Agent Memory 系統：短期/長期記憶、向量記憶與記憶腐化更新策略",
      "href": "agent-memory-systems/",
+     "section": "ai"
+    },
+    {
+     "label": "長時間執行的 AI Agent：非同步工具、Persistent Mode 與可續跑的 Workflow",
+     "href": "long-running-agents-async-tools/",
      "section": "ai"
     }
    ]
@@ -1025,9 +1137,9 @@
    ],
    "note": "在私人筆電上操作 Oh My Pi（OMP）的常用指令：安裝、模型、Session、開啟 Collab、設定與權限，一頁查完。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1076,9 +1188,9 @@
    ],
    "note": "從其他電腦或手機的瀏覽器操作 Oh My Pi（OMP）：加入 Collab Session、批准 Shell、常用 Prompt 與安全提醒，一頁查完。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1127,9 +1239,9 @@
    ],
    "note": "OMP 遠端 Coding Agent 系列第 3 篇：用 Collab 從其他電腦與手機控制筆電上的 OMP，含指令、自動啟動與多專案。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1173,9 +1285,9 @@
    ],
    "note": "OMP 遠端 Coding Agent 系列第 4 篇：Approval Mode、config.yml、AGENTS.md、專案設定、自訂 Provider 與 API Key 安全。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1214,9 +1326,9 @@
    ],
    "note": "OMP 遠端 Coding Agent 系列第 5 篇：用 Extension 與 ntfy 推送手機通知，以及從早到晚的日常操作流程。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1255,9 +1367,9 @@
    ],
    "note": "OMP 遠端 Coding Agent 系列第 2 篇：Model Roles、模型切換、Thinking Level、Prompt 寫法與 Session 管理。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1296,9 +1408,9 @@
    ],
    "note": "OMP 遠端 Coding Agent 系列第 1 篇：為什麼把 Agent 放在私人筆電、整體架構、安裝與第一次設定。",
    "fresh": {
-    "state": "fresh",
-    "days": 17,
-    "label": "每月複查｜2026-11-22 起算｜14 天內有效"
+    "state": "due",
+    "days": 23,
+    "label": "每月複查｜2026-11-22 起算｜再 8 天到期"
    },
    "backlinks": [
     {
@@ -1343,10 +1455,16 @@
    "note": "分享 Claude Code plugin Ponytail 4.10.0：七層階梯決定寫多少程式碼、always-on hook 機制、作者 benchmark 與限制，以及跟 Caveman 的差別。",
    "fresh": {
     "state": "fresh",
-    "days": 67,
-    "label": "每季複查｜2026-10-03 起算｜25 天內有效"
+    "days": 73,
+    "label": "每季複查｜2026-10-03 起算｜19 天內有效"
    },
-   "backlinks": []
+   "backlinks": [
+    {
+     "label": "第三方 Agent Skill 安全審查：從讀原始碼到沙箱實測",
+     "href": "agent-skill-supply-chain-security/",
+     "section": "ai"
+    }
+   ]
   },
   {
    "id": "pr-review-beginner-guide",
@@ -1363,8 +1481,8 @@
    "note": "給讓 AI 寫程式的人看的 PR 審查入門：6 個基本詞、整個流程、5 個審查步驟、不同 PR 的重點、常見的坑和常用 gh 指令。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": []
   },
@@ -1383,8 +1501,8 @@
    "note": "用影印店、便當、背課文這些日常例子，講懂 Prompt Caching：前綴比對規則、Anthropic 與 OpenAI 做法、精確定價，以及會悄悄讓快取失效的坑。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -1594,8 +1712,8 @@
    "note": "分享兩個常駐工具：RTK 在指令輸出進 context 前先壓縮，tokscale 讀本機 log 統計各 agent 用量；附一個月的實際數字與怎麼解讀。",
    "fresh": {
     "state": "fresh",
-    "days": 66,
-    "label": "每季複查｜2026-10-04 起算｜26 天內有效"
+    "days": 72,
+    "label": "每季複查｜2026-10-04 起算｜20 天內有效"
    },
    "backlinks": [
     {
@@ -1620,8 +1738,8 @@
    "note": "分享 Agent Skill Sepia 0.8.0：小說先修敘事架構、專業文件按文件類型配規則，附中文校準數字、四種操作、跟 humanizer 的同段對照與一次真實使用紀錄。",
    "fresh": {
     "state": "fresh",
-    "days": 67,
-    "label": "每季複查｜2026-10-03 起算｜25 天內有效"
+    "days": 73,
+    "label": "每季複查｜2026-10-03 起算｜19 天內有效"
    },
    "backlinks": []
   },
@@ -1644,6 +1762,11 @@
    },
    "backlinks": [
     {
+     "label": "長時間執行的 AI Agent：非同步工具、Persistent Mode 與可續跑的 Workflow",
+     "href": "long-running-agents-async-tools/",
+     "section": "ai"
+    },
+    {
      "label": "Reasoning Models 與 Test-time Compute：把算力花在推論，以及過猶不及",
      "href": "reasoning-models-test-time-compute/",
      "section": "ai"
@@ -1665,8 +1788,8 @@
    "note": "介紹 Claude Code skill 框架 Superpowers：七階段強制工作流（Brainstorm 到 Finish Branch）、Markdown 化的鐵律機制與已知限制。",
    "fresh": {
     "state": "fresh",
-    "days": 17,
-    "label": "每季複查｜2026-11-22 起算｜75 天內有效"
+    "days": 23,
+    "label": "每季複查｜2026-11-22 起算｜69 天內有效"
    },
    "backlinks": [
     {
@@ -1717,6 +1840,10 @@
    "from": "g6",
    "to": "g7",
    "style": "dashed"
+  },
+  {
+   "from": "g4",
+   "to": "g8"
   }
  ],
  "galaxy": {
@@ -1896,6 +2023,27 @@
     },
     "size": "medium",
     "kind": "domain"
+   },
+   {
+    "id": "agent-production",
+    "anchorId": "agent-production",
+    "label": "Agent 上線：安全、身分與長時間執行",
+    "href": "#agent-production",
+    "description": "讓 agent 安全地長時間跑",
+    "count": 3,
+    "members": [
+     "agent-skill-supply-chain-security",
+     "agent-workload-identity-authorization",
+     "long-running-agents-async-tools"
+    ],
+    "x": 0.5,
+    "y": 0.84,
+    "mobile": {
+     "x": 0.66,
+     "y": 0.89
+    },
+    "size": "medium",
+    "kind": "domain"
    }
   ],
   "edges": [
@@ -1928,6 +2076,10 @@
     "from": "claude-code-mcp",
     "to": "knowledge-base-ops",
     "style": "dashed"
+   },
+   {
+    "from": "agent-engineering",
+    "to": "agent-production"
    }
   ]
  },

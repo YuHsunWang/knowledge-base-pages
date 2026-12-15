@@ -502,6 +502,8 @@
       
         
       
+        
+      
     
     
     
@@ -2073,8 +2075,6 @@
       
         
       
-        
-      
     
     
     
@@ -2101,7 +2101,7 @@
   <span class="md-ellipsis">
     
   
-    成本與 Token 優化
+    Agent 上線：安全、身分與長時間執行
   
 
     
@@ -2114,6 +2114,163 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent 上線：安全、身分與長時間執行
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-skill-supply-chain-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · 第三方 Skill 安全審查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-workload-identity-authorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Agent 身分與授權（WAG）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="long-running-agents-async-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · 長時間執行的 Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
+        
+          
+          <label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    成本與 Token 優化
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2272,10 +2429,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9">
         
           
-          <label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="">
             
   
   
@@ -2293,8 +2450,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5294,6 +5451,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#agent-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 上線：安全、身分與長時間執行
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#cost-tokens" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5496,6 +5664,16 @@
 <li><a href="claude-code-team-code-review/">Claude Code 團隊怎麼做 Code Review：七層檢查與看風險決定要幾個人</a><br>
   Anthropic 內部流程：風險分級核准、事故轉 eval、審查輪數上限，附收斂前後數字。</li>
 </ul>
+<h3 id="agent-production">Agent 上線：安全、身分與長時間執行<a class="headerlink" href="#agent-production" title="Permanent link">¶</a></h3>
+<p>Agent 從試玩走到每天跑，會碰到三個問題：裝進來的 skill 可不可信、agent 以誰的身分存取系統、慢工作和中斷怎麼處理。</p>
+<ul>
+<li><a href="agent-skill-supply-chain-security/">第三方 Agent Skill 安全審查：從讀原始碼到沙箱實測</a><br>
+  以 TrojanPony 冒牌 skill 為例，說明掃描器為何漏抓，以及安裝前讀碼、沙箱實測、釘版本的流程。</li>
+<li><a href="agent-workload-identity-authorization/">AI Agent 怎麼取得授權：從共用 API Key 到 Workload Authorization Grant</a><br>
+  每個 agent 用自己的短效憑證換 token：WAG 流程、授權伺服器的檢查清單與草案現況。</li>
+<li><a href="long-running-agents-async-tools/">長時間執行的 AI Agent：非同步工具、Persistent Mode 與可續跑的 Workflow</a><br>
+  分清楚「等待時能做什麼」與「中斷後怎麼接」：async tools、persistent mode、可續跑 workflow 各解決哪一個。</li>
+</ul>
 <h3 id="cost-tokens">成本與 Token 優化<a class="headerlink" href="#cost-tokens" title="Permanent link">¶</a></h3>
 <ul>
 <li><a href="9router-ai-router-token-saver/">9Router：把 Claude Code、Cursor、Codex 接上 40+ AI Provider 的本機路由器</a><br>
@@ -5537,7 +5715,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 09:17:04 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月15日 11:23:38 UTC">2026年12月15日</span>
   </span>
 
     

@@ -339,6 +339,7 @@ AI_NODES = [
     ("g5", "c", "評估、記憶與觀測", "知道它到底做得好不好", None),
     ("g6", "c", "Claude Code / Skills / MCP", "實際落地的工具鏈", None),
     ("g7", "c", "用 AI 維護知識庫", "本站自己的用例", None),
+    ("g8", "c", "Agent 上線：安全、身分與長時間執行", "讓 agent 安全地長時間跑", None),
 ]
 AI_EDGES = [
     {"from": "g1", "to": "g3"},
@@ -348,6 +349,7 @@ AI_EDGES = [
     {"from": "g4", "to": "g6"},
     {"from": "g2", "to": "g4", "style": "dashed"},
     {"from": "g6", "to": "g7", "style": "dashed"},
+    {"from": "g4", "to": "g8"},
 ]
 
 # ─────────────────────── 4. Trading Research ───────────────────────
