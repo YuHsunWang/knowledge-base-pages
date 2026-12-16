@@ -1242,7 +1242,7 @@
   <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先問：真的需要多 agent 嗎？
+        何時需要多個 agent 協作？
       
     </span>
   </a>
@@ -1261,21 +1261,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#handoff" class="md-nav__link">
+  <a href="#agent-handoff" class="md-nav__link">
     <span class="md-ellipsis">
       
-        通訊：Handoff 是核心抽象
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#agent_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        失敗最常發生在「交接」，不是 agent 內部
+        Agent 如何透過 Handoff 轉移控制權
       
     </span>
   </a>
@@ -1286,7 +1275,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地建議〔實務〕
+        交接失敗與無限迴圈的處理方式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多個 agent 協作的實作建議〔實務〕
       
     </span>
   </a>
@@ -5487,7 +5487,7 @@
   <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先問：真的需要多 agent 嗎？
+        何時需要多個 agent 協作？
       
     </span>
   </a>
@@ -5506,21 +5506,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#handoff" class="md-nav__link">
+  <a href="#agent-handoff" class="md-nav__link">
     <span class="md-ellipsis">
       
-        通訊：Handoff 是核心抽象
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#agent_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        失敗最常發生在「交接」，不是 agent 內部
+        Agent 如何透過 Handoff 轉移控制權
       
     </span>
   </a>
@@ -5531,7 +5520,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地建議〔實務〕
+        交接失敗與無限迴圈的處理方式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多個 agent 協作的實作建議〔實務〕
       
     </span>
   </a>
@@ -5656,11 +5656,11 @@
 
 <h1 id="multi-agent-orchestration">Multi-Agent 協作：Orchestration 模式、通訊協定與失敗隔離<a class="headerlink" href="#multi-agent-orchestration" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自廠商文件與技術分析（見文末），2026-06-20。當單一 agent 的 context、工具、職責塞不下時，會拆成多個 agent 協作。本頁講<strong>有哪些編排模式、它們各自的單點故障、agent 怎麼通訊、以及失敗最常發生在哪。</strong></p>
-<p><strong>實證標記</strong>：〔廠商〕= 出自框架供應商文件；〔分析〕= 出自業界技術分析；〔實務〕= 業界慣例或本人整理。預設 under-claim。</p>
+<p>整理自廠商文件與技術分析（見文末），2026-06-20。當任務所需的 context、工具或職責超出單一 agent 能處理的範圍時，可以將任務拆分給多個 agent 協作。本文比較<strong>各種編排模式與單點故障風險</strong>，並說明 agent 如何通訊，以及協作最常在哪個環節失敗。</p>
+<p><strong>實證標記</strong>　〔廠商〕出自框架供應商文件，〔分析〕出自業界技術分析，〔實務〕為業界慣例或我的整理。本文採保守表述。</p>
 </blockquote>
-<h2 id="agent">先問：真的需要多 agent 嗎？<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
-<p>多 agent 不是越多越好——它<strong>放大除錯難度、延遲與成本</strong>。先確認單 agent 真的不行（context 爆、職責互斥、需要並行）再拆。能用「一個 agent + 好的工具」解決，就別開多 agent。〔實務〕</p>
+<h2 id="agent">何時需要多個 agent 協作？<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
+<p>多個 agent 協作會<strong>增加除錯難度、延遲與成本</strong>。如果單一 agent 搭配合適的工具就能完成任務，就不必拆分。遇到 context 容量不足、職責互斥或任務需要並行處理等情況時，先確認單一 agent 無法滿足需求，再拆分任務。〔實務〕</p>
 <h2 id="_1">主要編排模式<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -5674,69 +5674,69 @@
 <tr>
 <td><strong>Supervisor（主管）</strong></td>
 <td>中央協調者依執行狀態動態指派 worker</td>
-<td>直覺、好控；但<strong>主管是單點故障與延遲下限</strong></td>
+<td>直覺、易於控管，但<strong>中央協調者是單點故障來源，其處理時間也決定了延遲下限</strong></td>
 </tr>
 <tr>
 <td><strong>Sequential Pipeline（管線）</strong></td>
-<td>agent 分階段接力處理</td>
-<td>簡單可預測；不適合需要回頭/分支的任務</td>
+<td>各 agent 依序處理不同階段的任務</td>
+<td>簡單、可預測，不適合需要回到先前階段或分支處理的任務</td>
 </tr>
 <tr>
 <td><strong>Peer-to-Peer Mesh（網狀）</strong></td>
 <td>agent 經訊息匯流排直接互通</td>
-<td>靈活；協調與除錯複雜</td>
+<td>彈性高，但協調與除錯較複雜</td>
 </tr>
 <tr>
 <td><strong>Event-Driven（事件驅動）</strong></td>
-<td>agent 對事件流反應</td>
-<td>解耦、可擴展；流程不易一眼看懂</td>
+<td>agent 回應事件流中的事件</td>
+<td>元件之間耦合度低、易於擴充，但不易看出完整流程</td>
 </tr>
 <tr>
 <td><strong>Swarm（蜂群）</strong></td>
-<td>無中央協調，靠局部互動/handoff</td>
-<td>輕量好架；<strong>沒有單一 agent 有全局視野</strong>，handoff 出錯極難除錯</td>
+<td>無中央協調者，靠局部互動與 handoff 協作</td>
+<td>架構輕量、容易建置，但<strong>沒有任何一個 agent 掌握全局</strong>，交接出錯時很難找出原因</td>
 </tr>
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/multi-agent/01-supervisor-pipeline.png" data-desc-position="bottom"><img alt="Supervisor 與 Sequential Pipeline 編排拓撲" src="../../assets/diagrams/multi-agent/01-supervisor-pipeline.png"></a>
-<em>圖：Supervisor 由中央協調者動態指派 worker；Sequential Pipeline 由 agent 分階段接力處理。</em></p>
+<em>圖：Supervisor 由中央協調者動態指派 worker，Sequential Pipeline 則由各 agent 依序處理不同階段的任務。</em></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/multi-agent/02-mesh-event-swarm.png" data-desc-position="bottom"><img alt="Mesh、Event-Driven 與 Swarm 編排拓撲" src="../../assets/diagrams/multi-agent/02-mesh-event-swarm.png"></a>
-<em>圖：Mesh 經訊息匯流排互通，Event-Driven 對事件流反應，Swarm 靠局部互動與 handoff；箭頭示意各模式的訊息或控制傳遞。</em></p>
+<em>圖：Mesh 透過訊息匯流排互通，Event-Driven 回應事件流中的事件，Swarm 靠局部互動與 handoff 協作。箭頭表示各模式下訊息或控制權的傳遞方向。</em></p>
 <blockquote>
-<p>〔分析〕兩個極端的代價要記住：<strong>Supervisor</strong> 把風險集中在中央（掛了全停、所有流量過它）；<strong>Swarm</strong> 把風險分散但失去全局可見性（沒人知道整體走到哪）。多數生產系統落在中間：<strong>確定性的工作流引擎 + 少數 LLM 決策點</strong>，而不是讓 agent 全自由互推。</p>
+<p>〔分析〕在 <strong>Supervisor</strong> 模式下，所有流量都經過中央協調者，一旦協調者故障，整個流程就會停止。<strong>Swarm</strong> 分散了風險，但沒有任何一個 agent 能掌握整體進度。多數上線運作的系統採取折衷做法，用<strong>確定性的工作流引擎控制流程，只在少數決策點交由 LLM 判斷</strong>，避免讓 agent 自由決定每一次交接。</p>
 </blockquote>
-<h2 id="handoff">通訊：Handoff 是核心抽象<a class="headerlink" href="#handoff" title="Permanent link">¶</a></h2>
-<p>agent 之間最常見的協作原語是 <strong>handoff（交接）</strong>：一個 agent <strong>顯式地把控制權轉給另一個</strong>，並<strong>帶著對話脈絡</strong>過去。〔廠商〕</p>
-<p>主流框架（OpenAI Agents SDK、Google ADK、Anthropic Agent SDK）大多圍繞三件事：〔廠商〕
-- <strong>Handoffs</strong>：agent 對 agent 的控制轉移。
-- <strong>Guardrails</strong>：輸入/輸出驗證（在交接邊界把關）。
-- <strong>Tracing</strong>：對整條 agent 鏈做端到端觀測（見 <a href="../agent-observability/">Agent Observability</a>）。</p>
+<h2 id="agent-handoff">Agent 如何透過 Handoff 轉移控制權<a class="headerlink" href="#agent-handoff" title="Permanent link">¶</a></h2>
+<p>Agent 之間最常見的協作方式是 <strong>handoff（交接）</strong>。交接時，一個 agent 會<strong>明確地將控制權移交給另一個 agent</strong>，並一併傳遞<strong>對話脈絡</strong>。〔廠商〕</p>
+<p>主流框架（OpenAI Agents SDK、Google ADK、Anthropic Agent SDK）大多以三項機制支援協作。〔廠商〕
+- <strong>Handoffs</strong>：在 agent 之間轉移控制權。
+- <strong>Guardrails</strong>：在交接時驗證輸入與輸出。
+- <strong>Tracing</strong>：端到端追蹤整個 agent 協作流程（見 <a href="../agent-observability/">Agent Observability</a>）。</p>
 <blockquote>
-<p>〔廠商〕跨框架/跨廠商的通訊正在標準化：Google ADK 預設多 agent，用 <strong>A2A（Agent-to-Agent）協定</strong>跨 agent 溝通，能把 Google 的 worker 接到 Anthropic、自寫 Python、第三方 SaaS 的 agent。協定層的互通是 2025–26 的重點演進。</p>
+<p>〔廠商〕跨框架、跨廠商的通訊方式正逐步標準化。Google ADK 預設採用多 agent 架構，透過 <strong>A2A（Agent-to-Agent）協定</strong>讓 agent 彼此通訊。Google 的 worker 因此能與 Anthropic 的 agent、自行用 Python 開發的 agent 或第三方 SaaS 的 agent 連接。透過協定實現互通是 2025–26 年的發展重點。</p>
 </blockquote>
-<h2 id="agent_1">失敗最常發生在「交接」，不是 agent 內部<a class="headerlink" href="#agent_1" title="Permanent link">¶</a></h2>
-<p>這是 multi-agent 最重要、也最反直覺的一點：〔分析〕</p>
+<h2 id="_2">交接失敗與無限迴圈的處理方式<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>多個 agent 協作失敗時，問題通常出在哪裡？這是最關鍵、也最違反直覺的一點。〔分析〕</p>
 <blockquote>
-<p>〔分析〕<strong>多數失敗發生在 agent 的 handoff，而非 agent 內部。</strong> 最典型的是<strong>無限交接迴圈</strong>：兩個 peer 互相不同意、把任務推來推去，沒有硬性回合上限就一直跑到告警才停。</p>
+<p>〔分析〕<strong>多數失敗發生在 agent 之間的交接，較少發生在個別 agent 內部。</strong> 最典型的情況是<strong>無限交接迴圈</strong>。兩個地位對等的 agent 意見不一致，反覆將任務交給對方。如果沒有硬性回合上限，迴圈就會持續到觸發告警才停止。</p>
 </blockquote>
-<p>對策是機械式的，不要靠模型「自己想通」：〔分析〕〔實務〕
-1. <strong>數 handoff、設硬上限</strong>（業界常見用 ~12 作通用天花板），超過就停。
-2. <strong>加第三方仲裁者（arbiter）</strong> 打破僵局。
-3. <strong>超限時回傳 best-so-far + 降級信心旗標</strong>，而不是無限重試或直接報錯。
-4. <strong>每個 agent 隔離在自己的容器</strong>，限制單一 agent 失控的爆炸半徑。
-5. <strong>高風險動作 human-in-the-loop</strong>（見 <a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a>）。</p>
-<h2 id="_2">落地建議〔實務〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>應由系統明確限制交接次數並處理例外，避免依賴模型自行化解僵局。〔分析〕〔實務〕
+1. <strong>記錄交接次數並設定硬性上限</strong>（業界常設為 ~12 次），超過上限就停止。
+2. <strong>引入第三方仲裁者（arbiter）</strong>，打破僵局。
+3. <strong>超過上限時，回傳目前最佳結果（best-so-far），並以旗標標示信心程度已降低</strong>，避免無限重試或直接報錯。
+4. <strong>讓每個 agent 在獨立的容器中執行</strong>，限制單一 agent 失控時的影響範圍。
+5. <strong>高風險操作須有人參與（human-in-the-loop）</strong>，詳見 <a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a>。</p>
+<h2 id="agent_1">多個 agent 協作的實作建議〔實務〕<a class="headerlink" href="#agent_1" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>先證明單 agent 不行</strong>再拆多 agent。</li>
-<li><strong>預設 Supervisor 或 Pipeline</strong>（好除錯）；只有在真的需要去中心化彈性時才上 Mesh/Swarm。</li>
-<li><strong>把編排骨架做成確定性工作流</strong>，LLM 只在「決策點」介入——別讓整個流程都靠模型即興。</li>
-<li><strong>每個 handoff 都要驗證 + 限次 + 可追蹤</strong>：guardrail 把關、handoff 計數上限、trace 端到端。</li>
-<li><strong>獨立子任務才並行</strong>（context 隔離、無共享狀態），呼應 Claude Code 的 subagent 紀律（見 <a href="../claude-code-discipline-frameworks/">紀律框架對比</a>）。</li>
+<li><strong>先證明單一 agent 無法滿足需求</strong>，再將任務拆分給多個 agent。</li>
+<li><strong>預設採用 Supervisor 或 Pipeline</strong>，方便除錯。只有在需要去中心化帶來的彈性時，才採用 Mesh 或 Swarm。</li>
+<li><strong>用確定性的工作流控制整體流程</strong>，只讓 LLM 在決策點介入。</li>
+<li><strong>每次交接都要驗證、計次並可供追蹤</strong>。用 guardrail 驗證輸入與輸出，設定交接次數上限，並以 trace 追蹤端到端的流程。</li>
+<li><strong>只有彼此獨立的子任務才並行處理</strong>。各子任務的 context 必須隔離，且不能共用狀態。這也符合 Claude Code 的 subagent 使用原則（見 <a href="../claude-code-discipline-frameworks/">紀律框架對比</a>）。</li>
 </ol>
 <h2 id="_3">延伸閱讀（本站）<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../ai-agent-harness-engineering/">AI Agent Harness Engineering</a> — 單 agent 的執行環境與控制流</li>
-<li><a href="../agent-observability/">Agent Observability</a> — 用 trace 看清跨 agent 鏈與 handoff</li>
+<li><a href="../agent-observability/">Agent Observability</a> — 用 trace 追蹤跨 agent 的執行流程與交接</li>
 <li><a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a> — 每個 agent 的最小權限</li>
 <li><a href="../claude-code-discipline-frameworks/">Claude Code 紀律框架對比</a> — subagent / 並行工作流</li>
 </ul>
@@ -5770,7 +5770,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 00:52:38 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

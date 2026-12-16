@@ -2046,10 +2046,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6" class="md-nav__link">
+  <a href="#pr-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先搞懂 6 個詞
+        審查 PR 的 6 個基本術語
       
     </span>
   </a>
@@ -2057,10 +2057,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#pr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        整個流程
+        從提出需求到合併 PR 的流程
       
     </span>
   </a>
@@ -2079,10 +2079,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pr" class="md-nav__link">
+  <a href="#pr_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        不同種類的 PR 看的重點
+        各類 PR 的審查重點
       
     </span>
   </a>
@@ -2090,10 +2090,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#pr-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        常見的 4 個坑
+        審查與合併 PR 的 4 個常見問題
       
     </span>
   </a>
@@ -2112,7 +2112,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         怎麼開始練
@@ -2123,7 +2123,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考
@@ -5517,10 +5517,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6" class="md-nav__link">
+  <a href="#pr-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先搞懂 6 個詞
+        審查 PR 的 6 個基本術語
       
     </span>
   </a>
@@ -5528,10 +5528,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#pr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        整個流程
+        從提出需求到合併 PR 的流程
       
     </span>
   </a>
@@ -5550,10 +5550,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pr" class="md-nav__link">
+  <a href="#pr_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        不同種類的 PR 看的重點
+        各類 PR 的審查重點
       
     </span>
   </a>
@@ -5561,10 +5561,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#pr-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        常見的 4 個坑
+        審查與合併 PR 的 4 個常見問題
       
     </span>
   </a>
@@ -5583,7 +5583,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         怎麼開始練
@@ -5594,7 +5594,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考
@@ -5707,9 +5707,9 @@
 
 <h1 id="pr-ai">審 PR 入門：AI 寫程式時，你是最後一關<a class="headerlink" href="#pr-ai" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>AI 寫好程式、CI 跑完、AI 審查也看過以後，按下合併的人還是你。前面每一關都可能漏掉東西，所以最後這一關最重要。</p>
-<p>這篇講 6 個基本詞、5 個審查步驟、4 個常見的坑，還有常用的 gh 指令。</p>
-<h2 id="6">先搞懂 6 個詞<a class="headerlink" href="#6" title="Permanent link">¶</a></h2>
+<p>AI 寫好程式、CI 跑完測試、另一個 AI 審查過後，最後決定是否合併的人還是你。前面的步驟都可能漏掉問題，所以你在合併前的審查最重要。</p>
+<p>這篇介紹 6 個基本術語、5 個審查步驟、4 個常見問題，以及常用的 gh 指令。</p>
+<h2 id="pr-6">審查 PR 的 6 個基本術語<a class="headerlink" href="#pr-6" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5720,19 +5720,19 @@
 <tbody>
 <tr>
 <td>PR（Pull Request）</td>
-<td>一張「我改了這些，請同意放進去」的申請單</td>
+<td>合併程式碼的請求，意思是「我改了這些，請同意放進去」</td>
 </tr>
 <tr>
 <td>base / head</td>
-<td>base 是要併進去的目標分支，通常是 <code>main</code>；head 是改動所在的分支</td>
+<td>base 是要合併到的目標分支，通常是 <code>main</code>。head 是這次改動所在的分支</td>
 </tr>
 <tr>
 <td>diff</td>
-<td>新舊版本的差別。綠色是新增的行，紅色是刪掉的行</td>
+<td>新舊版本的差異。綠色表示新增的行，紅色表示刪除的行</td>
 </tr>
 <tr>
 <td>CI</td>
-<td>一台機器，每次有新的 commit 就自動跑測試。綠燈代表測試都過了</td>
+<td>每次有新的 commit，機器就會自動跑測試。綠燈表示執行的測試都通過了</td>
 </tr>
 <tr>
 <td>疊起來的 PR（stacked PR）</td>
@@ -5740,107 +5740,107 @@
 </tr>
 <tr>
 <td>worktree</td>
-<td>同一個 repo 開出的第二個資料夾，好幾個分支可以同時改，不會互相干擾</td>
+<td>在同一個 repo 另開的工作目錄，讓你能同時修改不同分支，互不干擾</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_2">整個流程<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="pr">從提出需求到合併 PR 的流程<a class="headerlink" href="#pr" title="Permanent link">¶</a></h2>
 <ol>
 <li>你提出需求。</li>
-<li>AI 改 code，然後開 PR。</li>
+<li>AI 修改程式碼，然後開 PR。</li>
 <li>CI 自動跑測試。</li>
-<li>另一個 AI（例如 Codex 或 Claude）審查。</li>
-<li><strong>你審。</strong></li>
+<li>另一個 AI（例如 Codex 或 Claude）審查 PR。</li>
+<li><strong>你親自審查 PR。</strong></li>
 <li>你按下合併，改動進到 <code>main</code>。</li>
-<li>有設定的 repo 會自動部署。</li>
+<li>如果 repo 已啟用自動部署，合併後就會部署。</li>
 </ol>
-<p>CI 亮紅燈，或審出問題，都退回第 2 步讓 AI 修。</p>
+<p>如果 CI 亮紅燈，或審查時發現問題，就回到第 2 步，讓 AI 修正。</p>
 <h2 id="pr-5">審一個 PR 的 5 個步驟<a class="headerlink" href="#pr-5" title="Permanent link">¶</a></h2>
-<p>照順序做。前兩步不到一分鐘，卻能擋掉最多大錯。</p>
+<p>建議按順序檢查。前兩步花不到一分鐘，卻能避免最多重大錯誤。</p>
 <ol>
-<li><strong>先看 base 對不對</strong><ul>
+<li><strong>確認 base 是預期的目標分支</strong><ul>
 <li>跑 <code>gh pr view 123</code>，看 <code>into</code> 後面是哪個分支。</li>
-<li>疊起來的 PR 特別容易合錯地方。本來要進 <code>main</code> 的改動，可能被合進另一條功能分支，結果只能重開一個 PR。</li>
+<li>疊起來的 PR 特別容易合併到錯的分支。原本要合併到 <code>main</code> 的改動，可能被合併到另一個功能分支，結果只能重開一個 PR。</li>
 </ul>
 </li>
-<li><strong>看 CI 是不是真的綠</strong><ul>
+<li><strong>確認 CI 實際跑了哪些測試</strong><ul>
 <li>跑 <code>gh pr checks 123</code>。</li>
-<li>綠燈不代表所有測試都跑了。點進去看有沒有 skipped，也就是被跳過的測試。</li>
-<li>用 vitest 的話要看 <code>Test Files</code> 那一行，不要只看最後一行。</li>
+<li>CI 亮綠燈不代表所有測試都跑過了。點開結果，看看有沒有標示為 skipped（已跳過）的測試。</li>
+<li>如果用 vitest，要看 <code>Test Files</code> 那一行，別只看最後一行。</li>
 </ul>
 </li>
 <li><strong>讀 PR 說明，問自己：「它說要做的事，跟我要的一樣嗎？」</strong><ul>
-<li>這一步最常出錯。程式寫得再好，做錯了事情也是錯。</li>
+<li>這一步最容易出錯。即使程式寫得很好，也可能不符合你的需求。</li>
 </ul>
 </li>
 <li><strong>看 diff</strong>（<code>gh pr diff 123</code>）<ul>
 <li>先看改了哪些檔案，再看改了什麼。</li>
-<li>改到你沒叫它碰的檔案，就問為什麼。</li>
-<li>刪掉的行（紅色）要特別看。刪錯東西最難發現。</li>
+<li>如果 AI 改了你沒要求它修改的檔案，就問它原因。</li>
+<li>特別留意刪除的行（紅色），因為誤刪的內容最難發現。</li>
 </ul>
 </li>
-<li><strong>自己親眼看一次結果</strong><ul>
-<li>UI：開起來點一點，手機也看一下。</li>
+<li><strong>親自確認結果</strong><ul>
+<li>UI：實際操作介面，也用手機看一下。</li>
 <li>研究或回測：數字合不合理？有沒有用到「未來的資料」？</li>
 </ul>
 </li>
 </ol>
-<h2 id="pr">不同種類的 PR 看的重點<a class="headerlink" href="#pr" title="Permanent link">¶</a></h2>
+<h2 id="pr_1">各類 PR 的審查重點<a class="headerlink" href="#pr_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>種類</th>
-<th>最要看什麼</th>
+<th>審查重點</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>UI</td>
-<td>開起來看；手機版、暗色模式也要看</td>
+<td>實際查看介面，包括手機版和暗色模式</td>
 </tr>
 <tr>
 <td>回測、研究</td>
-<td>成本有沒有算進去、樣本期間對不對、結論有沒有說太滿</td>
+<td>是否計入成本、樣本期間是否正確、結論是否過度推論</td>
 </tr>
 <tr>
 <td>資料抓取</td>
-<td>有沒有漏抓的日子、有沒有被默默跳過的資料</td>
+<td>是否漏抓某些日期的資料、是否有資料被跳過卻沒有提示</td>
 </tr>
 <tr>
 <td>規則、文件</td>
-<td>有沒有跟舊規則打架</td>
+<td>內容是否與既有規則衝突</td>
 </tr>
 </tbody>
 </table>
-<h2 id="4">常見的 4 個坑<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
+<h2 id="pr-4">審查與合併 PR 的 4 個常見問題<a class="headerlink" href="#pr-4" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>坑</th>
+<th>問題</th>
 <th>會發生什麼事</th>
-<th>下次怎麼做</th>
+<th>如何避免</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>疊起來的 PR 合併順序錯了</td>
-<td>好幾個 PR 一層疊一層，從上面先合會亂掉</td>
-<td>從最底下那個開始合</td>
+<td>先合併上層 PR，會打亂其他相依 PR 的合併順序</td>
+<td>從最底層的 PR 開始合併</td>
 </tr>
 <tr>
 <td>head 不同步</td>
-<td>分支上的 commit 跟 PR 顯示的對不上，最後只能關掉重開</td>
+<td>分支上的 commit 與 PR 顯示的不一致，最後只能關掉 PR 再重開</td>
 <td>合併前確認 PR 顯示的最新 commit 就是你要的那個</td>
 </tr>
 <tr>
-<td>審查在合併後才回來</td>
-<td>合完以後，AI 審查才多報一個問題</td>
-<td>等審查回來再按合併</td>
+<td>合併時 AI 還沒審完</td>
+<td>合併後才收到 AI 回報的新問題</td>
+<td>等 AI 審查完再合併</td>
 </tr>
 <tr>
 <td>把「沒說」當成「沒有」</td>
 <td>AI 報告沒提到的測試，可能根本沒跑</td>
-<td>沒寫出來的都當作還沒驗證</td>
+<td>報告沒提到的項目，一律視為尚未驗證</td>
 </tr>
 </tbody>
 </table>
@@ -5852,13 +5852,13 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>gh<span class="w"> </span>pr<span class="w"> </span>checkout<span class="w"> </span><span class="m">123</span><span class="w">            </span><span class="c1"># 把 PR 拉到本機實際跑</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>gh<span class="w"> </span>pr<span class="w"> </span>merge<span class="w"> </span><span class="m">123</span><span class="w"> </span>--squash<span class="w">      </span><span class="c1"># 合併（多個 commit 壓成一個）</span>
 </span></code></pre></div>
-<h2 id="_3">怎麼開始練<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="_2">怎麼開始練<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ul>
 <li>第 1 週：每個 PR 只做步驟 1、2、3，先養成習慣。</li>
 <li>第 2 週：加上步驟 4，每個 PR 至少挑一個檔案仔細讀。</li>
-<li>之後：看不懂的地方，就直接問 AI「這段在做什麼」。問一次，學會一個東西。</li>
+<li>之後：遇到看不懂的地方，就直接問 AI「這段在做什麼」。每次弄懂一個問題。</li>
 </ul>
-<h2 id="_4">參考<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_3">參考<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../fixing-pr-bottleneck-ai-review/">PR 審不完怎麼辦：三層煞車</a></li>
 <li><a href="../claude-code-team-code-review/">Claude Code 團隊怎麼做 Code Review</a></li>
@@ -5886,7 +5886,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月21日 23:11:39 UTC">2026年11月21日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

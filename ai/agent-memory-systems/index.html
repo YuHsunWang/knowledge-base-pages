@@ -1704,19 +1704,19 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        記憶腐化：三種壞法
+        記憶腐化的三種形式
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="記憶腐化：三種壞法">
+    <nav class="md-nav" aria-label="記憶腐化的三種形式">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#1-staleness" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 事實腐化（Staleness）
+        1. 事實過時（Staleness）
       
     </span>
   </a>
@@ -5732,19 +5732,19 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        記憶腐化：三種壞法
+        記憶腐化的三種形式
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="記憶腐化：三種壞法">
+    <nav class="md-nav" aria-label="記憶腐化的三種形式">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#1-staleness" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 事實腐化（Staleness）
+        1. 事實過時（Staleness）
       
     </span>
   </a>
@@ -5968,17 +5968,17 @@
 
 <h1 id="agent-memory">Agent Memory 系統：短期/長期記憶、向量記憶與記憶腐化更新策略<a class="headerlink" href="#agent-memory" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自 MemGPT 論文、Cognitive Architectures for Language Agents（CoALA）等學術論文與業界框架文件，2026-06-21。本頁聚焦在「<strong>agent 怎麼記東西</strong>」：記憶的分類、向量記憶的架構，以及最容易被忽略的「記憶怎麼壞、怎麼修」。</p>
+<p>本文整理自 MemGPT、Cognitive Architectures for Language Agents（CoALA）等學術論文與業界框架文件（2026-06-21），介紹 <strong>agent 記憶的分類與向量記憶的架構</strong>，以及最容易忽略的問題：記憶為何會失效，又該如何更新？</p>
 <p><strong>實證標記</strong>：〔論文〕= 出自學術論文；〔框架〕= 出自框架文件（LangGraph / mem0 等）；〔實務〕= 業界慣例或本人整理。</p>
 </blockquote>
 <h2 id="agent">為什麼 Agent 需要記憶系統<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
-<p>單輪 LLM 沒有記憶問題——每次呼叫都是新的。Agent 不一樣：它跨多步執行任務，橫跨多輪對話，甚至多個 session。幾個根本限制讓「記憶」變成工程問題：〔實務〕</p>
+<p>單輪 LLM 呼叫彼此獨立，無須保留前一次呼叫的狀態。Agent 執行任務時則需要經過多個步驟，可能橫跨多輪對話，甚至跨越多個 session。設計記憶系統時，必須考慮以下限制與需求。〔實務〕</p>
 <ol>
-<li><strong>Context window 有限</strong>：全部歷史不可能都塞進去，長對話必然有資訊被截斷。</li>
-<li><strong>Session 間狀態不持久</strong>：除非主動儲存，每次對話重啟都是全新狀態。</li>
+<li><strong>Context window 容量有限</strong>：對話歷史一旦超出容量，就無法完整保留在 context window 中，部分資訊會被截斷。</li>
+<li><strong>狀態無法自動跨 session 保留</strong>：除非主動儲存狀態，否則每次重新啟動對話都會從初始狀態開始。</li>
 <li><strong>跨任務共享知識</strong>：使用者偏好、領域事實、過去的決策，應該在不同任務間都能取用。</li>
 </ol>
-<p>記憶系統要解的問題是：<strong>哪些資訊在哪個時機、以什麼形式、存在哪裡、怎麼取回來。</strong></p>
+<p>記憶系統要解決的問題是：<strong>該保留哪些資訊？何時寫入、以什麼形式儲存、存在哪裡，又該如何取回？</strong></p>
 <hr>
 <h2 id="_1">四種記憶類型<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <p>CoALA 框架（Cognitive Architectures for Language Agents）把 agent 記憶對應到認知科學的分類：〔論文〕</p>
@@ -6000,38 +6000,38 @@
 </tr>
 <tr>
 <td><strong>Episodic memory（情節記憶）</strong></td>
-<td>過去發生了什麼（對話記錄、執行日誌）</td>
+<td>過去的事件（對話紀錄、執行日誌）</td>
 <td>外部儲存</td>
 <td>日記</td>
 </tr>
 <tr>
 <td><strong>Semantic memory（語意記憶）</strong></td>
-<td>長效事實、使用者偏好、領域知識</td>
+<td>長期有效的事實、使用者偏好、領域知識</td>
 <td>外部儲存</td>
 <td>知識庫</td>
 </tr>
 <tr>
 <td><strong>Procedural memory（程序記憶）</strong></td>
-<td>怎麼做事（tools、skills、system prompt）</td>
+<td>執行任務的方法（tools、skills、system prompt）</td>
 <td>程式碼 / prompt 本身</td>
 <td>肌肉記憶</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔論文〕CoALA 指出，大多數現有 LLM agent 框架只真正實作了 working memory（context window）和 procedural memory（tools），而 episodic 與 semantic 記憶常靠開發者手動拼湊。這是 agent 可靠性的主要缺口之一。</p>
+<p>〔論文〕CoALA 指出，大多數現有的 LLM agent 框架只實作了工作記憶（context window）和程序記憶（tools）。情節記憶與語意記憶通常得由開發者自行整合，這是影響 agent 可靠性的主要問題之一。</p>
 </blockquote>
 <h3 id="working-memory">短期記憶 = Working Memory<a class="headerlink" href="#working-memory" title="Permanent link">¶</a></h3>
-<p>短期記憶就是 context window 裡目前有的東西：system prompt、當前對話、工具呼叫結果。</p>
+<p>短期記憶是 context window 中的內容，包括 system prompt、當前對話和工具呼叫結果。</p>
 <p>主要限制：
-- 容量有限，即使 128K+ context 仍是有限的
-- Session 啟動後若無主動填充，context 是空的
-- 「lost in the middle」問題：模型對 context 中間段落的注意力系統性偏低，最近與最早的資訊被記得最清楚〔論文〕</p>
+- 即使 context window 達到 128K+，容量仍有上限
+- session 啟動時，若未主動載入內容，context 就是空的
+- 「lost in the middle」問題：模型對 context 中段的注意力系統性偏低，對開頭與結尾的資訊記得最清楚〔論文〕</p>
 <h3 id="_2">長期記憶 = 外部儲存<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
-<p>長期記憶存在 context window 外，需要明確的讀寫操作。MemGPT 的核心創新之一就是讓 agent 自己管理「哪些東西要存進 / 取出外部記憶」，把這件事做成 tool call 而非隱式行為。〔論文〕</p>
+<p>長期記憶儲存在 context window 之外，需要明確的讀寫操作。MemGPT 的核心創新之一，是讓 agent 自行決定哪些資訊要寫入外部記憶、哪些要取回，並透過工具呼叫明確執行這些操作。〔論文〕</p>
 <hr>
 <h2 id="_3">向量記憶<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>語意記憶和情節記憶最常用<strong>向量資料庫</strong>實作，因為「你想取什麼」通常是語意查詢而非精確比對。〔框架〕</p>
+<p>檢索語意記憶和情節記憶時，通常需要依語意查詢，較少要求精確比對，因此這兩類記憶最常用<strong>向量資料庫</strong>實作。〔框架〕</p>
 <h3 id="_4">基本架構<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[寫入]
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>原始文字 → Embedding 模型 → 向量 + metadata → 向量 DB
@@ -6050,9 +6050,9 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>存什麼單元</strong></td>
-<td>整段對話 vs 蒸餾後的事實 vs 摘要</td>
-<td>原始對話雜訊多；蒸餾更精確但多一次 LLM 成本</td>
+<td><strong>儲存單位</strong></td>
+<td>整段對話、蒸餾後的事實或摘要</td>
+<td>原始對話雜訊多，蒸餾後的事實較精確，但需多付一次 LLM 呼叫的費用</td>
 </tr>
 <tr>
 <td><strong>Embedding 模型</strong></td>
@@ -6062,65 +6062,65 @@
 <tr>
 <td><strong>Top-k 數量</strong></td>
 <td>通常 3–10</td>
-<td>太多稀釋 signal；太少可能漏關鍵記憶</td>
+<td>取回太多筆會降低關鍵資訊的比重，太少則可能遺漏關鍵記憶</td>
 </tr>
 <tr>
 <td><strong>Hybrid retrieval</strong></td>
-<td>向量 + BM25 關鍵字混合</td>
-<td>純向量在精確名詞（人名、日期）上偏弱</td>
+<td>向量檢索搭配 BM25 關鍵字檢索</td>
+<td>單靠向量檢索，精確比對人名、日期等資訊的效果較差</td>
 </tr>
 <tr>
 <td><strong>Reranking</strong></td>
 <td>Cross-encoder reranker</td>
-<td>精度提升，但多一次模型呼叫</td>
+<td>可提高精確度，但需多呼叫一次模型</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔實務〕常見陷阱：agent 把每次對話的原始文字全量存進向量 DB，幾十次對話後 retrieval 品質下降——相似的舊記憶互相競爭，真正相關的記憶被淹沒。這就是下節要處理的記憶腐化問題。</p>
+<p>〔實務〕如果 agent 把每次對話的全文都存進向量資料庫，常見的問題是幾十次對話後，檢索品質就會下降。多筆相似的舊記憶會在檢索時互相競爭，讓真正相關的記憶更難被取回。這是記憶腐化的一種情形。</p>
 </blockquote>
 <hr>
-<h2 id="_6">記憶腐化：三種壞法<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
-<p>記憶腐化（memory degradation / staleness）是長期運行 agent 最常見也最難察覺的問題。〔實務〕</p>
-<h3 id="1-staleness">1. 事實腐化（Staleness）<a class="headerlink" href="#1-staleness" title="Permanent link">¶</a></h3>
-<p>儲存的事實過期了：用戶換了工作、偏好改變、外部環境更新。Agent 帶著過期記憶回答，不只無用，還主動誤導。</p>
-<p><strong>症狀</strong>：用戶明明改了偏好，但 agent 還是用舊的設定回應。</p>
+<h2 id="_6">記憶腐化的三種形式<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>對長期運作的 agent 而言，記憶腐化（memory degradation / staleness）是最常見也最難察覺的問題。〔實務〕</p>
+<h3 id="1-staleness">1. 事實過時（Staleness）<a class="headerlink" href="#1-staleness" title="Permanent link">¶</a></h3>
+<p>使用者換了工作、偏好改變，或外部環境有了變化，都可能讓原先儲存的事實失效。Agent 若仍依據過時的記憶回答，提供的資訊就會失去用處，還會誤導使用者。</p>
+<p><strong>症狀</strong>：使用者已更改偏好，agent 卻仍依照舊設定回應。</p>
 <h3 id="2-contradiction">2. 衝突記憶（Contradiction）<a class="headerlink" href="#2-contradiction" title="Permanent link">¶</a></h3>
-<p>同一主題有多條矛盾的記憶同時存在：「用戶喜歡簡短回答」和「用戶說過想要完整說明」都在 DB 裡。Agent 不知道信哪一條，行為變得不一致。〔實務〕</p>
-<p>常見成因：只有 append-only 的寫入，沒有更新機制——每次寫入往上疊，新的進來形成衝突而舊的不刪。</p>
+<p>資料庫中可能同時存有同一主題的多筆矛盾記憶，例如「用戶喜歡簡短回答」和「用戶說過想要完整說明」。Agent 無法判斷該採用哪一筆，回應就會前後不一致。〔實務〕</p>
+<p>常見原因是系統只允許新增記憶（append-only），缺乏更新機制。即使新記憶與舊記憶衝突，舊記憶也不會被刪除。</p>
 <h3 id="3-memory-pollution">3. 記憶氾濫（Memory Pollution）<a class="headerlink" href="#3-memory-pollution" title="Permanent link">¶</a></h3>
-<p>累積太多記憶後，retrieval 的 precision 下降：
-- 相似記憶重複（同一件事的五種說法都存著）
-- 低品質記憶（raw tool 結果、對話原文）稀釋高品質記憶
-- Retrieved 記憶佔滿 context，壓縮了當前 input 的空間</p>
+<p>記憶累積過多時，檢索精確率（precision）會下降：
+- 多筆記憶內容重複，例如同一件事的五種說法都存了下來
+- 低品質記憶（原始工具回傳結果、對話原文）降低了高品質記憶在檢索結果中的比重
+- 取回的記憶占滿 context window，壓縮了當前輸入可用的空間</p>
 <hr>
 <h2 id="_7">更新策略<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <h3 id="1">策略 1：蒸餾寫入，不存原始文字<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
-<p><strong>原則</strong>：寫進記憶的應是「蒸餾後的事實」，不是原始對話。〔實務〕</p>
-<p>寫入前先過一道 LLM summarize / extract 步驟：
+<p><strong>原則</strong>：應先從對話中蒸餾出事實，再將這些事實寫入記憶，不直接寫入對話原文。〔實務〕</p>
+<p>寫入前，先讓 LLM 摘要對話或擷取事實：
 </p><div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>「從這段對話中，有什麼值得長期記住的事實或偏好？用 1–3 條 bullet 列出。
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> 如果沒有任何值得長期記憶的內容，回覆『無』。」
 </span></code></pre></div><p></p>
-<p>效果：記憶密度高、雜訊低、retrieval precision 提升，且明確過濾掉沒有記憶價值的回合。</p>
+<p>這樣能過濾掉無須長期保留的對話回合，提高記憶的資訊密度、減少雜訊，並提升檢索精確率。</p>
 <h3 id="2upsert-append">策略 2：Upsert 而非 Append<a class="headerlink" href="#2upsert-append" title="Permanent link">¶</a></h3>
-<p><strong>原則</strong>：寫入新記憶前，先查詢有沒有衝突的舊記憶，有則更新，沒有才新增。〔框架〕</p>
+<p><strong>原則</strong>：寫入前先查詢是否有與新記憶衝突的舊記憶。有衝突就更新，沒有才新增。〔框架〕</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/agent-memory/01-upsert.png" data-desc-position="bottom"><img alt="新記憶依相似度與衝突分流的 Upsert 流程" src="../../assets/diagrams/agent-memory/01-upsert.png"></a>
-<em>圖：新記憶先查詢相似記憶（top-3）；衝突時刪舊寫新並附 timestamp，相容時 merge 或保留舊的，無相似則直接寫入。</em></p>
-<p>mem0 / OpenMemory 框架就是用這個邏輯：用一個 LLM 判斷「新記憶和現有記憶是什麼關係（新增 / 更新 / 衝突刪除 / 忽略）」再決定操作。〔框架〕</p>
+<em>圖：先查詢與新記憶相似的記憶（top-3）。若有衝突，就刪除舊記憶並寫入附有時間戳記（timestamp）的新記憶。若兩者相容，就合併或保留舊記憶。若查無相似記憶，則直接寫入。</em></p>
+<p>mem0 和 OpenMemory 都採用這套邏輯，由一個 LLM 判斷新記憶與既有記憶的關係，再決定要新增、更新、因衝突而刪除，或忽略這筆記憶。〔框架〕</p>
 <h3 id="3ttl-recency">策略 3：TTL 與 Recency 加權<a class="headerlink" href="#3ttl-recency" title="Permanent link">¶</a></h3>
-<p>給記憶加上時間戳，retrieval 時用 recency 加權：〔實務〕</p>
+<p>為每筆記憶加上時間戳記，檢索時依記憶的新舊程度（recency）加權。〔實務〕</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>final_score = similarity_score × decay(age)
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>decay(age) = e^(-λ × days_old)   # 可調 λ 控制遺忘速率
 </span></code></pre></div>
-<p>也可設 TTL：超過 N 天未被命中的記憶，降到「待確認」狀態，下次相關對話時詢問用戶是否仍有效。</p>
+<p>也可以設定 TTL。若某筆記憶超過 N 天未被檢索到，就將其狀態改為「待確認」，等下次對話提及相關主題時，再詢問使用者這筆記憶是否仍有效。</p>
 <h3 id="4-compaction">策略 4：定期 Compaction（記憶壓縮）<a class="headerlink" href="#4-compaction" title="Permanent link">¶</a></h3>
-<p>累積到一定量後，跑一個批次任務：〔實務〕</p>
+<p>記憶累積到一定數量後，執行下列批次作業。〔實務〕</p>
 <ol>
-<li>把相似的記憶群集（embedding clustering）</li>
-<li>每個群集用 LLM 摘要成一條精煉記憶</li>
-<li>刪掉被摘要掉的原始記憶</li>
+<li>依向量相似度將記憶分群（embedding clustering）</li>
+<li>用 LLM 將每一群記憶摘要成一筆精簡的記憶</li>
+<li>刪除已納入摘要的原始記憶</li>
 </ol>
-<p>這類似 MemGPT 的記憶搬移概念——把工作記憶裡的東西壓縮後搬到長期記憶，避免單一 context 長度無限增長。〔論文〕</p>
+<p>這與 MemGPT 的記憶搬移概念類似。MemGPT 將工作記憶的內容壓縮後移至長期記憶，避免單一 context 的長度持續增加。〔論文〕</p>
 <hr>
 <h2 id="_8">實務架構選擇<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <table>
@@ -6135,27 +6135,27 @@
 <tr>
 <td>快速原型</td>
 <td>LangGraph + in-memory store</td>
-<td>最簡單，session 結束即丟</td>
+<td>最簡單，session 結束時即捨棄記憶</td>
 </tr>
 <tr>
-<td>單一用戶長期對話</td>
+<td>單一使用者長期對話</td>
 <td>mem0 / OpenMemory</td>
-<td>內建 upsert 邏輯，適合個人 assistant</td>
+<td>內建 upsert 邏輯，適合個人助理</td>
 </tr>
 <tr>
-<td>多用戶 SaaS</td>
+<td>多使用者 SaaS</td>
 <td>Pinecone / Qdrant + 自訂 upsert 邏輯</td>
-<td>需要 user_id 隔離，自行控制記憶生命週期</td>
+<td>需依 user_id 隔離記憶，自行管理記憶生命週期</td>
 </tr>
 <tr>
-<td>複雜 agent 多記憶層</td>
+<td>需要多層記憶的複雜 agent</td>
 <td>MemGPT (Letta)</td>
-<td>完整的 in-context / 外部記憶搬移機制</td>
+<td>具備完整的搬移機制，可在 in-context 記憶與外部記憶之間移動資料</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔實務〕多數應用不需要 MemGPT 的複雜度。先問：「這個 agent 需要跨 session 記住什麼？」——如果答案是「用戶偏好 + 最近幾次對話摘要」，用 mem0 或一個簡單的向量 DB + upsert 就夠了。過早引入複雜框架會讓除錯更難。</p>
+<p>〔實務〕多數應用不需要像 MemGPT 這麼複雜的架構。可以先問自己：「這個 agent 需要跨 session 記住什麼？」如果只需要保留使用者偏好和最近幾次對話的摘要，用 mem0 或簡單的向量資料庫搭配 upsert 就夠了。過早引入複雜框架會增加除錯難度。</p>
 </blockquote>
 <hr>
 <h2 id="_9">延伸閱讀（本站）<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
@@ -6195,7 +6195,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 00:52:23 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

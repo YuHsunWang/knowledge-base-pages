@@ -2553,7 +2553,7 @@
   <a href="#ai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心設計：把 AI 從聊天工具變成知識庫維護者
+        讓 AI 持續維護知識庫的前提
       
     </span>
   </a>
@@ -2637,7 +2637,7 @@
   <a href="#ai_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AI 產出的工作流
+        如何將 AI 的回答與分析整理成筆記
       
     </span>
   </a>
@@ -5620,7 +5620,7 @@
   <a href="#ai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心設計：把 AI 從聊天工具變成知識庫維護者
+        讓 AI 持續維護知識庫的前提
       
     </span>
   </a>
@@ -5704,7 +5704,7 @@
   <a href="#ai_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AI 產出的工作流
+        如何將 AI 的回答與分析整理成筆記
       
     </span>
   </a>
@@ -5885,56 +5885,54 @@
 
 <h1 id="claudemd-ai-obsidian">用 CLAUDE.md 把 AI 變成你的 Obsidian 知識庫維護者<a class="headerlink" href="#claudemd-ai-obsidian" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>這篇筆記整理了我目前在 Obsidian vault 裡使用的 <code>CLAUDE.md</code>——一份給 Claude 看的操作手冊，讓 AI 從一個逐輪聊天的工具，變成能夠持續維護、查詢、健康檢查我個人知識庫的「唯一維護者」。</p>
-<p>核心概念來自 Andrej Karpathy 對 LLM Wiki 的設計理念：AI 不只是回答問題的工具，而是知識庫的主動整理者。本文描述的是我的 vault-specific 版本，不是 Karpathy 原始設計，也不是 coding guideline——而是一個針對知識整理與發布工作流的操作規則集。</p>
+<p>這篇筆記整理了我在 2026-05-28 使用的 Obsidian vault 操作手冊 <code>CLAUDE.md</code>。當時，Claude 是知識庫的「唯一維護者」，負責持續整理知識、查詢資料及檢查知識庫的一致性。依現行 <code>AGENTS.md</code> 的規定，知識庫由 Claude 和 Codex 共同維護。</p>
+<p>我參考了 Andrej Karpathy 的 LLM Wiki 設計理念，讓 AI 在回答問題之外，也主動整理知識庫。本文介紹我為自己的 vault 訂定的知識整理與發布規則。這套規則有別於 Karpathy 的原始設計，也與程式開發準則分開管理。</p>
 <div class="admonition note">
 <p class="admonition-title">2026-09-21 更新：這份檔案已改名為 <code>AGENTS.md</code></p>
-<p>vault 根目錄的操作手冊現在叫 <code>AGENTS.md</code>，理由是把所有 repo 的規則檔統一成
-同一個檔名。Claude Code 的 <code>instructionFiles</code> 設為 <code>claude-md-or-agents-md</code>，
-<code>AGENTS.md</code> 會載入在 <code>CLAUDE.md</code> 原本的位置，行為不變。本文寫於 2026-05-28，
-內文保留當時的名稱，未回溯修改。</p>
+<p>為了統一各個 repo 的規則檔名，我把 vault 根目錄的操作手冊改名為 <code>AGENTS.md</code>。
+Claude Code 的 <code>instructionFiles</code> 設為 <code>claude-md-or-agents-md</code>，
+因此會在原本載入 <code>CLAUDE.md</code> 的位置載入 <code>AGENTS.md</code>，行為不變。
+本文寫於 2026-05-28，內文保留當時的檔名。</p>
 </div>
 <hr>
 <h2 id="claudemd">這份 CLAUDE.md 解決什麼問題<a class="headerlink" href="#claudemd" title="Permanent link">¶</a></h2>
-<p>一般人用 AI 的模式是：問問題→得到答案→結束。每次對話都是孤立的，AI 沒有記憶，知識也不會累積。</p>
-<p>這個問題在個人知識管理（PKM）場景裡特別明顯：你把一篇論文丟給 Claude，它給你一個摘要，但這個摘要不會自動和你之前整理的相關概念連結，也不會被存進你的筆記系統——除非你自己動手。</p>
-<p><code>CLAUDE.md</code> 要解決的就是這個問題。它做了三件事：</p>
+<p>一般用 AI 問答時，拿到答案後，對話往往就結束了。每次對話彼此獨立，AI 不記得先前的內容，知識也就無法逐次累積。</p>
+<p>以個人知識管理（PKM）為例，你請 Claude 摘要一篇論文後，還得自己把摘要存進筆記系統，並連結到先前整理過的相關概念。</p>
+<p>為了讓 Claude 接手這些工作，我在當時的 <code>CLAUDE.md</code> 裡訂了三類規則。</p>
 <ul>
-<li><strong>定義 AI 的角色與邊界</strong>：明確告訴 Claude「你是這個 wiki 的唯一維護者」，而不是一個泛用問答機器。</li>
-<li><strong>建立操作協議</strong>：Ingest 怎麼做、Query 怎麼回答、Lint 要檢查什麼，都有明確步驟。</li>
-<li><strong>設定資料夾權限</strong>：哪些資料夾可以動、哪些絕對不能碰，用結構性規則防止 AI 出軌。</li>
+<li><strong>角色與職責</strong>：明確告訴 Claude「你是這個 wiki 的唯一維護者」。</li>
+<li><strong>操作流程</strong>：列出 Ingest 整理資料、Query 回答問題及 Lint 檢查知識庫的步驟。</li>
+<li><strong>資料夾權限</strong>：列出 Claude 可以修改和禁止修改的資料夾，避免誤改資料。</li>
 </ul>
 <hr>
-<h2 id="ai">核心設計：把 AI 從聊天工具變成知識庫維護者<a class="headerlink" href="#ai" title="Permanent link">¶</a></h2>
-<p>這個設計的關鍵轉換在於：把 AI 的行為從「回答」轉換為「維護」。</p>
-<p>傳統用法是：你問，AI 答。知識停在對話裡。</p>
-<p>LLM Wiki 的用法是：你餵資料，AI 整理進 wiki；你問問題，AI 從 wiki 合成答案；你定期讓 AI 做健康檢查，確保知識庫的一致性。</p>
-<p>這個轉換需要幾個前提：</p>
+<h2 id="ai">讓 AI 持續維護知識庫的前提<a class="headerlink" href="#ai" title="Permanent link">¶</a></h2>
+<p>在 LLM Wiki 的工作流程中，你提供資料，AI 負責整理並寫入 Wiki。你提問時，AI 根據 Wiki 的內容彙整答案。你也定期請 AI 檢查知識庫，確保內容一致。</p>
+<p>這套流程有幾個前提。</p>
 <ul>
-<li>AI 每次進入對話時都能讀到這份操作手冊（<code>CLAUDE.md</code>），知道自己在哪個脈絡下工作。</li>
-<li>知識庫有固定的資料夾結構與頁面格式，讓 AI 知道去哪裡找、怎麼寫。</li>
-<li>有明確的「黃金原則」：Wiki 是累積的，只增加與修正，絕不刪除有來源標記的資訊。</li>
+<li>每次對話開始時，AI 都能讀到操作手冊（<code>CLAUDE.md</code>），了解這個知識庫的維護規則。</li>
+<li>知識庫有固定的資料夾結構與頁面格式，讓 AI 知道去哪裡查找資料、如何撰寫頁面。</li>
+<li>手冊明訂「黃金原則」：Wiki 的內容只能增加與修正，絕不刪除有來源標記的資訊。</li>
 </ul>
-<p>這個設計讓每次對話都不再是一次性的——AI 的輸出會沉澱進知識庫，下次對話可以在這個基礎上繼續。</p>
+<p>AI 整理的內容會保存在知識庫裡，下次對話時就能接著使用。</p>
 <hr>
 <h2 id="ingest-query-lint">三個基本操作：Ingest / Query / Lint<a class="headerlink" href="#ingest-query-lint" title="Permanent link">¶</a></h2>
 <h3 id="ingest">Ingest：消化新資料<a class="headerlink" href="#ingest" title="Permanent link">¶</a></h3>
-<p>當我說「幫我消化這篇」，或把文件放進 <code>Sources/</code> 資料夾時，Claude 會：</p>
+<p>按照當時的手冊，當我說「幫我消化這篇」，或把文件放進 <code>Sources/</code> 資料夾時，Claude 會依序完成以下工作。</p>
 <ol>
 <li>閱讀來源文件，提取實體、概念、主張、數據。</li>
-<li>逐一判斷：Wiki 裡是否已有對應頁面？</li>
+<li>逐一確認 Wiki 裡是否已有對應頁面。</li>
 <li>有 → 更新（加入新資訊，保留舊資訊）。</li>
 <li>沒有 → 新建頁面。</li>
 <li>在每個更新或新建的頁面底部標記來源與日期。</li>
 <li>更新 <code>Wiki/_Index.md</code> 的頁面清單。</li>
 </ol>
-<p>黃金原則再強調一次：<strong>知識只能累積，不能被覆蓋刪除</strong>。</p>
+<p>更新頁面時，<strong>必須保留舊資訊，不能用新內容覆蓋或刪除舊資訊</strong>。</p>
 <h3 id="query">Query：回答問題<a class="headerlink" href="#query" title="Permanent link">¶</a></h3>
-<p>當我問問題時，Claude 不是直接用訓練資料回答，而是：</p>
+<p>當我提問時，Claude 會依下列步驟查詢知識庫，不直接用訓練資料回答。</p>
 <ol>
 <li>先讀 <code>Wiki/_Index.md</code>，確認知識庫裡有哪些頁面。</li>
 <li>讀取相關頁面。</li>
-<li>從 wiki 內容合成答案。</li>
+<li>根據 Wiki 的內容彙整答案。</li>
 <li>若分析過程中產生新洞見，主動新建一個 <code>type: synthesis</code> 的綜合分析頁面。</li>
 </ol>
 <p>這樣的設計讓答案有出處，也讓分析本身成為知識庫的一部分。</p>
@@ -5942,28 +5940,30 @@
 <p>當我說「幫我做 lint」，Claude 會掃描整個 Wiki，找出：</p>
 <ul>
 <li>互相矛盾的主張。</li>
-<li>過時資訊（有明確日期可判斷的）。</li>
-<li>孤兒頁面（沒有被其他頁面連結的）。</li>
+<li>可依明確日期判斷已過時的資訊。</li>
+<li>孤兒頁面（沒有其他頁面連到這些頁面）。</li>
 <li>明顯的資訊缺口。</li>
 </ul>
-<p>最後產出一份報告，逐條列出問題與建議修正方式。</p>
-<p>這個操作讓知識庫不會隨著時間累積變成一堆雜亂、矛盾的碎片。</p>
+<p>最後，Claude 會在報告中逐條列出問題與修正建議。</p>
+<p>定期檢查能避免知識庫的內容愈積愈多，卻散落各處、互相矛盾。</p>
 <hr>
 <h2 id="_2">資料夾權限與安全邊界<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>這是 <code>CLAUDE.md</code> 最重要的「結構性保護」。我的 vault 有幾個資料夾有明確的讀寫限制：</p>
+<p>在當時的 <code>CLAUDE.md</code> 裡，我最重視的保護措施是明訂各資料夾的讀寫限制。</p>
 <ul>
-<li><strong><code>Sources/</code></strong>：原始資料，只讀。Claude 可以讀來消化，但絕對不能修改。</li>
-<li><strong><code>Wiki/</code></strong>：Claude 的主戰場，可以建立與更新頁面。</li>
-<li><strong><code>Notes/</code></strong>：使用者私人筆記，Claude 不能動。</li>
-<li><strong><code>docs/</code></strong>：MkDocs 公開網站來源，只放已整理完成且通過發布條件的內容。</li>
+<li><strong><code>Sources/</code></strong>：存放原始資料。Claude 只能讀取，不能修改。</li>
+<li><strong><code>Wiki/</code></strong>：Claude 可以在這裡建立與更新頁面。</li>
+<li><strong><code>Notes/</code></strong>：存放我的私人筆記，Claude 不得修改。</li>
+<li><strong><code>docs/</code></strong>：存放 MkDocs 公開網站的來源檔，只收錄已整理完成且符合發布條件的內容。</li>
 </ul>
-<p>這些限制不是信任問題，而是職責分工。<code>Sources/</code> 保留原始性，<code>Notes/</code> 保留私人空間，<code>Wiki/</code> 才是 AI 的工作區域。</p>
-<p>此外有幾條禁止事項：
-- 不捏造資訊。若不確定，寫「待確認」。
-- 不刪除有來源標記的資訊，只能標注「已更新」或「待驗證」。</p>
+<p>我按資料夾的用途劃分權限，讓 <code>Sources/</code> 保留原始資料，<code>Notes/</code> 留給我自己使用，<code>Wiki/</code> 則由 AI 維護。</p>
+<p>手冊也明訂以下限制。</p>
+<ul>
+<li>不捏造資訊。若不確定，寫「待確認」。</li>
+<li>不刪除有來源標記的資訊，只能標注「已更新」或「待驗證」。</li>
+</ul>
 <hr>
 <h2 id="obsidian-github-pages">從 Obsidian 到 GitHub Pages 的發布流程<a class="headerlink" href="#obsidian-github-pages" title="Permanent link">¶</a></h2>
-<p>知識整理的最終目標是讓有價值的內容可以對外分享。整個流程是：</p>
+<p>我整理知識的最終目標，是把有價值的內容分享出去。下圖呈現當時的發布流程。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/kb-publishing/01-vault-to-pages.png" data-desc-position="bottom"><img alt="Obsidian Vault 到 GitHub Pages 的發布流程" src="../../assets/diagrams/kb-publishing/01-vault-to-pages.png"></a></p>
 <p><em>圖：Vault 經私有版本控制與備份，僅將整理完成的 docs/ 內容交由 MkDocs 建置並發布至 Pages。</em></p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>AI 協助整理（Claude / Codex / GPT）
@@ -5976,17 +5976,17 @@
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        ↓
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>GitHub Pages（對外發布）
 </span></code></pre></div>
-<h3 id="ai_1">AI 產出的工作流<a class="headerlink" href="#ai_1" title="Permanent link">¶</a></h3>
-<p>當 AI 回答問題或產生分析時：</p>
+<h3 id="ai_1">如何將 AI 的回答與分析整理成筆記<a class="headerlink" href="#ai_1" title="Permanent link">¶</a></h3>
+<p>當時的手冊規定 AI 依下列步驟回答問題或提供分析。</p>
 <ol>
 <li>先回答問題。</li>
 <li>再產生可保存的版本。</li>
 <li>轉換成 Obsidian Markdown 格式。</li>
 <li>新內容預設先放 <code>Inbox/</code>，整理完成後再移至 <code>Knowledge/</code>。</li>
 </ol>
-<p>這個「先草稿，後整理」的設計避免了知識還沒成熟就被錯誤分類。</p>
+<p>採用「先草稿，後整理」的做法，就能避免在內容還沒整理好時把筆記分錯類。</p>
 <h3 id="mkdocs">發布到 MkDocs 的條件<a class="headerlink" href="#mkdocs" title="Permanent link">¶</a></h3>
-<p>不是所有筆記都適合公開。只有符合以下條件的內容才能移入 <code>docs/</code>：</p>
+<p>只有符合以下條件的筆記才能移入 <code>docs/</code>。</p>
 <ul>
 <li>已整理完成，不是草稿。</li>
 <li>有摘要。</li>
@@ -5996,40 +5996,42 @@
 </ul>
 <h3 id="git">Git 使用規則<a class="headerlink" href="#git" title="Permanent link">¶</a></h3>
 <ul>
-<li>GitHub private repo 用於版本控制與備份，不是發布管道。</li>
+<li>當時，GitHub 私有 repo 用於版本控制與備份，不作為發布管道。</li>
 <li>不把大型原始資料、private data、API keys、token、<code>.env</code>、資料庫檔放進 Git。</li>
 <li>GitHub Pages 只發布 MkDocs 從 <code>docs/</code> 產生的內容。</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">2026-11 現況：發布改由 CI 把關</p>
-<p>上面是 2026-05-28 的流程。現在多了三道自動檢查，並且公私分成兩個 repo：</p>
+<p>以上是 2026-05-28 的流程。後來，完整的 vault 和公開網站分別存放在兩個 repo，前者為私有，後者公開。發布前也多了三項自動檢查。</p>
 <ol>
-<li><strong>lint 閘門</strong>：<code>scripts/kb_lint.py</code> 檢查 nav 和檔案對得上、每篇都列進該區 index、frontmatter 必填欄位、站內連結有效。有 FAIL 就不能發布；過期提醒（WARN）不擋。</li>
+<li><strong>lint</strong>：<code>scripts/kb_lint.py</code> 檢查 nav 與檔案是否一致、各區 index 是否列出每篇文章、frontmatter 必填欄位是否齊全，以及站內連結是否有效。只要有 FAIL 就不能發布，過期提醒（WARN）則不影響發布。</li>
 <li><strong>strict build</strong>：<code>mkdocs build --strict</code> 必須成功。</li>
-<li><strong>測試</strong>：<code>scripts/tests</code> 跑 lint 和互動地圖的測試。</li>
+<li><strong>測試</strong>：執行 <code>scripts/tests</code> 中的 lint 與互動地圖測試。</li>
 </ol>
-<p>三道都過，GitHub Actions 才把產出的網站推到另一個<strong>公開</strong>的 Pages repo；放完整 vault 的 repo 維持私人。提交時只 <code>git add</code> 這次要發布的 <code>docs/</code> 檔案，不用 <code>git add -A</code>，免得把私人筆記一起掃進去。</p>
+<p>三項檢查全部通過後，GitHub Actions 才會把建置完成的網站推送到<strong>公開</strong>的 Pages repo。為避免一併提交私人筆記，提交時只用 <code>git add</code> 加入這次要發布的 <code>docs/</code> 檔案，不用 <code>git add -A</code>。</p>
 </div>
 <hr>
 <h2 id="coding-guidelines-vault-rules">為什麼要把 Coding Guidelines 與 Vault Rules 分開<a class="headerlink" href="#coding-guidelines-vault-rules" title="Permanent link">¶</a></h2>
-<p>這個分流設計是整個架構裡我最想強調的一個決策。</p>
-<p>我的 vault 根目錄有這份 <code>CLAUDE.md</code>，負責知識庫的操作規則。但我另外還有 coding 任務——修改 scripts、整理其他 repo 的 <code>CLAUDE.md</code>。這兩件事的規則是不同的，甚至有時候是互相矛盾的。</p>
-<p>Coding guideline（參考自 multica-ai 整理的 Andrej Karpathy coding 準則）強調的是：測試、最小化 diff、不要重構沒壞的東西。</p>
-<p>Vault rule 強調的是：只增加不刪除、保留來源標記、用 Obsidian 語法連結。</p>
-<p>如果把這兩套規則混在同一個文件裡，AI 在做知識整理時可能會套用 coding 思維（例如「刪除重複」），反而破壞 wiki 的累積性。</p>
-<p>解法是明確分流：
-- 維護知識庫、整理筆記、發布 docs 時，優先遵守 vault <code>CLAUDE.md</code>。
-- 進行 coding 任務時，引用獨立保存的 coding guideline 文件。
-- 兩份文件互不干擾。</p>
+<p>在這套設計中，我最想強調的是把程式開發與知識庫維護的規則分開管理。</p>
+<p>當時，vault 根目錄的 <code>CLAUDE.md</code> 只規範知識庫的操作。我還會修改腳本、整理其他 repo 的 <code>CLAUDE.md</code>。這些開發工作適用的規則與知識庫的維護規則有時會互相衝突。</p>
+<p>程式開發準則參考自 multica-ai 整理的 Andrej Karpathy 程式設計原則，強調測試、盡量縮小修改範圍，以及避免重構運作正常的程式碼。</p>
+<p>維護知識庫時，則要保留來源標記、使用 Obsidian 語法建立連結，並遵守只增加、不刪除資訊的原則。</p>
+<p>兩套規則若寫在同一份文件裡，AI 整理知識時可能會套用「刪除重複」等程式開發原則，導致 Wiki 流失原本應保留的資訊。</p>
+<p>因此，我當時依任務區分適用的文件。</p>
+<ul>
+<li>維護知識庫、整理筆記、發布 docs 時，優先遵守 vault <code>CLAUDE.md</code>。</li>
+<li>開發程式時，引用獨立保存的程式開發準則。</li>
+<li>兩份文件互不干擾。</li>
+</ul>
 <hr>
 <h2 id="_3">可複用的實作原則<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>如果你想在自己的 vault 複製這個設計，以下是最核心的幾個原則：</p>
-<p><strong>明確角色定義</strong>：在 <code>CLAUDE.md</code> 第一行就說清楚「你是這個 wiki 的唯一維護者」，而不是讓 AI 自己猜。</p>
-<p><strong>用資料夾結構代替規則描述</strong>：與其寫「不要動私人筆記」，不如直接定義 <code>Notes/</code> 是禁止修改區。結構比文字更難被誤解。</p>
-<p><strong>操作步驟要明確到可執行</strong>：「整理資料」是沒用的指令。「讀取來源 → 提取實體 → 比對 wiki → 更新或新建 → 標記來源 → 更新 index」才是可執行的步驟。</p>
-<p><strong>累積性是 wiki 的核心不變量</strong>：這一條必須寫進禁止事項，不能只是原則。AI 天生有「整合與刪除重複」的傾向，必須明確抑制。</p>
-<p><strong>發布條件要具體</strong>：「整理完成」不是條件，「有摘要 + 有案例 + 有自己的理解 + 非草稿」才是條件。模糊的條件等於沒有條件。</p>
-<p><strong>分流管理不同脈絡下的規則</strong>：如果你同時用 AI 做知識整理和 coding，把兩套規則放在不同文件，在不同脈絡下引用不同文件。</p>
+<p>如果你也想在自己的 vault 採用這套做法，我建議把以下幾點寫進操作手冊。</p>
+<p><strong>明訂 AI 的角色</strong>：在 <code>CLAUDE.md</code> 第一行就寫明 AI 的職責。以當時由 Claude 單獨維護的 Wiki 為例，指令是「你是這個 wiki 的唯一維護者」。</p>
+<p><strong>逐一列出資料夾權限</strong>：直接指定 <code>Notes/</code> 為禁止修改的資料夾，比只寫「不要動私人筆記」更清楚。</p>
+<p><strong>列出可執行的步驟</strong>：把「整理資料」拆成「讀取來源 → 提取實體 → 比對 wiki → 更新或新建 → 標記來源 → 更新 index」。</p>
+<p><strong>明文禁止刪除舊資訊</strong>：AI 本來就傾向「整合與刪除重複」。為了讓 Wiki 持續累積知識，手冊必須明文禁止刪除舊資訊。</p>
+<p><strong>列出具體的發布條件</strong>：只寫「整理完成」無法判斷筆記是否適合發布。把「有摘要 + 有案例 + 有自己的理解 + 非草稿」列為條件，就能逐項確認。</p>
+<p><strong>依任務分開管理規則</strong>：如果你同時用 AI 整理知識和開發程式，請將兩套規則分別寫在不同文件裡，再依任務引用對應的文件。</p>
 <hr>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
@@ -6040,13 +6042,13 @@
 </ul>
 <hr>
 <h2 id="claudemd_1">附錄：我的 CLAUDE.md 原文<a class="headerlink" href="#claudemd_1" title="Permanent link">¶</a></h2>
-<p>這是本文的參考附件，不是另一篇需要先讀的文章。建議先讀完本文，再回頭看實際原文：</p>
+<p>建議先讀完本文，再參閱附錄中的操作手冊原文。</p>
 <ul>
 <li><a href="../my-obsidian-vault-claude-md/">我的 Obsidian Vault CLAUDE.md 原文</a></li>
 <li><a href="../../assets/files/my-obsidian-vault-claude-md.md.txt">原始文字下載版</a></li>
 </ul>
 <hr>
-<p><em>本筆記整理自我目前 Obsidian vault 根目錄的 <code>CLAUDE.md</code>。核心概念參考 Andrej Karpathy 的 LLM Wiki 設計理念，以及 multica-ai 整理的 CLAUDE.md coding guideline，但本文重點是 vault-specific 的知識工作流，不代表 Karpathy 或 multica-ai 的原始設計。</em></p>
+<p><em>本文整理自我當時放在 Obsidian vault 根目錄的 <code>CLAUDE.md</code>。我參考了 Andrej Karpathy 的 LLM Wiki 設計理念與 multica-ai 整理的 CLAUDE.md 程式開發準則。文中介紹的是我為自己的 vault 設計的知識管理流程，不代表 Karpathy 或 multica-ai 的原始設計。</em></p>
 
 
 
@@ -6069,7 +6071,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

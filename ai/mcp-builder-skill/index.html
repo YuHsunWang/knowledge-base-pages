@@ -1984,10 +1984,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#mcp-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼對你有用
+        自建 MCP Server 的應用與評估
       
     </span>
   </a>
@@ -1995,7 +1995,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5495,10 +5495,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#mcp-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼對你有用
+        自建 MCP Server 的應用與評估
       
     </span>
   </a>
@@ -5506,7 +5506,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5619,67 +5619,67 @@
 
 <h1 id="mcp-builder-skill-mcp-server">MCP Builder：用 Skill 引導蓋出生產級 MCP Server<a class="headerlink" href="#mcp-builder-skill-mcp-server" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自 mcp-builder SKILL.md 與外部介紹（見文末），2026-06-19。MCP Builder 是一個 Claude Code skill,引導 agent 蓋出高品質的 Model Context Protocol（MCP）server——你描述需求,Claude 照框架生成、實作、評估,而不必自己讀完整份 spec。</p>
-<p>資料基準 2026-11：官方版本在 <a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder">anthropics/skills</a>（本頁舊版引用的 ComposioHQ 是轉載）。官方版 2026-10-28 改成教 MCP TypeScript SDK v2，設計原則也有調整，下面已照新版改寫。</p>
+<p>本文整理自 mcp-builder SKILL.md 與外部介紹（見文末），2026-06-19。MCP Builder 是一個 Claude Code skill，用來引導 agent 開發 Model Context Protocol（MCP）server。你可以先描述需求，讓 Claude 依照既定流程規劃、實作與評估，不必先讀完整份規格。</p>
+<p>資料基準為 2026-11。官方版收錄於 <a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder">anthropics/skills</a>（本頁舊版引用的 ComposioHQ 為轉載）。官方版於 2026-10-28 改用 MCP TypeScript SDK v2 示範，並調整設計原則。本文已依新版更新。</p>
 </blockquote>
 <h2 id="_1">用途<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>讓 LLM 透過「設計良好的工具」去接外部服務 / API。重點是<strong>以 agent 為中心</strong>設計：工具好找、回傳精簡、出錯時告訴 agent 下一步怎麼做。</p>
-<p>支援語言:<strong>TypeScript（官方推薦）</strong> 與 <strong>Python（FastMCP）</strong>。</p>
+<p>MCP Builder 協助你設計讓 LLM 存取外部服務或 API 的工具。設計時應<strong>以 agent 為中心</strong>，讓 agent 容易找到合適的工具、取得精簡的結果，並能從錯誤訊息判斷下一步該怎麼做。</p>
+<p>MCP Builder 支援 <strong>TypeScript（官方推薦）</strong> 與 <strong>Python（FastMCP）</strong>。</p>
 <ul>
-<li><strong>TypeScript SDK 有兩個大版本，動手前先選一個。</strong> 新專案用 v2（<code>@modelcontextprotocol/server</code>）；v1（<code>@modelcontextprotocol/sdk</code>）只收 bug 和安全修正，舊專案可用 <code>npx @modelcontextprotocol/codemod@latest v1-to-v2 .</code> 搬到 v2。兩版的範例程式不能混用。</li>
-<li><strong>傳輸方式</strong>：遠端 server 用 Streamable HTTP，並用無狀態 JSON（比有狀態 session 好擴充、好維護）；本機 server 用 stdio。</li>
+<li><strong>TypeScript SDK 有兩個主要版本，開發前需先選定版本。</strong> 新專案使用 v2（<code>@modelcontextprotocol/server</code>）。v1（<code>@modelcontextprotocol/sdk</code>）只接受錯誤與安全性修正，既有專案可用 <code>npx @modelcontextprotocol/codemod@latest v1-to-v2 .</code> 遷移至 v2。兩版的範例程式不能混用。</li>
+<li><strong>傳輸方式</strong>：遠端 server 使用 Streamable HTTP，搭配無狀態 JSON，比使用有狀態的 session 更容易擴充與維護。本機 server 使用 stdio。</li>
 </ul>
 <h2 id="_2">四階段工作流<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ol>
 <li><strong>Deep Research &amp; Planning</strong></li>
-<li>研究 agent-centric 設計原則(對齊工作流,而非簡單包 API)</li>
-<li>讀 MCP 協定與框架文件、<strong>徹底讀目標 API 文件</strong></li>
+<li>研究以 agent 為中心的設計原則，依工作流程設計工具，避免只封裝 API</li>
+<li>閱讀 MCP 協定與框架文件，並<strong>詳讀目標 API 文件</strong></li>
 <li>
-<p>寫完整實作計畫:工具選擇、共用工具、輸入/輸出設計、錯誤處理</p>
+<p>擬定完整的實作計畫，涵蓋工具選擇、共用工具、輸入與輸出設計及錯誤處理</p>
 </li>
 <li>
 <p><strong>Implementation</strong></p>
 </li>
-<li>建語言對應的專案結構與共用基礎(API helper、錯誤處理、格式化)</li>
-<li>系統性實作工具:輸入驗證、完整文件、妥善錯誤處理</li>
+<li>依所選語言建立專案結構與共用元件（API helper、錯誤處理、格式化）</li>
+<li>逐一實作工具，驗證輸入、撰寫完整文件並妥善處理錯誤</li>
 <li>
-<p>套語言特定最佳實踐</p>
+<p>遵循該語言的最佳實務</p>
 </li>
 <li>
 <p><strong>Review &amp; Refine</strong></p>
 </li>
-<li>code review:DRY、一致性、type safety</li>
-<li>依語言要求 test / build,走品質檢查清單</li>
+<li>審查程式碼是否符合 DRY 原則，並檢查一致性與型別安全</li>
+<li>依所選語言的要求執行測試與建置，逐項核對品質檢查清單</li>
 <li>
-<p>用 MCP Inspector 實際連上去測：<code>npx @modelcontextprotocol/inspector</code></p>
+<p>使用 MCP Inspector 實際連線測試（<code>npx @modelcontextprotocol/inspector</code>）</p>
 </li>
 <li>
 <p><strong>Create Evaluations</strong></p>
 </li>
 <li>設計 <strong>10 題獨立、唯讀的評估題</strong></li>
-<li><strong>自己手動解一遍驗證答案</strong></li>
-<li>以 XML 的 question-answer 配對格式輸出</li>
+<li><strong>親自逐題作答，核對答案</strong></li>
+<li>將問題與答案配對，以 XML 格式輸出</li>
 </ol>
 <h2 id="_3">核心設計原則<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>完整 API 覆蓋和工作流工具要取得平衡</strong>（2026-11 新版的說法）：工作流工具讓特定任務更方便，完整覆蓋讓 agent 能自己組合操作。舊版說「為完整工作流而建、不要包端點」，新版不再這麼絕對。</li>
-<li><strong>工具名稱要好找</strong>：用一致的前綴和動作命名，例如 <code>github_create_issue</code>、<code>github_list_repos</code></li>
-<li>為<strong>受限的 context window</strong> 最佳化：工具描述精簡、結果可以篩選和分頁</li>
-<li>錯誤訊息要 <strong>actionable</strong>(能據以行動)</li>
-<li>依<strong>自然的任務切分</strong>設計工具</li>
-<li><strong>評估驅動開發</strong>(eval-driven)</li>
+<li><strong>兼顧 API 的完整覆蓋與工作流程工具的便利性</strong>。2026-11 新版指出，工作流程工具能簡化特定任務，完整涵蓋 API 則讓 agent 能自行組合操作。舊版主張「為完整工作流而建、不要包端點」，新版保留了更多設計彈性。</li>
+<li><strong>工具名稱應便於搜尋</strong>。使用一致的前綴與動作名稱，例如 <code>github_create_issue</code>、<code>github_list_repos</code></li>
+<li>考量 <strong>context window 的容量限制</strong>，精簡工具描述，讓結果可供篩選與分頁</li>
+<li><strong>錯誤訊息應指出下一步可採取的行動</strong>（actionable）</li>
+<li>依<strong>任務的自然劃分方式</strong>設計工具</li>
+<li>採用<strong>評估驅動開發</strong>（eval-driven）</li>
 </ul>
-<h2 id="_4">為什麼對你有用<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="mcp-server">自建 MCP Server 的應用與評估<a class="headerlink" href="#mcp-server" title="Permanent link">¶</a></h2>
 <ul>
-<li>你已把 Codex 接成 MCP server;若要自製 MCP（例如把資料 pipeline、券商 API、lakehouse 查詢包成工具給 agent 用),這個 skill 提供從研究→實作→評估的現成框架,還強迫你寫 eval 驗證,符合「不採信自我驗證」的原則。</li>
-<li>「為受限 context 最佳化、錯誤訊息要可行動」這些原則,和 <a href="../context-engineering/">Context Engineering</a>、<a href="../anthropic-document-skills/">Agent Skills 漸進揭露</a> 是同一套思路。</li>
+<li>你已將 Codex 設為 MCP server。若要自建 MCP server，將資料 pipeline、券商 API 或 lakehouse 查詢封裝成 agent 可用的工具，可以沿用這套研究、實作與評估流程。流程要求撰寫評估題來驗證結果，符合「不採信自我驗證」的原則。</li>
+<li>精簡工具描述與回傳結果，並在錯誤訊息中指出下一步，和 <a href="../context-engineering/">Context Engineering</a>、<a href="../anthropic-document-skills/">Agent Skills 漸進揭露</a> 的設計思路一致。</li>
 </ul>
-<h2 id="_5">參考來源<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="_4">參考來源<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md">mcp-builder SKILL.md — anthropics/skills</a>（官方版，2026-11 複核依據）</li>
 <li><a href="https://github.com/ComposioHQ/awesome-claude-skills/blob/master/mcp-builder/SKILL.md">mcp-builder SKILL.md — ComposioHQ/awesome-claude-skills</a>（轉載，2026-06 初版依據）</li>
 <li><a href="https://jonathansblog.co.uk/the-mcp-builder-claude-code-skill-build-mcp-servers-without-reading-the-spec">The mcp-builder Claude Code Skill — Jonathan's Blog</a>（介紹）</li>
-<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 官方文件</a>（skill 機制,延伸）</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills 官方文件</a>（skill 機制，延伸閱讀）</li>
 </ul>
 
 
@@ -5703,7 +5703,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

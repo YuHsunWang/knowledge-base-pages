@@ -2350,7 +2350,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先講結論：三件事
+        快取命中的三個要點
       
     </span>
   </a>
@@ -2358,22 +2358,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#prompt-caching_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        原理：模型讀過的東西，可以不用再讀一次
+        Prompt caching 如何降低成本與延遲
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="原理：模型讀過的東西，可以不用再讀一次">
+    <nav class="md-nav" aria-label="Prompt caching 如何降低成本與延遲">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：每天背同一篇課文
+        同一份講義搭配不同問題
       
     </span>
   </a>
@@ -2381,10 +2381,49 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        預先處理與 KV 快取
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前綴比對規則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前綴比對規則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        對回模型
+        修改文件的位置如何影響快取
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何安排 prompt 的內容順序
       
     </span>
   </a>
@@ -2400,45 +2439,6 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        唯一鐵律：只認「從頭開始一模一樣」
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="唯一鐵律：只認「從頭開始一模一樣」">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        例子：影印店的接龍
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        推出唯一的擺放原則：便當怎麼裝
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         兩家供應商的做法
       
     </span>
@@ -2448,10 +2448,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#anthropic-openai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：手自排車和自排車
+        Anthropic 與 OpenAI 如何啟用快取
       
     </span>
   </a>
@@ -2467,19 +2467,19 @@
   <a href="#anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anthropic 的價格：像影印店的「製版費」
+        Anthropic 的快取計費方式
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Anthropic 的價格：像影印店的「製版費」">
+    <nav class="md-nav" aria-label="Anthropic 的快取計費方式">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：第一次製版貴，之後每張很便宜
+        寫入、讀取與到期後的費用
       
     </span>
   </a>
@@ -2490,7 +2490,7 @@
   <a href="#anthropic_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        實際數字〔Anthropic〕
+        快取費率與回本次數〔Anthropic〕
       
     </span>
   </a>
@@ -2498,10 +2498,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        太短不給快取：像集點門檻
+        各模型的最短可快取前綴
       
     </span>
   </a>
@@ -2517,19 +2517,19 @@
   <a href="#anthropic_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        有沒有命中：看發票，別猜〔Anthropic〕
+        如何確認快取是否命中〔Anthropic〕
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="有沒有命中：看發票，別猜〔Anthropic〕">
+    <nav class="md-nav" aria-label="如何確認快取是否命中〔Anthropic〕">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：看發票才知道有沒有打折
+        輸入 token 的計費欄位
       
     </span>
   </a>
@@ -2545,19 +2545,19 @@
   <a href="#anthropic_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        會偷偷讓快取失效的坑〔Anthropic〕〔實務〕
+        導致快取失效的常見寫法〔Anthropic〕〔實務〕
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="會偷偷讓快取失效的坑〔Anthropic〕〔實務〕">
+    <nav class="md-nav" aria-label="導致快取失效的常見寫法〔Anthropic〕〔實務〕">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：作文第一行寫上現在幾點
+        動態內容如何影響前綴比對
       
     </span>
   </a>
@@ -2573,7 +2573,7 @@
   <a href="#agent-anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent 特別要注意：做到一半別打翻〔Anthropic〕
+        Agent 如何在多步驟任務中沿用快取〔Anthropic〕
       
     </span>
   </a>
@@ -2581,10 +2581,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地檢查清單〔實務〕
+        快取設定檢查清單〔實務〕
       
     </span>
   </a>
@@ -2592,7 +2592,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀（本站）
@@ -2603,7 +2603,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         來源
@@ -5677,7 +5677,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先講結論：三件事
+        快取命中的三個要點
       
     </span>
   </a>
@@ -5685,22 +5685,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#prompt-caching_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        原理：模型讀過的東西，可以不用再讀一次
+        Prompt caching 如何降低成本與延遲
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="原理：模型讀過的東西，可以不用再讀一次">
+    <nav class="md-nav" aria-label="Prompt caching 如何降低成本與延遲">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：每天背同一篇課文
+        同一份講義搭配不同問題
       
     </span>
   </a>
@@ -5708,10 +5708,49 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#kv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        預先處理與 KV 快取
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前綴比對規則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前綴比對規則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        對回模型
+        修改文件的位置如何影響快取
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        如何安排 prompt 的內容順序
       
     </span>
   </a>
@@ -5727,45 +5766,6 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        唯一鐵律：只認「從頭開始一模一樣」
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="唯一鐵律：只認「從頭開始一模一樣」">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        例子：影印店的接龍
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        推出唯一的擺放原則：便當怎麼裝
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         兩家供應商的做法
       
     </span>
@@ -5775,10 +5775,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
+  <a href="#anthropic-openai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：手自排車和自排車
+        Anthropic 與 OpenAI 如何啟用快取
       
     </span>
   </a>
@@ -5794,19 +5794,19 @@
   <a href="#anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Anthropic 的價格：像影印店的「製版費」
+        Anthropic 的快取計費方式
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Anthropic 的價格：像影印店的「製版費」">
+    <nav class="md-nav" aria-label="Anthropic 的快取計費方式">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：第一次製版貴，之後每張很便宜
+        寫入、讀取與到期後的費用
       
     </span>
   </a>
@@ -5817,7 +5817,7 @@
   <a href="#anthropic_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        實際數字〔Anthropic〕
+        快取費率與回本次數〔Anthropic〕
       
     </span>
   </a>
@@ -5825,10 +5825,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        太短不給快取：像集點門檻
+        各模型的最短可快取前綴
       
     </span>
   </a>
@@ -5844,19 +5844,19 @@
   <a href="#anthropic_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        有沒有命中：看發票，別猜〔Anthropic〕
+        如何確認快取是否命中〔Anthropic〕
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="有沒有命中：看發票，別猜〔Anthropic〕">
+    <nav class="md-nav" aria-label="如何確認快取是否命中〔Anthropic〕">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：看發票才知道有沒有打折
+        輸入 token 的計費欄位
       
     </span>
   </a>
@@ -5872,19 +5872,19 @@
   <a href="#anthropic_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        會偷偷讓快取失效的坑〔Anthropic〕〔實務〕
+        導致快取失效的常見寫法〔Anthropic〕〔實務〕
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="會偷偷讓快取失效的坑〔Anthropic〕〔實務〕">
+    <nav class="md-nav" aria-label="導致快取失效的常見寫法〔Anthropic〕〔實務〕">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        例子：作文第一行寫上現在幾點
+        動態內容如何影響前綴比對
       
     </span>
   </a>
@@ -5900,7 +5900,7 @@
   <a href="#agent-anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent 特別要注意：做到一半別打翻〔Anthropic〕
+        Agent 如何在多步驟任務中沿用快取〔Anthropic〕
       
     </span>
   </a>
@@ -5908,10 +5908,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地檢查清單〔實務〕
+        快取設定檢查清單〔實務〕
       
     </span>
   </a>
@@ -5919,7 +5919,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀（本站）
@@ -5930,7 +5930,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         來源
@@ -6046,51 +6046,51 @@
 <p>整理自 Anthropic 官方文件與廠商文件（見文末），2026-06-20 初版，2026-10-06 改成白話版，2026-11 對照官方文件更新（自動快取、新模型價格與門檻）。</p>
 <p><strong>實證標記</strong>：〔Anthropic〕= Anthropic 官方文件；〔廠商〕= 模型供應商文件；〔實務〕= 業界慣例或本人整理。數字依供應商而異，也會變。</p>
 </blockquote>
-<h2 id="_1">先講結論：三件事<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="_1">快取命中的三個要點<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>快取只認「開頭一模一樣」</strong>。開頭改一個字，從那個字往後全部作廢。</li>
-<li><strong>不變的放前面，會變的放後面</strong>。整個技巧幾乎就這一條。</li>
-<li><strong>有沒有命中，看帳單欄位，不要憑感覺</strong>。</li>
+<li><strong>只有完全相同的前綴才能共用快取</strong>。開頭只要改一個字，從該字起就無法沿用原有的快取。</li>
+<li><strong>固定內容放前面，變動內容放後面</strong>。這是安排 prompt 內容時最重要的原則。</li>
+<li><strong>從計費欄位確認快取是否命中</strong>。</li>
 </ol>
-<p>做對的話，重複那段的費用約剩 1/10，回應也更快開始。</p>
-<h2 id="_2">原理：模型讀過的東西，可以不用再讀一次<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<h3 id="_3">例子：每天背同一篇課文<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
-<p>想像你是補習班老師。每堂課開始前，你都要先把一篇 20 頁的講義從頭讀一遍，才能回答學生的問題。</p>
+<p>命中快取時，重複部分的費用約為原價的 1/10，模型也能更快開始回應。</p>
+<h2 id="prompt-caching_1">Prompt caching 如何降低成本與延遲<a class="headerlink" href="#prompt-caching_1" title="Permanent link">¶</a></h2>
+<h3 id="_2">同一份講義搭配不同問題<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p>假設你是補習班老師，每堂課都把同一份 20 頁的講義和學生的問題一起交給模型。</p>
 <ul>
-<li>學生的問題每次都不一樣。</li>
-<li>但那 20 頁講義每次都一樣。</li>
+<li>學生每次提出的問題都不同。</li>
+<li>作為回答依據的 20 頁講義則完全相同。</li>
 </ul>
-<p>每次重讀 20 頁，又慢又累。聰明的做法是：讀完一次，把重點筆記留著。下堂課直接翻筆記，馬上就能回答。</p>
-<h3 id="_4">對回模型<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
-<p>模型收到 prompt（你送給它的整段文字）時，第一步要先「讀懂」全部內容。這一步叫 <strong>prefill</strong>（預先處理）。讀懂的結果會變成一堆中間資料，叫 <strong>KV 快取</strong>（可以想成老師的筆記）。</p>
-<p>Prompt caching 就是：<strong>很多次請求的開頭都一樣時，把那段的筆記存起來重用</strong>。〔廠商〕</p>
-<p>省到的有兩樣：</p>
+<p>如果模型每次都重新處理這 20 頁講義，你就得反覆支付相同的處理費用，也得花時間等待。快取讓模型能沿用先前處理講義的結果。</p>
+<h3 id="kv">預先處理與 KV 快取<a class="headerlink" href="#kv" title="Permanent link">¶</a></h3>
+<p>模型收到 prompt（你送給模型的整段文字）後，會先處理輸入內容。這個步驟稱為 <strong>prefill</strong>（預先處理），過程中產生的中間資料會存入 <strong>KV 快取</strong>。</p>
+<p>當多次請求的開頭相同時，<strong>Prompt caching 會儲存這段共同前綴的 KV 快取，供後續請求重用</strong>。〔廠商〕</p>
+<p>重用快取有兩個好處。</p>
 <ul>
-<li><strong>錢</strong>：讀筆記比重讀便宜很多。</li>
-<li><strong>時間</strong>：第一個字更快出來。這段等待時間叫 <strong>TTFT</strong>（Time To First Token，首字延遲）。</li>
+<li><strong>降低輸入成本</strong>。讀取快取的費用遠低於重新處理相同內容的費用。</li>
+<li><strong>縮短首字延遲</strong>。從送出請求到收到第一個 token 的等待時間稱為 <strong>TTFT</strong>（Time To First Token，首字延遲）。</li>
 </ul>
-<h2 id="_5">唯一鐵律：只認「從頭開始一模一樣」<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<h3 id="_6">例子：影印店的接龍<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
-<p>你拿一份 100 頁的文件去影印店。店員記得你上次印過的內容。</p>
+<h2 id="_3">前綴比對規則<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="_4">修改文件的位置如何影響快取<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<p>假設 prompt 以一份 100 頁的文件開頭，整份文件都已快取。</p>
 <ul>
-<li>你這次只改了<strong>第 100 頁</strong> → 前 99 頁直接拿上次的，只重做最後一頁。</li>
-<li>你這次改了<strong>第 1 頁</strong> → 店員從第 1 頁開始比，第一頁就不一樣，後面 99 頁就算完全沒改，也全部重做。</li>
+<li>如果只改<strong>第 100 頁</strong>，前 99 頁可以沿用快取，只需重新處理最後一頁。</li>
+<li>如果改了<strong>第 1 頁</strong>，模型就得從第 1 頁開始重新處理，連完全沒改的後面 99 頁也不例外。</li>
 </ul>
-<p>店員只會「從第一頁往後比，比到第一個不一樣的地方就停」。這就是 <strong>前綴比對</strong>（prefix match，前綴 = 開頭那一段）。</p>
-<p><strong>快取是逐個 byte 比對開頭。開頭任何一個 byte 改了，從那裡往後全部失效。</strong>〔Anthropic〕</p>
-<h3 id="_7">推出唯一的擺放原則：便當怎麼裝<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
-<p>裝便當時，白飯每天都一樣，放最底層。每天換的菜放上面。</p>
-<p>Prompt 也一樣：<strong>不變的放前面，會變的放後面。</strong></p>
-<p>Anthropic 組 prompt 的順序固定是 <code>tools</code>（工具清單）→ <code>system</code>（系統指示）→ <code>messages</code>（對話內容）。〔Anthropic〕</p>
+<p>這就是<strong>前綴比對</strong>（prefix match）。系統從開頭往後比對，直到遇到第一處差異。兩次請求開頭相同的部分，就是共用前綴。</p>
+<p><strong>快取從開頭逐一比對 byte。只要有一個 byte 不同，從該處起就無法沿用原有的快取。</strong>〔Anthropic〕</p>
+<h3 id="prompt">如何安排 prompt 的內容順序<a class="headerlink" href="#prompt" title="Permanent link">¶</a></h3>
+<p>要讓不同請求共用快取，先區分哪些內容固定不變，哪些會隨請求改變。</p>
+<p><strong>固定內容放在前面，變動內容放在後面。</strong></p>
+<p>Anthropic 組合 prompt 時，順序固定為 <code>tools</code>（工具清單）→ <code>system</code>（系統指示）→ <code>messages</code>（對話內容）。〔Anthropic〕</p>
 <ul>
-<li><strong>放前面（白飯）</strong>：寫死的 system prompt、順序固定的工具清單。</li>
-<li><strong>放最後（每天換的菜）</strong>：時間、每次請求的 ID、這次的問題。這些要放在最後一個快取標記之後。</li>
+<li><strong>前段</strong>放內容固定的 system prompt 和順序固定的工具清單。</li>
+<li><strong>末段</strong>放時間、每次請求的 ID 和這次的問題。這些內容都要放在最後一個快取標記之後。</li>
 </ul>
-<h2 id="_8">兩家供應商的做法<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
-<h3 id="_9">例子：手自排車和自排車<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<h2 id="_5">兩家供應商的做法<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="anthropic-openai">Anthropic 與 OpenAI 如何啟用快取<a class="headerlink" href="#anthropic-openai" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>Anthropic 像手自排車</strong>：可以自己告訴它「快取到這裡」，這個標記叫 <code>cache_control</code> 斷點，能精準控制。現在也有「自動」模式：在請求最外層放一個 <code>cache_control</code>，它會自動把斷點放在最後一個能快取的區塊，對話變長時斷點也會自己往後移。</li>
-<li><strong>OpenAI 像自排車</strong>：開頭夠長，它就自動幫你快取。省事，但你能調的地方少。</li>
+<li><strong>Anthropic</strong> 可用 <code>cache_control</code> 手動設定斷點，精確指定快取到哪個區塊。若要自動設定，只要在請求最外層放一個 <code>cache_control</code>，系統就會把斷點設在最後一個可快取的區塊。隨著對話變長，斷點也會自動往後移。</li>
+<li><strong>OpenAI</strong> 會在前綴夠長時自動啟用快取，設定簡單，可調整的選項也較少。</li>
 </ul>
 <table>
 <thead>
@@ -6102,82 +6102,82 @@
 </thead>
 <tbody>
 <tr>
-<td>怎麼開始</td>
-<td>最外層放一個 <code>cache_control</code>（自動），或<strong>自己在區塊上標</strong>斷點</td>
-<td><strong>自動</strong>（超過最小長度就開）</td>
+<td>啟用方式</td>
+<td>在最外層放一個 <code>cache_control</code>（自動），或<strong>手動在區塊上設定斷點</strong></td>
+<td>超過最小長度就<strong>自動啟用</strong></td>
 </tr>
 <tr>
-<td>能控制什麼</td>
-<td>快取哪一段、存多久（TTL）</td>
-<td>幾乎不用管，一樣是開頭比對</td>
+<td>可調整項目</td>
+<td>快取範圍、保存期限（TTL）</td>
+<td>幾乎無須設定，同樣採用前綴比對</td>
 </tr>
 <tr>
-<td>省多少（廠商自己說的）</td>
-<td>讀快取約 0.1 倍原價（那段省約 90%）</td>
+<td>節省幅度（廠商說法）</td>
+<td>讀取快取的費用約為原價的 0.1 倍（該段約省 90%）</td>
 <td>約省 <strong>50%</strong></td>
 </tr>
 </tbody>
 </table>
-<p>〔廠商〕兩家都是比對開頭，所以「不變的放前面」對兩家都有用。</p>
-<h2 id="anthropic">Anthropic 的價格：像影印店的「製版費」<a class="headerlink" href="#anthropic" title="Permanent link">¶</a></h2>
-<h3 id="_10">例子：第一次製版貴，之後每張很便宜<a class="headerlink" href="#_10" title="Permanent link">¶</a></h3>
-<p>傳統印刷要先做一張「版」。</p>
+<p>〔廠商〕兩家都採用前綴比對，因此都適合把固定內容放在前面。</p>
+<h2 id="anthropic">Anthropic 的快取計費方式<a class="headerlink" href="#anthropic" title="Permanent link">¶</a></h2>
+<h3 id="_6">寫入、讀取與到期後的費用<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>同一段前綴的費用取決於這次請求是寫入還是讀取快取。</p>
 <ul>
-<li><strong>做版那一次比較貴</strong>（寫入快取）。</li>
-<li><strong>之後每印一張都很便宜</strong>（讀取快取）。</li>
-<li><strong>版有保存期限</strong>。過期沒再印，版就丟掉，下次又要重做。</li>
+<li><strong>首次寫入快取</strong>的費用較高。</li>
+<li><strong>後續命中快取</strong>時，讀取費用低得多。</li>
+<li><strong>快取有保存期限</strong>。如果到期前都沒有再使用，快取就會失效，下次使用時得重新寫入。</li>
 </ul>
-<h3 id="anthropic_1">實際數字〔Anthropic〕<a class="headerlink" href="#anthropic_1" title="Permanent link">¶</a></h3>
-<p>以「沒快取的原價」當 1 倍來算：</p>
+<h3 id="anthropic_1">快取費率與回本次數〔Anthropic〕<a class="headerlink" href="#anthropic_1" title="Permanent link">¶</a></h3>
+<p>以下以未使用快取時的輸入價格為 1 倍。</p>
 <table>
 <thead>
 <tr>
 <th>動作</th>
 <th>價格</th>
-<th>白話</th>
+<th>計費說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>讀快取</td>
+<td>讀取快取</td>
 <td>約 <strong>0.1 倍</strong></td>
-<td>命中時超便宜</td>
+<td>命中時的費用遠低於原價</td>
 </tr>
 <tr>
-<td>寫快取（存 5 分鐘）</td>
+<td>寫入快取（保存 5 分鐘）</td>
 <td><strong>1.25 倍</strong></td>
-<td>製版費，比原價貴一點</td>
+<td>寫入費略高於原價</td>
 </tr>
 <tr>
-<td>寫快取（存 1 小時）</td>
+<td>寫入快取（保存 1 小時）</td>
 <td><strong>2 倍</strong></td>
-<td>版保存比較久，製版費也比較貴</td>
+<td>保存期限較長，寫入費也較高</td>
 </tr>
 </tbody>
 </table>
-<p><strong>多久回本？</strong></p>
+<p><strong>同一段前綴要用幾次才回本？</strong></p>
 <ul>
-<li><strong>存 5 分鐘</strong>：用 <strong>2 次</strong>就回本。不快取：2 次 × 1 倍 = 2 倍。有快取：寫一次 1.25 倍 + 讀一次 0.1 倍 = 1.35 倍。</li>
-<li><strong>存 1 小時</strong>：寫入比較貴，要用 <strong>3 次</strong>才回本。</li>
+<li><strong>保存 5 分鐘</strong>時，用 <strong>2 次</strong>就能回本。不使用快取的費用為 2 次 × 1 倍 = 2 倍。使用快取則是寫入一次 1.25 倍 + 讀取一次 0.1 倍 = 1.35 倍。</li>
+<li><strong>保存 1 小時</strong>的寫入費較高，要用 <strong>3 次</strong>才回本。</li>
 </ul>
-<p><strong>TTL 怎麼選？</strong>（TTL = Time To Live，快取能活多久）</p>
-<p>這就像停車：</p>
+<p><strong>如何選擇 TTL？</strong>（TTL = Time To Live，快取保存期限）</p>
+<p>選擇保存期限時，要考慮請求之間的時間間隔。</p>
 <ul>
-<li><strong>預設 5 分鐘</strong>：像臨停。請求一直連續進來就很划算。</li>
-<li><strong>選 1 小時</strong>：像月租。適合「隔一陣子才爆一波」的流量。但租金（寫入費）翻倍，要用比較多次才划算。</li>
+<li><strong>預設 5 分鐘</strong>。請求接連送達時，這個選項很划算。</li>
+<li><strong>選用 1 小時</strong>。適合每隔一段時間就有大量請求集中送達的情況。寫入費是 5 分鐘方案的 1.6 倍，因此同一段前綴要重用更多次才划算。</li>
 </ul>
 <blockquote>
-<p>新模型讀快取更便宜（資料基準 2026-11）：Claude Fable 5.2 / 5.1（和 Mythos 5.2 / 5.1）約 0.025 倍，Claude Opus 5.5 和 Sonnet 5.5 約 0.05 倍，其他模型照 0.1 倍。回本也更快。</p>
+<p>新模型的快取讀取費較低，回本也更快（資料基準 2026-11）。Claude Fable 5.2 / 5.1（以及 Mythos 5.2 / 5.1）約為原價的 0.025 倍，Claude Opus 5.5 和 Sonnet 5.5 約為 0.05 倍，其他模型仍為 0.1 倍。</p>
 </blockquote>
-<h3 id="_11">太短不給快取：像集點門檻<a class="headerlink" href="#_11" title="Permanent link">¶</a></h3>
-<p>便利商店消費太少不給點數，<strong>而且不會告訴你</strong>。</p>
-<p>快取也有最小長度。開頭太短就不快取，<strong>也不會報錯</strong>。唯一線索是回應裡 <code>cache_creation_input_tokens</code> 等於 0。</p>
-<p>最小可快取長度（依模型，資料基準 2026-11）：</p>
+<h3 id="_7">各模型的最短可快取前綴<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<p>前綴未達最小長度時，系統不會快取，<strong>也不會回報錯誤</strong>。</p>
+<p><code>cache_creation_input_tokens</code> 等於 0 只表示這次請求沒有寫入快取，仍可能命中既有快取。若 <code>cache_read_input_tokens</code> 也等於 0，表示這次既未讀取也未寫入快取。前綴過短只是可能的原因之一。</p>
+<p>各模型的最小可快取長度如下（資料基準 2026-11）。</p>
 <table>
 <thead>
 <tr>
 <th>模型</th>
-<th>最少要幾個 token</th>
+<th>最少 token 數</th>
 </tr>
 </thead>
 <tbody>
@@ -6199,128 +6199,128 @@
 </tr>
 </tbody>
 </table>
-<p>注意：門檻<strong>不是越新越低</strong>。新一代降到 512，但 Opus 4.6 和 Haiku 4.5 還是 4096。別用「新模型應該比較低」去猜。</p>
-<p>另外，<strong>每次請求最多放 4 個</strong> <code>cache_control</code> 斷點。</p>
-<h2 id="anthropic_2">有沒有命中：看發票，別猜〔Anthropic〕<a class="headerlink" href="#anthropic_2" title="Permanent link">¶</a></h2>
-<h3 id="_12">例子：看發票才知道有沒有打折<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
-<p>結帳時你覺得「應該有打折吧」，不準。看發票上的折扣欄才準。</p>
-<p>回應裡的 <code>usage</code> 欄位就是發票：</p>
+<p><strong>模型越新，門檻不一定越低</strong>。新一代模型的門檻降到 512，但 Opus 4.6 和 Haiku 4.5 仍是 4096，應依模型確認。</p>
+<p>另外，<strong>每次請求最多可設定 4 個</strong> <code>cache_control</code> 斷點。</p>
+<h2 id="anthropic_2">如何確認快取是否命中〔Anthropic〕<a class="headerlink" href="#anthropic_2" title="Permanent link">¶</a></h2>
+<h3 id="token">輸入 token 的計費欄位<a class="headerlink" href="#token" title="Permanent link">¶</a></h3>
+<p>要確認這次請求是否享有快取折扣，可以直接查看 API 回應。</p>
+<p><code>usage</code> 中有三個欄位，分別記錄不同計費方式的輸入 token 數。</p>
 <table>
 <thead>
 <tr>
 <th>欄位</th>
-<th>意思</th>
+<th>意義</th>
 <th>價格</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>cache_read_input_tokens</code></td>
-<td>這次從快取讀的量</td>
+<td>這次從快取讀取的 token 數</td>
 <td>約 0.1 倍</td>
 </tr>
 <tr>
 <td><code>cache_creation_input_tokens</code></td>
-<td>這次寫進快取的量</td>
+<td>這次寫入快取的 token 數</td>
 <td>約 1.25 倍</td>
 </tr>
 <tr>
 <td><code>input_tokens</code></td>
-<td><strong>只有沒快取的剩下那段</strong></td>
+<td><strong>僅計入未快取的 token</strong></td>
 <td>原價</td>
 </tr>
 </tbody>
 </table>
-<p><strong>陷阱</strong>：<code>input_tokens</code> 不是全部。總長度 = 三個欄位加起來。只看 <code>input_tokens</code>，會誤以為 prompt 很短。</p>
-<p><strong>一直送一樣的開頭，<code>cache_read_input_tokens</code> 卻一直是 0？那就是有東西偷偷改了開頭。</strong></p>
-<h2 id="anthropic_3">會偷偷讓快取失效的坑〔Anthropic〕〔實務〕<a class="headerlink" href="#anthropic_3" title="Permanent link">¶</a></h2>
-<h3 id="_13">例子：作文第一行寫上現在幾點<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
-<p>你每次交作文，第一行都寫「現在是 10 點 03 分」。老師的規則是「從頭比對，有改就從改的地方重批」。結果第一行每次都不一樣，老師每次都從頭批到尾。</p>
-<p>下面這些寫法，都是「在第一行寫現在幾點」：</p>
+<p><code>input_tokens</code> 只計入未快取的部分。<strong>輸入 token 總數是三個欄位的總和</strong>，只看 <code>input_tokens</code> 會低估 prompt 的長度。</p>
+<p><strong>如果你反覆送出相同的開頭，<code>cache_read_input_tokens</code> 卻始終為 0，就表示前綴在處理過程中被改動了。</strong></p>
+<h2 id="anthropic_3">導致快取失效的常見寫法〔Anthropic〕〔實務〕<a class="headerlink" href="#anthropic_3" title="Permanent link">¶</a></h2>
+<h3 id="_8">動態內容如何影響前綴比對<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<p>假設你在 prompt 第一行寫入目前時間，例如「現在是 10 點 03 分」。每次請求的時間一變，前綴比對就會在第一行中斷，後面的內容也得重新處理。</p>
+<p>除了時間，識別碼、項目順序和工具清單也會影響前綴比對。</p>
 <table>
 <thead>
 <tr>
 <th>寫法</th>
-<th>為什麼會壞</th>
-<th>日常比喻</th>
+<th>前綴如何變動</th>
+<th>對快取的影響</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>datetime.now()</code> / <code>Date.now()</code> 放進 system prompt</td>
-<td>開頭每次都不同</td>
-<td>作文第一行寫現在幾點</td>
+<td>把 <code>datetime.now()</code> / <code>Date.now()</code> 放進 system prompt</td>
+<td>每次請求的時間都不同</td>
+<td>從時間戳記起無法沿用快取</td>
 </tr>
 <tr>
-<td><code>uuid4()</code> / request ID 放前面</td>
-<td>每次請求都是新號碼</td>
-<td>每次都換一個新的號碼牌</td>
+<td>把 <code>uuid4()</code> / request ID 放在前面</td>
+<td>每次請求的識別碼都不同</td>
+<td>從識別碼起無法沿用快取</td>
 </tr>
 <tr>
-<td><code>json.dumps()</code> 沒加 <code>sort_keys</code>，或直接跑 <code>set</code></td>
-<td>內容一樣，但順序每次可能不同</td>
-<td>購物清單一樣，但每次項目順序亂排</td>
+<td><code>json.dumps()</code> 未加 <code>sort_keys</code>，或直接迭代 <code>set</code></td>
+<td>內容相同，項目順序卻可能不同</td>
+<td>從順序不同的第一個項目起無法沿用快取</td>
 </tr>
 <tr>
-<td>把使用者 ID 塞進 system prompt</td>
-<td>每個人的開頭都不同，大家無法共用</td>
-<td>每份講義封面都印上學生名字，就不能一起影印</td>
+<td>把使用者 ID 放進 system prompt</td>
+<td>每位使用者的前綴都不同</td>
+<td>不同使用者無法共用這段快取</td>
 </tr>
 <tr>
-<td>依條件加段落（<code>if flag: system += ...</code>）</td>
-<td>每種條件組合都是不同開頭</td>
-<td>便當底層的飯，有時白飯有時炒飯</td>
+<td>依條件加入段落（<code>if flag: system += ...</code>）</td>
+<td>每種條件組合對應不同的前綴</td>
+<td>從段落出現差異的位置起無法共用快取</td>
 </tr>
 <tr>
-<td>每個使用者的工具清單不同</td>
-<td>工具排在最前面，一不同整段都不能共用</td>
-<td>講義第一頁就不一樣，整本都要重印</td>
+<td>每位使用者的工具清單不同</td>
+<td>工具清單排在最前面</td>
+<td>清單不同就無法共用整段快取</td>
 </tr>
 </tbody>
 </table>
-<p><strong>修法</strong>：</p>
+<p><strong>調整方式</strong></p>
 <ul>
-<li>會變的東西，搬到最後一個斷點之後。</li>
-<li>讓輸出順序固定（例如 <code>json.dumps(..., sort_keys=True)</code>）。</li>
-<li>不必要的動態內容，直接刪掉。</li>
+<li>把會變動的內容移到最後一個斷點之後。</li>
+<li>固定輸出順序（例如 <code>json.dumps(..., sort_keys=True)</code>）。</li>
+<li>移除不必要的動態內容。</li>
 </ul>
-<h2 id="agent-anthropic">Agent 特別要注意：做到一半別打翻〔Anthropic〕<a class="headerlink" href="#agent-anthropic" title="Permanent link">¶</a></h2>
-<p>Agent（會自己連續做很多步的 AI 流程）一次對話很長，快取一壞損失特別大。有三件事最常把整段快取打翻：</p>
+<h2 id="agent-anthropic">Agent 如何在多步驟任務中沿用快取〔Anthropic〕<a class="headerlink" href="#agent-anthropic" title="Permanent link">¶</a></h2>
+<p>Agent 會自行連續執行多個步驟。由於單次對話很長，快取失效的成本也特別高。以下三種操作最常導致整段快取失效。</p>
 <ol>
-<li><strong>中途改 system prompt</strong></li>
-<li>比喻：考試寫到一半，回去改考卷第一題的題目，後面全部要重算。</li>
+<li><strong>中途修改 system prompt</strong></li>
+<li>修改 system prompt 後，從修改處起的內容都得重新計算。</li>
 <li>
-<p>修法：不要改開頭。改成在 <code>messages</code> 最後<strong>追加</strong>一則 system 訊息（有支援的模型才行），已存的快取就保得住。</p>
+<p>保留原本的開頭。若模型支援，在 <code>messages</code> 末尾<strong>追加</strong>一則 system 訊息即可沿用既有快取。</p>
 </li>
 <li>
-<p><strong>中途換模型</strong></p>
+<p><strong>中途切換模型</strong></p>
 </li>
-<li>比喻：換了一個老師，前一個老師的筆記他看不懂。快取是每個模型各自一份。</li>
+<li>各模型的快取彼此獨立，切換後無法沿用原模型的快取。</li>
 <li>
-<p>修法：想讓便宜模型做子任務，就開一個 subagent（子代理，另一個獨立小幫手）去做。不要在主流程裡換模型。</p>
+<p>如果想用成本較低的模型處理子任務，可以另開一個 subagent（子代理）執行，讓主流程繼續使用原模型。</p>
 </li>
 <li>
 <p><strong>中途增刪工具</strong></p>
 </li>
-<li>比喻：工具清單排在最前面，就像書的第一頁。改了第一頁，整本書都要重印。</li>
-<li>修法：用 tool search 這種「往後追加、不換掉前面」的方式。</li>
+<li>工具清單位於 prompt 開頭，修改清單會使後續內容無法沿用快取。</li>
+<li>可採用 tool search 這類做法，在後面追加內容，保留原有的前綴。</li>
 </ol>
-<p>快取和 context 預算要一起想，見 <a href="../context-engineering-in-practice/">Context Engineering 實作篇</a>。</p>
-<h2 id="_14">落地檢查清單〔實務〕<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<p>規劃快取時也要一併考慮 context 預算，詳見 <a href="../context-engineering-in-practice/">Context Engineering 實作篇</a>。</p>
+<h2 id="_9">快取設定檢查清單〔實務〕<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>不變的放前面，會變的放後面。</strong> 先把順序排對，再談斷點。</li>
-<li><strong>斷點放在「大家共用那段」的結尾</strong>，不是整段 prompt 的最後。放在最後，每個請求都會各存一份，永遠讀不到別人的。</li>
-<li><strong>system prompt 寫死。</strong> 不要塞日期、模式、使用者名字。</li>
-<li><strong>確認開頭夠長。</strong> 例如 Opus 4.8 至少要 1024 tokens 才會快取。</li>
-<li><strong>看 <code>usage.cache_read_input_tokens</code> 確認。</strong> 不要靠感覺。</li>
+<li><strong>固定內容放前面，變動內容放後面。</strong> 先排好順序，再設定斷點。</li>
+<li><strong>把斷點設在共用前綴的結尾。</strong> 若設在整段 prompt 的最後，每個請求都會各自寫入一份快取，無法讀取其他請求的快取。</li>
+<li><strong>保持 system prompt 固定。</strong> 不要加入日期、模式或使用者姓名。</li>
+<li><strong>確認前綴達到最小長度。</strong> 例如 Opus 4.8 至少要 1024 tokens 才會快取。</li>
+<li><strong>查看 <code>usage.cache_read_input_tokens</code>，確認快取是否命中。</strong></li>
 </ol>
-<h2 id="_15">延伸閱讀（本站）<a class="headerlink" href="#_15" title="Permanent link">¶</a></h2>
+<h2 id="_10">延伸閱讀（本站）<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../context-engineering-in-practice/">Context Engineering 實作篇</a>：快取和 context 預算的關係</li>
 <li><a href="../caveman-token-compression-skill/">Caveman：壓縮 Agent 輸出 Token</a>：從輸出端省 token</li>
-<li><a href="../agent-observability/">Agent Observability</a>：用成本數字驗證快取有沒有效</li>
+<li><a href="../agent-observability/">Agent Observability</a>：用成本數據驗證快取成效</li>
 </ul>
-<h2 id="_16">來源<a class="headerlink" href="#_16" title="Permanent link">¶</a></h2>
+<h2 id="_11">來源<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching — Anthropic（cache_control、TTL、pricing）</a></li>
 <li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">Prompt caching — OpenAI API</a></li>
@@ -6350,7 +6350,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

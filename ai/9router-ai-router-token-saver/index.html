@@ -2483,7 +2483,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        踩雷注意事項
+        設定與使用注意事項
       
     </span>
   </a>
@@ -5653,7 +5653,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        踩雷注意事項
+        設定與使用注意事項
       
     </span>
   </a>
@@ -5785,24 +5785,24 @@
 
 <h1 id="9router-claude-codecursorcodex-40-ai-provider">9Router：把 Claude Code、Cursor、Codex 接上 40+ AI Provider 的本機路由器<a class="headerlink" href="#9router-claude-codecursorcodex-40-ai-provider" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>9Router 是開源本機 LLM 代理與多 Provider 路由器，為同時使用多個 AI 訂閱的個人開發者提供 OpenAI／Anthropic 相容 API、依配額切換供應商的三層 Fallback 路由，以及 RTK Token 壓縮。</p>
+<p>9Router 是開源的本機 LLM 代理與路由器，讓同時訂閱多項 AI 服務的個人開發者透過 OpenAI／Anthropic 相容 API 使用各家服務。它提供三層 Fallback 路由，能依配額狀態切換供應商，也支援 RTK Token 壓縮。</p>
 <ul>
 <li><strong>原文</strong>：<a href="https://www.itnotetk.com/2026/05/05/9router-ai-router-token-saver/">9Router 實戰：把 Claude Code、Cursor、Codex 接上 40+ AI Provider 的本機路由器，順便砍 40% Token</a></li>
 <li><strong>作者</strong>：Tony Wu</li>
 <li><strong>發布日期</strong>：2026-05-05</li>
-<li><strong>資料基準</strong>：2026-11（對照 <a href="https://github.com/decolua/9router">decolua/9router</a> 目前的 README 複核）</li>
+<li><strong>資料基準</strong>：2026-11（對照 <a href="https://github.com/decolua/9router">decolua/9router</a> 的 README 複核）</li>
 </ul>
 <blockquote>
-<p>⚠️ 2026-11 複核：原本的 <code>github.com/9router/9router</code> 已經打不開，專案現在在 <a href="https://github.com/decolua/9router">decolua/9router</a>。下面的連結、安裝指令和 Claude Code 設定都已照新 README 改過。</p>
+<p>⚠️ 2026-11 複核時，原本的 <code>github.com/9router/9router</code> 已無法開啟，專案現位於 <a href="https://github.com/decolua/9router">decolua/9router</a>。下文的連結、安裝指令和 Claude Code 設定均已依新版 README 更新。</p>
 </blockquote>
 <hr>
 <h2 id="_2">核心定位<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>9Router 是一個開源本機 LLM 代理與多 Provider 路由器（GitHub 約 3.3 萬★，2026-11），專為同時使用多個 AI 訂閱的個人開發者設計，解決「訂閱買太多、配額用不滿」的痛點。</p>
-<p><strong>三大核心功能：</strong></p>
+<p>9Router 專為同時訂閱多項 AI 服務的個人開發者設計，協助他們充分利用各項訂閱的配額。這個開源專案在 GitHub 上約有 3.3 萬★（2026-11）。</p>
+<p><strong>三大核心功能</strong></p>
 <ol>
-<li><strong>格式翻譯</strong>：對外暴露 OpenAI / Anthropic 相容 API，內部將請求翻譯至 40+ Provider 的原生格式</li>
-<li><strong>三層 Fallback 路由</strong>：依配額狀態自動切換供應商（訂閱配額 → 便宜 API → 免費額度）</li>
-<li><strong>Token 壓縮（RTK）</strong>：把工具輸出（<code>git diff</code>、<code>grep</code>、<code>ls</code> 這類 tool_result）先壓縮再送給模型；README 宣稱每次請求省 20–40% token</li>
+<li><strong>格式轉換</strong>。對外提供 OpenAI / Anthropic 相容 API，對內將請求轉換為 40+ 家供應商各自的原生格式。</li>
+<li><strong>三層 Fallback 路由</strong>。依配額狀態自動切換供應商，順序為訂閱配額 → 低價 API → 免費額度。</li>
+<li><strong>Token 壓縮（RTK）</strong>。先壓縮 <code>git diff</code>、<code>grep</code>、<code>ls</code> 等工具的輸出（tool_result），再送給模型。README 宣稱每次請求可節省 20–40% 的 token。</li>
 </ol>
 <hr>
 <h2 id="_3">技術棧<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
@@ -5832,7 +5832,7 @@
 </tr>
 </tbody>
 </table>
-<p>儀表板預設開啟於 <code>http://localhost:20128</code></p>
+<p>儀表板的預設網址為 <code>http://localhost:20128</code>。</p>
 <hr>
 <h2 id="_4">安裝方式<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 方式一：npm 全域安裝，裝好後執行</span>
@@ -5852,10 +5852,10 @@
 <hr>
 <h2 id="_5">整合各工具<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <h3 id="claude-code">Claude Code<a class="headerlink" href="#claude-code" title="Permanent link">¶</a></h3>
-<p>兩種接法：</p>
+<p>Claude Code 有兩種整合方式。</p>
 <ol>
-<li><strong>把 Claude Code 訂閱接進 9Router</strong>：儀表板 → Providers → Connect Claude Code，用 OAuth 登入。9Router 會追蹤 5 小時和每週配額。</li>
-<li><strong>讓 Claude Code 走 9Router</strong>：Claude Code 官方的做法是設定環境變數 <code>ANTHROPIC_BASE_URL</code>（可寫在 <code>~/.claude/settings.json</code> 的 <code>env</code>）：</li>
+<li><strong>將 Claude Code 訂閱連結至 9Router</strong>。在儀表板依序選擇 Providers → Connect Claude Code，透過 OAuth 登入。9Router 會追蹤 5 小時配額和每週配額。</li>
+<li><strong>透過 9Router 傳送 Claude Code 的請求</strong>。Claude Code 官方的做法是設定環境變數 <code>ANTHROPIC_BASE_URL</code>，可寫入 <code>~/.claude/settings.json</code> 的 <code>env</code> 欄位。</li>
 </ol>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -5865,10 +5865,10 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
 </span></code></pre></div>
 <blockquote>
-<p>本頁舊版寫「編輯 <code>~/.claude/config.json</code> 填 <code>baseURL</code>」，那不是 Claude Code 讀取的設定。9Router 自己的 <a href="https://github.com/decolua/9router/blob/main/gitbook/content/en/integration/claude-code.md">Claude Code 整合文件</a>和 Claude Code 官方文件都用 <code>ANTHROPIC_BASE_URL</code>。</p>
+<p>本頁舊版寫的是「編輯 <code>~/.claude/config.json</code> 填 <code>baseURL</code>」，但 Claude Code 不會讀取這項設定。9Router 的 <a href="https://github.com/decolua/9router/blob/main/gitbook/content/en/integration/claude-code.md">Claude Code 整合文件</a>和 Claude Code 官方文件都使用 <code>ANTHROPIC_BASE_URL</code>。</p>
 </blockquote>
 <h3 id="cursor">Cursor<a class="headerlink" href="#cursor" title="Permanent link">¶</a></h3>
-<p>設定 → Models → Advanced，填入路由器位址和 model id。</p>
+<p>依序開啟設定 → Models → Advanced，填入路由器位址和 model id。</p>
 <h3 id="codex-cli">Codex CLI<a class="headerlink" href="#codex-cli" title="Permanent link">¶</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_BASE_URL</span><span class="o">=</span>http://localhost:20128/v1
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span>your-9router-key
@@ -5887,7 +5887,7 @@
 <tr>
 <td>9Router</td>
 <td>個人開發者</td>
-<td>內建 OAuth 訂閱整合 + Token 壓縮</td>
+<td>內建 OAuth 訂閱整合與 Token 壓縮</td>
 </tr>
 <tr>
 <td>LiteLLM</td>
@@ -5907,22 +5907,22 @@
 </tbody>
 </table>
 <hr>
-<h2 id="_7">踩雷注意事項<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h2 id="_7">設定與使用注意事項<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <ol>
-<li>OAuth callback URL 需正確設定才能接通訂閱配額</li>
-<li>Cursor model 驗證偶爾會卡住，需手動刷新</li>
-<li>預設密碼需盡快更換（安全風險）</li>
-<li>RTK 對特定結構化格式（JSON mode）可能造成誤傷</li>
-<li>LowDB 為純 JSON 檔，高併發寫入時有資料競態問題</li>
-<li>Fallback 路由切換時可能短暫增加延遲</li>
-<li>免費額度 Provider 速率限制需在設定中調低優先序</li>
+<li>必須正確設定 OAuth callback URL，才能使用訂閱配額。</li>
+<li>Cursor 的模型驗證偶爾會停滯，這時需手動重新整理。</li>
+<li>為降低安全風險，應盡快更換預設密碼。</li>
+<li>RTK 壓縮可能影響特定的結構化格式（JSON mode）。</li>
+<li>LowDB 以純 JSON 檔儲存資料，大量並行寫入時會出現競態問題。</li>
+<li>Fallback 路由切換時，延遲可能短暫增加。</li>
+<li>由於免費額度有速率限制，需在設定中調低這類供應商的優先順序。</li>
 </ol>
 <hr>
 <h2 id="_8">適用場景<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <p><strong>適合：</strong>
 - 同時持有多個 AI 訂閱（Claude Pro + GPT Plus 等）的個人開發者
-- 想自動化配額管理與降低 token 成本的人
-- 需要本機代理避免直連限制的場景</p>
+- 希望自動管理配額並降低 token 成本的人
+- 需要透過本機代理避開直接連線限制的使用者</p>
 <p><strong>不適合：</strong>
 - 企業團隊或多人共用環境
 - 有合規要求的場景
@@ -5956,7 +5956,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

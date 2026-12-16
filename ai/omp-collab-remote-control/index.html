@@ -1407,12 +1407,12 @@
   <a href="#1-collab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Collab：遠端控制
+        1. 在私人筆電上啟動 Collab
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Collab：遠端控制">
+    <nav class="md-nav" aria-label="1. 在私人筆電上啟動 Collab">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1432,10 +1432,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 其他電腦使用
+        2. 從其他電腦加入 Session
       
     </span>
   </a>
@@ -1443,10 +1443,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 手機使用
+        3. 從手機加入 Session
       
     </span>
   </a>
@@ -1498,10 +1498,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8" class="md-nav__link">
+  <a href="#8-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. 多專案使用
+        8. 同時管理多個專案的 Session
       
     </span>
   </a>
@@ -5561,12 +5561,12 @@
   <a href="#1-collab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Collab：遠端控制
+        1. 在私人筆電上啟動 Collab
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Collab：遠端控制">
+    <nav class="md-nav" aria-label="1. 在私人筆電上啟動 Collab">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5586,10 +5586,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 其他電腦使用
+        2. 從其他電腦加入 Session
       
     </span>
   </a>
@@ -5597,10 +5597,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 手機使用
+        3. 從手機加入 Session
       
     </span>
   </a>
@@ -5652,10 +5652,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8" class="md-nav__link">
+  <a href="#8-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. 多專案使用
+        8. 同時管理多個專案的 Session
       
     </span>
   </a>
@@ -5812,7 +5812,7 @@
 
 <h1 id="omp-coding-agent35collab">OMP 遠端 Coding Agent（3/5）：Collab 遠端控制<a class="headerlink" href="#omp-coding-agent35collab" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>Collab 讓其他電腦和手機透過瀏覽器加入筆電上的 OMP Session。工具一律在筆電執行；Collab URL 要當成密碼保管。</p>
+<p>透過 Collab，你可以在其他電腦或手機上用瀏覽器加入筆電上的 OMP Session。工具一律在筆電上執行。Collab URL 應視同密碼，妥善保管。</p>
 <blockquote>
 <p>資料基準：2026-11（已對照 v19.1.0 官方文件，本頁指令都還能用）。執行前請以 <code>omp --help</code>、<code>omp config list</code> 與 <code>omp models</code> 核對目前版本支援的選項。</p>
 </blockquote>
@@ -5828,15 +5828,15 @@
 <li><a href="../omp-cheat-sheet-web/">指令速查表（網頁）</a></li>
 </ol>
 </details>
-<h2 id="1-collab">1. Collab：遠端控制<a class="headerlink" href="#1-collab" title="Permanent link">¶</a></h2>
-<p>在私人筆電：</p>
+<h2 id="1-collab">1. 在私人筆電上啟動 Collab<a class="headerlink" href="#1-collab" title="Permanent link">¶</a></h2>
+<p>先在私人筆電上切換到專案目錄，啟動 OMP。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/Projects/my-project
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>omp
 </span></code></pre></div>
-<p>進入 OMP 後：</p>
+<p>進入 OMP 後，執行以下指令啟動 Collab。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/collab
 </span></code></pre></div>
-<p>OMP 會顯示：</p>
+<p>OMP 會顯示從其他終端機加入 Session 的指令，以及可在瀏覽器開啟的連結。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Join from another terminal:
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>omp join "..."
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -5847,18 +5847,18 @@
 <h3 id="collab">Collab 控制流程<a class="headerlink" href="#collab" title="Permanent link">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/omp-remote/03-collab-sequence.png" data-desc-position="bottom"><img alt="Collab 資料與控制流程" src="../../assets/diagrams/omp-remote/03-collab-sequence.png"></a></p>
 <p><em>圖 1：Collab 資料與控制流程</em></p>
-<p><strong>工具由私人筆電的 Host 執行。</strong></p>
+<p><strong>工具由私人筆電上的 Host 執行。</strong></p>
 <hr>
-<h2 id="2">2. 其他電腦使用<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
-<p>其他電腦用瀏覽器開啟 Collab URL，無須安裝 OMP：</p>
+<h2 id="2-session">2. 從其他電腦加入 Session<a class="headerlink" href="#2-session" title="Permanent link">¶</a></h2>
+<p>在其他電腦上，用瀏覽器開啟 Collab URL 就能加入 Session，無須安裝 OMP。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>https://my.omp.sh/#你的-session-key
 </span></code></pre></div>
-<p>例如：</p>
+<p>例如，你可以請 Agent 查看 Git 狀態。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>幫我查看目前 git status。
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>先不要修改任何東西。
 </span></code></pre></div>
-<p>實際流程：</p>
+<p>你送出的請求會經由 Collab 傳到私人筆電，由筆電上的 OMP 執行工具。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>其他電腦 Browser
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>      ↓
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>OMP Collab
@@ -5868,91 +5868,91 @@
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>Git / Docker / Files / DB
 </span></code></pre></div>
 <hr>
-<h2 id="3">3. 手機使用<a class="headerlink" href="#3" title="Permanent link">¶</a></h2>
-<p>手機 Safari / Chrome 打開同一個 Collab URL。</p>
-<p>或者：</p>
+<h2 id="3-session">3. 從手機加入 Session<a class="headerlink" href="#3-session" title="Permanent link">¶</a></h2>
+<p>在手機上用 Safari 或 Chrome 開啟同一個 Collab URL，即可加入 Session。</p>
+<p>也可以先在筆電上的 OMP 執行以下指令。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/collab
 </span></code></pre></div>
-<p>後直接掃 QR Code。</p>
-<p>例如外出時：</p>
+<p>接著用手機掃描 OMP 顯示的 QR Code。</p>
+<p>外出時，你可以詢問工作進度。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>現在進度到哪？
 </span></code></pre></div>
-<p>或：</p>
+<p>也可以請 Agent 分析測試失敗的原因。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>分析目前失敗的 test。
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>先不要修改 database migration。
 </span></code></pre></div>
 <hr>
 <h2 id="4-collab">4. Collab 指令<a class="headerlink" href="#4-collab" title="Permanent link">¶</a></h2>
-<p>完整控制：</p>
+<p>啟動完整控制模式</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>/collab
 </span></code></pre></div>
-<p>唯讀：</p>
+<p>啟動唯讀模式</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>/collab view
 </span></code></pre></div>
-<p>狀態：</p>
+<p>查看 Collab 狀態</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>/collab status
 </span></code></pre></div>
-<p>停止：</p>
+<p>停止 Collab</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>/collab stop
 </span></code></pre></div>
-<p>Guest 離開：</p>
+<p>Guest 離開 Session</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>/leave
 </span></code></pre></div>
-<p>查看 Active Hosts：</p>
+<p>列出目前作用中的 Host</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>omp<span class="w"> </span>collab<span class="w"> </span>list
 </span></code></pre></div>
-<p>取得連結：</p>
+<p>取得指定 Host 的連結</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>omp<span class="w"> </span>collab<span class="w"> </span>link<span class="w"> </span>&lt;instanceId&gt;
 </span></code></pre></div>
-<p>唯讀連結：</p>
+<p>取得指定 Host 的唯讀連結</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>omp<span class="w"> </span>collab<span class="w"> </span>link<span class="w"> </span>&lt;instanceId&gt;<span class="w"> </span>--view
 </span></code></pre></div>
 <hr>
 <h2 id="5-collab-url">5. Collab URL 是敏感憑證<a class="headerlink" href="#5-collab-url" title="Permanent link">¶</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Collab URL 是敏感憑證</p>
-<p>Full-control Collab URL 必須當成 Password。</p>
+<p>請將 Full-control Collab URL 視同密碼，務必妥善保管。</p>
 </div>
-<p>不要：</p>
+<p>請勿以下列方式分享或儲存連結。</p>
 <ul>
 <li>貼到 Slack 公開頻道</li>
 <li>貼到 GitHub Issue</li>
-<li>放在公開 Notion</li>
-<li>放進 Repository</li>
-<li>寄到多人 Mailing List</li>
+<li>放在公開的 Notion 頁面</li>
+<li>存入程式碼儲存庫</li>
+<li>寄到多人郵寄清單</li>
 </ul>
-<p>Full-control 使用者可能可以：</p>
+<p>擁有完整控制權的使用者可能執行下列操作。</p>
 <ul>
-<li>發送 Prompt</li>
-<li>Interrupt Agent</li>
-<li>讓 Host 執行 Tool</li>
+<li>傳送提示詞</li>
+<li>中斷 Agent 的執行</li>
+<li>讓 Host 執行工具</li>
 <li>間接操作你的開發環境</li>
 </ul>
-<p>需要分享畫面時，優先：</p>
+<p>需要分享畫面時，優先使用唯讀模式。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>/collab view
 </span></code></pre></div>
 <hr>
 <h2 id="6-collab">6. 自動開啟 Collab<a class="headerlink" href="#6-collab" title="Permanent link">¶</a></h2>
-<p>設定 Full Control：</p>
+<p>自動以完整控制模式啟動 Collab</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>omp<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>collab.autoStart<span class="w"> </span>control
 </span></code></pre></div>
-<p>唯讀：</p>
+<p>自動以唯讀模式啟動 Collab</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>omp<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>collab.autoStart<span class="w"> </span>view
 </span></code></pre></div>
-<p>關閉：</p>
+<p>停用 Collab 的自動啟動功能</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>omp<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>collab.autoStart<span class="w"> </span>off
 </span></code></pre></div>
-<p>設定名稱：</p>
+<p>設定顯示名稱</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>omp<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>collab.displayName<span class="w"> </span>Shane-Laptop
 </span></code></pre></div>
 <hr>
 <h2 id="7-host">7. Host 筆電必須保持在線<a class="headerlink" href="#7-host" title="Permanent link">¶</a></h2>
-<p>這套架構的必要條件：</p>
+<p>在這套架構中，私人筆電負責執行 Agent。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>私人筆電
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>= 真正的 Agent Host
 </span></code></pre></div>
-<p>因此：</p>
+<p>能否遠端工作，取決於筆電的電源、網路連線與 OMP 的執行狀態。</p>
 <table>
 <thead>
 <tr>
@@ -5983,44 +5983,44 @@
 </tr>
 </tbody>
 </table>
-<p>因此應調整：</p>
+<p>為了讓筆電保持連線，應調整下列設定。</p>
 <ul>
-<li>macOS / Windows Sleep</li>
-<li>Lid close 行為</li>
-<li>Network sleep</li>
-<li>Power settings</li>
+<li>macOS 或 Windows 的睡眠設定</li>
+<li>闔上筆電上蓋時的動作</li>
+<li>網路睡眠設定</li>
+<li>電源設定</li>
 </ul>
 <hr>
-<h2 id="8">8. 多專案使用<a class="headerlink" href="#8" title="Permanent link">¶</a></h2>
-<p>例如同時處理三個專案：</p>
+<h2 id="8-session">8. 同時管理多個專案的 Session<a class="headerlink" href="#8-session" title="Permanent link">¶</a></h2>
+<p>假設你同時處理以下三個專案。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>project-api
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>project-web
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>data-pipeline
 </span></code></pre></div>
-<p>各專案分別啟動 OMP。</p>
-<p>查看：</p>
+<p>在各專案目錄中分別啟動 OMP。</p>
+<p>用以下指令列出目前作用中的 Host。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>omp<span class="w"> </span>collab<span class="w"> </span>list
 </span></code></pre></div>
-<p>Session 對應如下：</p>
+<p>各專案與 Collab Session 的對應關係如圖所示。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/omp-remote/05-multi-project.png" data-desc-position="bottom"><img alt="多專案與 Collab Session 配置" src="../../assets/diagrams/omp-remote/05-multi-project.png"></a></p>
 <p><em>圖 2：多專案與 Collab Session 配置</em></p>
 <hr>
 <h2 id="9-omp-claude-code-web">9. OMP 與 Claude Code Web 的差異<a class="headerlink" href="#9-omp-claude-code-web" title="Permanent link">¶</a></h2>
-<p>OMP 在私人筆電執行 Agent：</p>
+<p>使用 OMP 時，Agent 在你的私人筆電上執行。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>AI Agent 真正執行位置
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>= 你的私人筆電
 </span></code></pre></div>
-<p>可直接使用該筆電上的：</p>
+<p>Agent 可以直接使用筆電上的下列資源。</p>
 <ul>
 <li>本機 Docker</li>
-<li>Local DB</li>
-<li>尚未 Push 的 Git 修改</li>
-<li>Local filesystem</li>
+<li>本機資料庫</li>
+<li>尚未推送的 Git 變更</li>
+<li>本機檔案系統</li>
 <li>私有 <code>.env</code></li>
 <li>本機 Python / Node 環境</li>
-<li>大型 Dataset</li>
+<li>大型資料集</li>
 </ul>
-<p>Cloud Coding Agent 通常在以下環境執行：</p>
+<p>雲端 Coding Agent 的執行環境通常如下。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Cloud Sandbox
 </span></code></pre></div>
 <p>執行位置不同，能直接使用的資源也不同。</p>
@@ -6053,7 +6053,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

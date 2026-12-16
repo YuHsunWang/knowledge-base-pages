@@ -2283,7 +2283,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        運作方式
+        非同步工具呼叫與結果回傳流程
       
     </span>
   </a>
@@ -2321,7 +2321,7 @@
   <a href="#workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        可續跑的 workflow：中斷後從斷點接上
+        可續跑的 workflow：中斷後的重播規則
       
     </span>
   </a>
@@ -2332,7 +2332,7 @@
   <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
       
-        背景 skill：讓使用者不必等
+        背景 skill：執行期間仍可繼續對話
       
     </span>
   </a>
@@ -2343,7 +2343,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        範例：一個會被中斷的週報流程
+        範例：週報流程中的等待與中斷恢復
       
     </span>
   </a>
@@ -2354,7 +2354,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼選
+        如何依任務需求選擇執行機制
       
     </span>
   </a>
@@ -5582,7 +5582,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        運作方式
+        非同步工具呼叫與結果回傳流程
       
     </span>
   </a>
@@ -5620,7 +5620,7 @@
   <a href="#workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        可續跑的 workflow：中斷後從斷點接上
+        可續跑的 workflow：中斷後的重播規則
       
     </span>
   </a>
@@ -5631,7 +5631,7 @@
   <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
       
-        背景 skill：讓使用者不必等
+        背景 skill：執行期間仍可繼續對話
       
     </span>
   </a>
@@ -5642,7 +5642,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        範例：一個會被中斷的週報流程
+        範例：週報流程中的等待與中斷恢復
       
     </span>
   </a>
@@ -5653,7 +5653,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼選
+        如何依任務需求選擇執行機制
       
     </span>
   </a>
@@ -5780,7 +5780,7 @@
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <blockquote>
 <p>資料基準 2026-12-15。</p>
-<p>假設執行一套測試需要 20 分鐘。在傳統的 tool loop 中，agent 呼叫工具後，這 20 分鐘內只能等待測試結果。若中途斷線或機器重新啟動，整個流程就得從頭開始。</p>
+<p>假設執行一套測試需要 20 分鐘。在傳統的 tool loop 中，agent 呼叫工具後，這 20 分鐘內只能等待測試結果。若中途斷線或機器重新啟動，又沒有保存可供續跑的進度，整個流程可能得從頭開始。</p>
 <p>2026 年 11–12 月，Anthropic 和 OpenAI 陸續推出幾種支援長時間任務的機制。這些機制名稱相近，各自處理的問題卻不同。</p>
 <table>
 <thead>
@@ -5823,7 +5823,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/agent-roundup-2026-12/async-tool-lifecycle.png" data-desc-position="bottom"><img alt="同步 tool loop 與 async tool 呼叫的狀態變化" src="../../assets/diagrams/agent-roundup-2026-12/async-tool-lifecycle.png"></a></p>
 <h2 id="async-tools-agent">Async tools：讓 agent 在等待時繼續工作<a class="headerlink" href="#async-tools-agent" title="Permanent link">¶</a></h2>
 <p>Claude API 於 2026-12-09 推出 async tools，Messages API 已正式開放這項功能（GA）。〔官方〕</p>
-<h3 id="_2">運作方式<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<h3 id="_2">非同步工具呼叫與結果回傳流程<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
 <ol>
 <li>
 <p>在 <code>tools</code> 裡宣告一個特殊的 wait 工具：</p>
@@ -5841,7 +5841,7 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>Claude 收到結果後會先處理其他工作。沒有其他工作可做時，Claude 會呼叫 <code>wait</code>，程式便開始等待，直到收到結果或超過時間上限。</p>
+<p>Claude 收到結果後可以先處理其他工作。沒有其他工作可做時，Claude 會呼叫 <code>wait</code>，程式便開始等待，直到收到結果或超過時間上限。</p>
 </li>
 <li>
 <p>工作完成後，在下一則 <code>user</code> 訊息中同時回覆兩件事：<code>wait</code> 呼叫本身（它有自己的 <code>tool_use_id</code>，用一般的 <code>tool_result</code> 回覆），以及原本那個呼叫的最終結果（沿用原來的 <code>tool_use_id</code>）。下面是官方文件的範例，<code>toolu_02</code> 是 <code>wait</code> 呼叫：</p>
@@ -5899,11 +5899,11 @@
 <strong>實際後果</strong>：如果只送 <code>failed</code> 而沒有真的停掉 job，可能會有一個沒人看結果的大查詢一直占用資料庫資源。</p>
 </div>
 <h2 id="persistent-mode">Persistent mode：延長模型處理單一請求的思考時間<a class="headerlink" href="#persistent-mode" title="Permanent link">¶</a></h2>
-<p>GPT-6.3 Astra 於 2026-12-11 成為 Codex 的預設模型，同時推出 persistent mode。Async tools 讓 agent 善用等待工具的時間，<strong>persistent mode 則讓模型有更長的時間思考</strong>。〔官方〕</p>
+<p>GPT-6.3 Astra 於 2026-12-11 成為 Codex 的預設模型，同時推出 persistent mode。Async tools 讓 agent 在等待工具回傳結果時處理其他工作，<strong>persistent mode 則讓模型有更長的時間思考</strong>。〔官方〕</p>
 <p>根據 OpenAI 的說明，啟用 persistent mode 後，模型處理單一請求的時間會比使用最高 effort 時更長，「可以獨立工作好幾個小時，有時超過一天」。在每題最多 24 小時的條件下，模型在研究數學題組的得分從最高 effort 的 67.3% 提高到 78.5%。使用者可在 Codex 設定中啟用 persistent mode，也可透過 Responses API 使用。〔官方〕</p>
 <p>官方頁面沒有寫 API 參數名稱和時間上限。我在 Codex CLI 0.177.4 的模型清單裡看到，<code>gpt-6.3-astra</code> 支援的 reasoning effort 多了一個 <code>persistent</code> 選項。〔實務〕</p>
-<p>API 每百萬 input token 收費 8 美元，每百萬 output token 收費 40 美元。持續數小時的請求很容易累積大量 output token。〔官方〕我只在驗收條件明確且值得等待的任務上啟用這個模式，例如有完整測試的效能最佳化工作。需求仍模糊時就不適合使用，因為模型會花上幾個小時朝錯誤的方向嘗試。</p>
-<h2 id="workflow">可續跑的 workflow：中斷後從斷點接上<a class="headerlink" href="#workflow" title="Permanent link">¶</a></h2>
+<p>API 每百萬 input token 收費 8 美元，每百萬 output token 收費 40 美元。持續數小時的請求很容易累積大量 output token。〔官方〕我只在驗收條件明確且值得等待的任務上啟用這個模式，例如有完整測試的效能最佳化工作。需求仍模糊時就不適合使用，因為模型可能花上幾個小時朝錯誤的方向嘗試。</p>
+<h2 id="workflow">可續跑的 workflow：中斷後的重播規則<a class="headerlink" href="#workflow" title="Permanent link">¶</a></h2>
 <p>Claude Code 的 dynamic workflow 是由 Claude 撰寫、在背景執行的 JavaScript 腳本，透過 <code>agent()</code>、<code>parallel()</code>、<code>pipeline()</code> 編排多個 subagent。2026 年 12 月的版本支援中斷後續跑。在 <code>/workflows</code> 中選取中斷的執行紀錄，按 <code>p</code> 即可繼續。〔官方〕</p>
 <p>續跑時的重播規則會影響腳本的寫法。〔官方〕</p>
 <ul>
@@ -5914,10 +5914,10 @@
 </ul>
 <p><strong>可續跑的前提是確定性（determinism）</strong>。相同的輸入必須產生相同的 agent 呼叫順序，系統才能將每次呼叫與先前保存的結果正確配對。</p>
 <p>如果中斷時仍在執行的 agent 已寫入資料庫、建立 PR 或寄出郵件，從頭執行就可能讓同一個副作用發生兩次。這類步驟應設計成冪等（idempotent）操作，例如寫入前先檢查資料是否已存在，或以固定的 key 做 upsert。〔實務〕</p>
-<h2 id="skill">背景 skill：讓使用者不必等<a class="headerlink" href="#skill" title="Permanent link">¶</a></h2>
+<h2 id="skill">背景 skill：執行期間仍可繼續對話<a class="headerlink" href="#skill" title="Permanent link">¶</a></h2>
 <p>在 Claude Code 中，設定了 <code>context: fork</code> 的 skill 預設會以背景 subagent 的形式執行，使用者可以繼續對話。若設定 <code>background: false</code>，Claude Code 就會等 skill 執行完畢才回應。〔官方〕</p>
 <p>背景執行改善了使用者的等待體驗，但未提供中斷恢復能力。官方文件也提醒，在背景執行的 fork 可用的工具較少，其修改也不在 <code>/rewind</code> 的 checkpoint 範圍內。〔官方〕</p>
-<h2 id="_4">範例：一個會被中斷的週報流程<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_4">範例：週報流程中的等待與中斷恢復<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <p>以每週產出銷售報表的 agent 為例，工作流程分為三步。〔實務〕</p>
 <ol>
 <li>執行三個大型 SQL 查詢（各 5–10 分鐘）。</li>
@@ -5956,7 +5956,7 @@
 </tbody>
 </table>
 <p>平台能處理等待和重播，卻無法防止週報重複寄出。<strong>開發者仍須自行設計有副作用的步驟，確保重播後的結果正確。</strong></p>
-<h2 id="_5">怎麼選<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="_5">如何依任務需求選擇執行機制<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <ul>
 <li>工具執行耗時，agent 還有其他工作 → async tools。若 agent 沒有其他工作可做，使用 async tools 只會增加程式的複雜度，無法縮短執行時間。</li>
 <li>問題本身很難，需要長時間推理 → persistent mode，前提是驗收條件明確。</li>
@@ -6001,7 +6001,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月15日 11:23:38 UTC">2026年12月15日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

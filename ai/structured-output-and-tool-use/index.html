@@ -1127,10 +1127,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#structured-output-tool-calling" class="md-nav__link">
     <span class="md-ellipsis">
       
-        兩件常被混談的事
+        Structured Output 與 Tool Calling 各自能保證什麼？
       
     </span>
   </a>
@@ -1149,10 +1149,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#schema" class="md-nav__link">
     <span class="md-ellipsis">
       
-        失敗恢復：給模型看它自己的錯
+        解析失敗後的重試與複雜 schema 的分解抽取
       
     </span>
   </a>
@@ -1160,10 +1160,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vs" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        重要取捨：結構化 vs 推理能力
+        結構化輸出對推理表現的影響
       
     </span>
   </a>
@@ -1182,7 +1182,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀（本站）
@@ -1193,7 +1193,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         來源
@@ -5484,10 +5484,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#structured-output-tool-calling" class="md-nav__link">
     <span class="md-ellipsis">
       
-        兩件常被混談的事
+        Structured Output 與 Tool Calling 各自能保證什麼？
       
     </span>
   </a>
@@ -5506,10 +5506,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#schema" class="md-nav__link">
     <span class="md-ellipsis">
       
-        失敗恢復：給模型看它自己的錯
+        解析失敗後的重試與複雜 schema 的分解抽取
       
     </span>
   </a>
@@ -5517,10 +5517,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vs" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        重要取捨：結構化 vs 推理能力
+        結構化輸出對推理表現的影響
       
     </span>
   </a>
@@ -5539,7 +5539,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀（本站）
@@ -5550,7 +5550,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         來源
@@ -5656,10 +5656,10 @@
 
 <h1 id="structured-output-tool-use-json-schemaconstrained-decoding">Structured Output 與 Tool Use 機制：JSON Schema、Constrained Decoding 與可靠性<a class="headerlink" href="#structured-output-tool-use-json-schemaconstrained-decoding" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自論文與廠商文件（見文末），2026-06-20。Agent 能動，靠的是「模型吐出<strong>機器可解析的結構</strong>（呼叫哪個工具、帶什麼參數）」。本頁拆解這層機制：structured output 怎麼保證格式、tool use 怎麼運作、以及為什麼它和「推理能力」會打架。</p>
-<p><strong>實證標記</strong>：〔研究〕= 出自論文；〔廠商〕= 出自模型供應商文件；〔實務〕= 業界慣例或本人整理。預設 under-claim。</p>
+<p>整理自論文與廠商文件（見文末），2026-06-20。Agent 要呼叫工具，模型得先用<strong>機器可解析的格式</strong>指明要呼叫哪個工具、傳入哪些參數。本文說明 structured output 如何保證格式、tool use 如何運作，以及格式限制為什麼可能影響推理表現。</p>
+<p><strong>實證標記</strong>　〔研究〕出自論文，〔廠商〕出自模型供應商文件，〔實務〕為業界慣例或我的整理。本文採保守表述。</p>
 </blockquote>
-<h2 id="_1">兩件常被混談的事<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="structured-output-tool-calling">Structured Output 與 Tool Calling 各自能保證什麼？<a class="headerlink" href="#structured-output-tool-calling" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5670,59 +5670,59 @@
 </thead>
 <tbody>
 <tr>
-<td>解決什麼</td>
-<td>讓輸出<strong>符合指定格式</strong>（JSON schema）</td>
-<td>讓模型<strong>表達意圖</strong>：要呼叫哪個工具、帶什麼參數</td>
+<td>用途</td>
+<td>讓輸出<strong>符合指定格式</strong>（JSON Schema）</td>
+<td>讓模型<strong>表達呼叫意圖</strong>，指明工具及參數</td>
 </tr>
 <tr>
-<td>保證的層次</td>
-<td>語法（syntactic）：格式對</td>
-<td>語意（semantic）：選對工具與參數</td>
+<td>保證範圍</td>
+<td>保證輸出在語法（syntactic）上符合要求</td>
+<td>能表達呼叫意圖，不保證選對工具或填對參數</td>
 </tr>
 <tr>
-<td>關係</td>
-<td>tool calling 的參數通常<strong>就是</strong>一個 structured output</td>
-<td>structured output 是 tool use 的底層磚</td>
+<td>兩者的關係</td>
+<td>tool calling 的參數通常就是結構化輸出</td>
+<td>tool use 以 structured output 為基礎</td>
 </tr>
 </tbody>
 </table>
-<p>〔研究〕一句話：<strong>JSON Schema 約束給「語法保證」，tool calling 給「語意意圖」與組裝 agent 的能力。</strong> 兩者疊起來，才是 agent 能穩定行動的基礎。</p>
+<p>〔研究〕<strong>JSON Schema 約束能保證語法正確，tool calling 則讓模型表達呼叫意圖。</strong> 結合這兩種機制，就有了建構 agent 並讓它穩定執行任務的基礎。</p>
 <h2 id="structured-output-constrained-decoding">Structured Output 怎麼保證格式：Constrained Decoding<a class="headerlink" href="#structured-output-constrained-decoding" title="Permanent link">¶</a></h2>
-<p>最可靠的做法不是「拜託模型吐 JSON」，而是在<strong>解碼時</strong>強制它只能產生合法 token：〔研究〕</p>
+<p>要讓輸出符合指定格式，最可靠的做法是在<strong>解碼時</strong>就限制模型只能生成合法的 token。〔研究〕</p>
 <ul>
-<li><strong>Constrained decoding（約束解碼）</strong>：模型參數不變，在推論時依 schema 或正規表達式<strong>過濾</strong>下一個可生成的 token，從源頭杜絕非法格式。</li>
-<li>像 <strong>xGrammar</strong> 這類文法約束引擎，可用很低的額外開銷強制產出語法合法的 JSON。〔研究〕</li>
+<li><strong>Constrained decoding（約束解碼）</strong>：這種方法不改變模型參數。推論時，引擎會依據 schema 或正規表達式，逐步<strong>篩選</strong>下一個可生成的 token，排除不符合格式的選項。</li>
+<li><strong>xGrammar</strong> 這類文法約束引擎只需很低的額外運算成本，就能強制模型產生語法正確的 JSON。〔研究〕</li>
 </ul>
-<p>對比「自由生成再事後 parse」：後者在生產環境的失敗率常落在 <strong>10–20%</strong>；用對模式（約束解碼 + 重試）可壓到 <strong>sub-1%</strong>。〔研究〕</p>
-<h2 id="_2">失敗恢復：給模型看它自己的錯<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>即使有約束，複雜 schema 仍會出錯。一個實用且便宜的模式：〔研究〕</p>
+<p>AI Mind 作者估計，若只用提示要求模型回傳 JSON，讓模型自由生成後再解析，即使在理想條件下，失敗率仍有 <strong>10–20%</strong>。搭配格式約束、驗證與重試，失敗率有機會降至 <strong>sub-1%</strong>。〔實務〕</p>
+<h2 id="schema">解析失敗後的重試與複雜 schema 的分解抽取<a class="headerlink" href="#schema" title="Permanent link">¶</a></h2>
+<p>即使採用約束解碼，模型處理複雜的 schema 時仍可能出錯。將錯誤訊息回傳給模型，是一種實用且成本低的做法。〔研究〕</p>
 <blockquote>
-<p>〔研究〕<strong>把錯誤明確回灌給模型，它往往第二次就自我修正</strong>——因為它能看到「到底哪裡錯了」。所以 tool/structured 流程要內建「parse 失敗 → 把錯誤訊息回給模型 → 重試」的迴路，而不是直接報錯丟出。</p>
+<p>〔研究〕<strong>模型收到明確的錯誤訊息後，往往能在第二次嘗試時自行修正</strong>，因為它能據此判斷錯在哪裡。工具呼叫與結構化輸出流程都應內建重試機制。解析失敗時，應將錯誤訊息回傳給模型，讓它重試，避免直接拋出錯誤就結束流程。</p>
 </blockquote>
-<p>複雜 schema 的另一招：〔研究〕
-- <strong>分解抽取（decomposed extraction）</strong>：schema 欄位多（&gt;8–10 個）或欄位間相依複雜時，拆成多次小抽取，<strong>延遲與成本增加，但可靠性大幅提升</strong>。</p>
-<h2 id="vs">重要取捨：結構化 vs 推理能力<a class="headerlink" href="#vs" title="Permanent link">¶</a></h2>
-<p>這是最容易被忽略、卻很關鍵的一點：<strong>強制結構化輸出，可能壓低模型的推理表現。</strong>〔研究〕</p>
+<p>處理複雜的 schema 時，也可以拆分抽取任務。〔研究〕
+- <strong>分解抽取（decomposed extraction）</strong>：當 schema 的欄位較多（&gt;8–10 個），或欄位間的相依關係複雜時，可分多次抽取，每次只處理部分欄位。這會<strong>增加延遲與成本，但能大幅提升可靠性</strong>。</p>
+<h2 id="_1">結構化輸出對推理表現的影響<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p><strong>強制模型以結構化格式輸出，可能降低推理表現。</strong>〔研究〕</p>
 <blockquote>
-<p>〔研究〕有研究觀察到：在推理任務上，要求結構化輸出相較自然語言回答，準確率可能掉<strong>超過 27 個百分點</strong>；OpenAI 式的約束解碼雖保證可靠格式，但因受限於 JSON Schema 而<strong>限制了推理發揮</strong>。</p>
+<p>〔研究〕有研究觀察到，在推理任務中，與用自然語言回答相比，要求模型以結構化格式作答可能讓準確率下降<strong>超過 27 個百分點</strong>。OpenAI 式的約束解碼雖能保證輸出格式符合要求，但 JSON Schema 的約束也會<strong>限制模型的推理表現</strong>。</p>
 </blockquote>
-<p>〔實務〕實務含義：<strong>別讓模型「邊想邊填格式」</strong>。常見解法是兩段式——先讓模型用自然語言<strong>自由推理</strong>（chain-of-thought），<strong>再</strong>在第二步把結論整理成結構化輸出。把「想」和「填表」分開，兩邊都不犧牲。</p>
+<p>〔實務〕常見的做法是<strong>將推理與格式化分成兩個步驟</strong>。先讓模型用自然語言<strong>自由推理</strong>（chain-of-thought），再把結論整理成結構化輸出，兼顧推理表現與格式要求。</p>
 <h2 id="tool-use">Tool Use 的可靠性要點〔實務〕<a class="headerlink" href="#tool-use" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>工具描述就是 prompt</strong>：工具名稱、參數說明寫得含糊，模型就選錯、填錯。描述要精準、給範例。</li>
-<li><strong>參數用 schema 約束</strong>：能用 enum/型別限制的就限制，縮小模型出錯空間。</li>
-<li><strong>內建重試迴路</strong>：parse/驗證失敗 → 回灌錯誤 → 重試（見上）。</li>
-<li><strong>想與填分離</strong>：需要推理的任務，先自由推理再結構化。</li>
-<li><strong>工具輸出當不可信輸入</strong>：回傳內容可能含 prompt injection，別直接觸發特權動作（見 <a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a>）。</li>
+<li><strong>工具描述就是 prompt</strong>。工具名稱或參數說明含糊，模型就會選錯工具或填錯參數。描述要精準，並附上範例。</li>
+<li><strong>用 schema 約束參數</strong>。凡是能用 enum 或型別限制的參數，都應加上限制，減少模型出錯的機會。</li>
+<li><strong>內建重試機制</strong>。解析或驗證失敗時，將錯誤訊息回傳給模型，讓它重試（見上文）。</li>
+<li><strong>將推理與格式化分開</strong>。需要推理的任務，先讓模型自由推理，再將結論整理成結構化輸出。</li>
+<li><strong>將工具輸出視為不可信的輸入</strong>。回傳內容可能含有 prompt injection，別讓它直接觸發特權操作（見 <a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a>）。</li>
 </ol>
-<h2 id="_3">延伸閱讀（本站）<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="_2">延伸閱讀（本站）<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../ai-agent-harness-engineering/">AI Agent Harness Engineering</a> — 工具介面與控制流程</li>
 <li><a href="../mcp-ecosystem-guide/">MCP 生態系指南</a> — 工具（Tools）作為 MCP primitive</li>
 <li><a href="../ai-agent-security-and-permissions/">AI Agent 安全與權限</a> — 工具輸出的信任邊界</li>
-<li><a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a> — CoT 與「想/填分離」</li>
+<li><a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a> — CoT 與先推理、再格式化的做法</li>
 </ul>
-<h2 id="_4">來源<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_3">來源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://pub.aimind.so/structured-output-from-llms-json-schemas-tool-calling-and-failure-recovery-patterns-7661defc4986">Structured Output from LLMs: JSON Schemas, Tool Calling, and Failure Recovery Patterns（AI Mind）</a></li>
 <li><a href="https://arxiv.org/html/2501.10868v1">Generating Structured Outputs from Language Models: Benchmark and Studies（arXiv 2501.10868）</a></li>
@@ -5751,7 +5751,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

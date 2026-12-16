@@ -2105,7 +2105,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        問題背景：改動暴增，人的時間不夠
+        問題背景：改動量增加與人工審查成本
       
     </span>
   </a>
@@ -2125,10 +2125,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-pr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 1 層：給別人看之前，自己先驗證
+        第 1 層：開 PR 前的自我驗證
       
     </span>
   </a>
@@ -2150,7 +2150,7 @@
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 3 層：可以擋住合併的安全審查
+        第 3 層：安全審查與合併條件
       
     </span>
   </a>
@@ -2161,7 +2161,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 4 層：會擋人的自動檢查
+        第 4 層：合併前必須通過的自動檢查
       
     </span>
   </a>
@@ -2172,7 +2172,7 @@
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 5 層：看風險決定要幾個人核准
+        第 5 層：依風險決定人工核准人數
       
     </span>
   </a>
@@ -2180,10 +2180,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-merge-queue" class="md-nav__link">
+  <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 6 層：merge queue、開關、慢慢上線
+        第 6 層：合併佇列、功能開關與分階段發布
       
     </span>
   </a>
@@ -2194,7 +2194,7 @@
   <a href="#7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 7 層：快速發現、快速退回
+        第 7 層：快速發現問題與退回改動
       
     </span>
   </a>
@@ -2207,22 +2207,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#ai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼讓審查員變好
+        如何評估與改善 AI 審查員的表現
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="怎麼讓審查員變好">
+    <nav class="md-nav" aria-label="如何評估與改善 AI 審查員的表現">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用過去的事故建立評估案例
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        事故變成考題
+        如何衡量審查意見中的雜訊
       
     </span>
   </a>
@@ -2233,18 +2244,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        雜訊怎麼量
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        審查一定要收斂
+        如何限制重審輪數
       
     </span>
   </a>
@@ -2257,10 +2257,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        人工審查的五項職責
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        人還留在哪裡
+        導入自動審查後，團隊如何了解程式碼？
       
     </span>
   </a>
@@ -2271,7 +2282,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        機器幫忙讀，那大家怎麼認識程式碼？
+        「你合的，你負責」
       
     </span>
   </a>
@@ -2282,7 +2293,7 @@
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        「你合的，你負責」
+        及早討論改動方向
       
     </span>
   </a>
@@ -2293,7 +2304,18 @@
   <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        方向要改，就早點說
+        導入自動審查與分級核准的檢查清單
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-review-anthropic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Review 的核准權限與 Anthropic 內部做法
       
     </span>
   </a>
@@ -2304,28 +2326,6 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        照著做的清單
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        往哪裡走
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         延伸思考
       
     </span>
@@ -2334,7 +2334,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5675,7 +5675,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        問題背景：改動暴增，人的時間不夠
+        問題背景：改動量增加與人工審查成本
       
     </span>
   </a>
@@ -5695,10 +5695,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-pr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 1 層：給別人看之前，自己先驗證
+        第 1 層：開 PR 前的自我驗證
       
     </span>
   </a>
@@ -5720,7 +5720,7 @@
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 3 層：可以擋住合併的安全審查
+        第 3 層：安全審查與合併條件
       
     </span>
   </a>
@@ -5731,7 +5731,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 4 層：會擋人的自動檢查
+        第 4 層：合併前必須通過的自動檢查
       
     </span>
   </a>
@@ -5742,7 +5742,7 @@
   <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 5 層：看風險決定要幾個人核准
+        第 5 層：依風險決定人工核准人數
       
     </span>
   </a>
@@ -5750,10 +5750,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-merge-queue" class="md-nav__link">
+  <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 6 層：merge queue、開關、慢慢上線
+        第 6 層：合併佇列、功能開關與分階段發布
       
     </span>
   </a>
@@ -5764,7 +5764,7 @@
   <a href="#7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        第 7 層：快速發現、快速退回
+        第 7 層：快速發現問題與退回改動
       
     </span>
   </a>
@@ -5777,22 +5777,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#ai" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼讓審查員變好
+        如何評估與改善 AI 審查員的表現
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="怎麼讓審查員變好">
+    <nav class="md-nav" aria-label="如何評估與改善 AI 審查員的表現">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用過去的事故建立評估案例
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        事故變成考題
+        如何衡量審查意見中的雜訊
       
     </span>
   </a>
@@ -5803,18 +5814,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        雜訊怎麼量
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        審查一定要收斂
+        如何限制重審輪數
       
     </span>
   </a>
@@ -5827,10 +5827,21 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        人工審查的五項職責
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        人還留在哪裡
+        導入自動審查後，團隊如何了解程式碼？
       
     </span>
   </a>
@@ -5841,7 +5852,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        機器幫忙讀，那大家怎麼認識程式碼？
+        「你合的，你負責」
       
     </span>
   </a>
@@ -5852,7 +5863,7 @@
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        「你合的，你負責」
+        及早討論改動方向
       
     </span>
   </a>
@@ -5863,7 +5874,18 @@
   <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
-        方向要改，就早點說
+        導入自動審查與分級核准的檢查清單
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-review-anthropic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Review 的核准權限與 Anthropic 內部做法
       
     </span>
   </a>
@@ -5874,28 +5896,6 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        照著做的清單
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        往哪裡走
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         延伸思考
       
     </span>
@@ -5904,7 +5904,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -6025,33 +6025,33 @@
 <h1 id="claude-code-code-review">Claude Code 團隊怎麼做 Code Review：七層檢查與看風險決定要幾個人<a class="headerlink" href="#claude-code-code-review" title="Permanent link">¶</a></h1>
 <blockquote>
 <p>整理自 Anthropic〈<a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review</a>〉，2026-10-15 發布。資料基準 2026-10。</p>
-<p>⚠️ 文中數字都是 Anthropic 內部的數據，本庫沒有辦法重現。</p>
+<p>⚠️ 文中數字皆為 Anthropic 內部數據，本庫無法重現。</p>
 </blockquote>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>Claude Code 大約九成的程式碼是 Claude 自己寫的。改動量一多，人一行一行看已經不可能。這篇講他們怎麼處理。</p>
-<p>核心是換一個問題。他們不再問「有沒有人讀過這段程式」，改問：</p>
+<p>Claude Code 約九成的程式碼由 Claude 撰寫。隨著改動量增加，團隊已難以逐行審查所有程式碼。</p>
+<p>團隊重新設計流程時，把審查重點從「有沒有人讀過這段程式」轉向以下問題。</p>
 <blockquote>
 <p>這次改動可能壞在哪？該由哪一道檢查（自動或人工）抓到？</p>
 </blockquote>
-<p>照這個問題重新設計之後，2026 年 6 月到 9 月，Claude Code 合併的 PR 數量多了一倍以上，需要 revert（退回）的比例反而少了四成以上。</p>
-<p>做法有四個重點：</p>
+<p>調整流程後，從 2026 年 6 月到 9 月，Claude Code 合併的 PR 數量增加了一倍以上，需要 revert（退回）的比例則下降了四成以上。</p>
+<p>團隊的做法有四個重點。</p>
 <ol>
-<li><strong>審查一直在跑</strong>：像打字時的拼字檢查，不再是最後一道關卡。人看到 PR 之前，Claude 通常已經審過、修過至少一次。</li>
-<li><strong>七層檢查疊起來</strong>：每一層都會漏，但很少東西能穿過全部。最後一層是快速退回。</li>
-<li><strong>看風險決定要幾個人核准</strong>：低風險不用人，中風險一人，高風險兩人。由改動本身決定，不看作者是誰。</li>
-<li><strong>審查員本身也被測</strong>：過去的事故做成 eval（考題），每天考一次；審查輪數設上限，避免 AI 寫、AI 審互相卡住。</li>
+<li><strong>持續審查</strong>：在人工審查 PR 之前，Claude 通常已完成至少一輪審查與修正。</li>
+<li><strong>七層檢查互補</strong>：每一層都可能漏掉問題，但同一個問題很少會在每一層都被忽略。最後一層著重於快速退回改動。</li>
+<li><strong>依風險決定人工核准人數</strong>：低風險改動可免人工核准，中風險需一人，高風險需兩人。風險等級取決於改動內容，與作者身分無關。</li>
+<li><strong>評估 AI 審查員的表現</strong>：團隊將過去的事故整理成評估案例（eval），每天執行一次，並限制審查輪數，避免 AI 作者與 AI 審查員反覆修改、重審。</li>
 </ol>
-<h2 id="_2">問題背景：改動暴增，人的時間不夠<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>Anthropic 的 monorepo（所有專案放一起的大 repo），每天合併的改動從 2026 年 5 月的約 2,500 個，漲到 9 月的三萬多個。Claude Code 有自己的 repo，但壓力一樣大。</p>
-<p>Code review 原本有兩個工作：</p>
+<h2 id="_2">問題背景：改動量增加與人工審查成本<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>Anthropic 的 monorepo（集中管理所有專案的程式碼庫）每天合併的改動從 2026 年 5 月的約 2,500 個增加到 9 月的三萬多個。Claude Code 有獨立的 repo，也面臨同樣的審查壓力。</p>
+<p>Code review 原本有兩個目的。</p>
 <ol>
-<li>在上線前找到問題、修掉。</li>
-<li>讓團隊互相了解程式碼。</li>
+<li>在上線前找出並修正問題。</li>
+<li>讓團隊成員了解彼此的程式碼。</li>
 </ol>
-<p>這篇主要講第一個，最後才回到第二個。</p>
-<p>他們把人的時間當成最稀缺的資源。人的時間有兩種花法：花在審查，跟花在修爛程式碼弄壞的東西。只砍第一種沒用，時間會跑去第二種。</p>
-<p>所以目標寫得很具體：Claude Code 各 repo（CLI、桌面版、網頁版、手機 app）大部分 PR 合併時，最多只要一個人參與，這個人可以就是作者，而且 revert 和事故不能變多。</p>
-<p>他們追蹤這些數字：</p>
+<p>本文主要討論第一個目的，最後再談團隊如何維持對程式碼的了解。</p>
+<p>團隊把工程師的時間視為最稀缺的資源。工程師除了審查程式碼，也得花時間處理程式碼缺陷引發的問題。如果只追求縮短審查時間，省下的時間可能全花在事後修復上。</p>
+<p>團隊的目標是讓 Claude Code 各 repo（CLI、桌面版、網頁版、手機 app）的大部分 PR 最多只需一人參與就能合併，且這個人可以是作者本人。同時，revert 和事故都不能增加。</p>
+<p>團隊追蹤兩類指標。</p>
 <table>
 <thead>
 <tr>
@@ -6061,236 +6061,236 @@
 </thead>
 <tbody>
 <tr>
-<td>人的時間</td>
-<td>每個 PR 要幾個人核准（中位數、第 95 百分位）、人留了幾則意見、PR 等人等了多久</td>
+<td>人工投入</td>
+<td>每個 PR 所需的核准人數（中位數、第 95 百分位）、人工審查意見數、PR 等待人工處理的時間</td>
 </tr>
 <tr>
-<td>護欄</td>
-<td>revert 率、事故率。這兩個上升，代表時間沒省到，只是搬去別的地方</td>
+<td>品質指標</td>
+<td>revert 率、事故率。兩者若上升，可能表示省下的審查時間都花在事後修復上</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_3">七層檢查<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>一個改動從工程師電腦（或 Slack 裡的 Claude session）出發，到使用者手上，要經過下面幾層。</p>
+<p>從工程師的電腦（或 Slack 裡的 Claude session）到使用者端，一項改動會經過以下七層檢查。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/claude-code-review/01-seven-layers.png" data-desc-position="bottom"><img alt="Claude Code 團隊七層檢查、風險核准與快速退回" src="../../assets/diagrams/claude-code-review/01-seven-layers.png"></a></p>
-<p><em>圖：七層檢查從自我驗證到快速退回；第 5 層依風險決定人工核准人數，敏感路徑與 CI workflow 一定要有人。</em></p>
-<h3 id="1">第 1 層：給別人看之前，自己先驗證<a class="headerlink" href="#1" title="Permanent link">¶</a></h3>
-<p>大部分審查現在發生在 PR 開之前。</p>
+<p><em>圖：七層檢查從自我驗證到快速退回。第 5 層依風險決定人工核准人數，敏感路徑與 CI workflow 一律需要人工核准。</em></p>
+<h3 id="1-pr">第 1 層：開 PR 前的自我驗證<a class="headerlink" href="#1-pr" title="Permanent link">¶</a></h3>
+<p>目前大部分審查都在開 PR 之前完成。</p>
 <ul>
-<li>給 Claude 可以跑的東西：測試、build、或拿設計稿比對的截圖。要它<strong>貼出跑的結果</strong>，不能只說「做好了」。</li>
-<li>再開一個 subagent（子代理），用全新的 context 審一次 diff。</li>
-<li>很多人開 PR 前還會跑幾個內部 skill：一個抓 bug、一個把 diff 簡化、一個做端到端的行為檢查。UI 改動另外對照設計規範。</li>
+<li>提供 Claude 可執行的測試、build，或可用來比對設計稿的截圖。要求它<strong>貼出驗證結果</strong>，不能只說「做好了」。</li>
+<li>另開一個 subagent（子代理），用全新的 context 審查 diff。</li>
+<li>許多工程師在開 PR 前還會執行幾個內部 skill，分別用來找 bug、簡化 diff 和執行端到端的行為檢查。若改動涉及 UI，還會對照設計規範。</li>
 </ul>
 <p>Claude Code 的作者 Boris Cherny 說，讓 Claude 有辦法驗證自己的成果，「大概是最重要的一件事」，他估計成果會好兩到三倍。驗證的方式看領域而定，可能只是跑一行 bash，也可能是在瀏覽器或手機模擬器裡實際操作。</p>
-<p><strong>同一個問題一直被抓到，就從源頭修。</strong> 修在 skill 裡、加 lint 規則，或改說明檔：</p>
+<p><strong>同一個問題反覆出現時，團隊會調整 skill、新增 lint 規則，或更新以下說明檔。</strong></p>
 <ul>
-<li><strong><code>CLAUDE.md</code></strong>：告訴 Claude 這個專案是什麼——技術堆疊、慣例、目標、不做什麼。每次審查都會讀它，所以大型專案要寫短，細節連到其他文件。審查員也會抓「違反裡面慣例」和「讓裡面某一行過時」的改動。</li>
-<li><strong><code>REVIEW.md</code></strong>：由 code owner（負責那塊程式的人）寫，告訴審查員在他們的範圍裡什麼最重要。他們會另外檢查審查員有沒有真的照做。</li>
+<li><strong><code>CLAUDE.md</code></strong>：說明專案的技術堆疊、慣例、目標，以及哪些事項不在專案範圍內。審查員每次都會讀取這份文件，檢查改動是否違反專案慣例，或使文件中的某項說明過時。大型專案應保持文件精簡，細節可連到其他文件。</li>
+<li><strong><code>REVIEW.md</code></strong>：由 code owner（該部分程式碼的負責人）撰寫，列出所負責範圍內的審查重點。團隊還會另外確認審查員是否遵循這些指示。</li>
 </ul>
-<p>好的 <code>REVIEW.md</code> 有這些特徵：</p>
+<p>好的 <code>REVIEW.md</code> 有以下特徵。</p>
 <ul>
-<li>很短。</li>
-<li>寫出在這個 repo 裡「壞掉」長什麼樣子。例如文件壞掉是「它說謊」，設定檔壞掉是「它送錯地方」。</li>
-<li>限制小意見（nit）的數量。</li>
-<li>列出不用看的路徑。</li>
-<li>要求附上檔案和行號當證據，不准只看名稱就猜。</li>
-<li>要求摘要開頭先給數量；沒東西要修時，直接說沒有。</li>
+<li>篇幅精簡。</li>
+<li>說明在這個 repo 中，哪些情況算是錯誤。例如文件的問題是「它說謊」，設定檔的問題是「它送錯地方」。</li>
+<li>限制細節建議（nit）的數量。</li>
+<li>列出不必審查的路徑。</li>
+<li>要求附上檔案和行號作為依據，不得只憑名稱推測。</li>
+<li>要求在摘要開頭列出問題數量。若沒有需要修正的問題，也要明確說明。</li>
 </ul>
 <h3 id="2-pr-ai">第 2 層：每個 PR 都有 AI 審查<a class="headerlink" href="#2-pr-ai" title="Permanent link">¶</a></h3>
-<p>人看之前，每個 PR 都先被 Claude 審一次。它拿 diff 對照整個 repo 和 PR 說明的意圖，問三件事：有沒有解決問題？跟系統合不合？會不會弄壞別的東西？如果是修 bug，它會去找根本原因。</p>
-<p>公開版叫 Code Review for Claude Code，Team 和 Enterprise 方案可以用。本機的 <code>/code-review</code> 是輕量版。</p>
-<p>研究預覽版上線後，內部 PR 收到實質審查意見的比例，從 16% 升到 54%。超過 1,000 行的 PR 大多會被抓到東西，小 PR 大多乾淨過關。管理員可以把每個 repo 設成 Quick、Standard 或 Deep 三種深度。漏掉一個 bug 的代價，比多審的時間貴的地方，才值得開 Deep。</p>
-<p><strong>意見先給其他 agent 驗證，才給人看：</strong></p>
+<p>在人工審查之前，Claude 會先審查每個 PR。它會對照 diff、整個 repo 和 PR 說明中的意圖，確認改動是否解決問題、是否符合現有系統的設計，以及是否會破壞其他功能。若 PR 是為了修正 bug，Claude 還會追查根本原因。</p>
+<p>公開版 Code Review for Claude Code 適用於 Team 和 Enterprise 方案。本機的 <code>/code-review</code> 是輕量版。</p>
+<p>研究預覽版上線後，收到實質審查意見的內部 PR 比例從 16% 升到 54%。超過 1,000 行的 PR 大多會收到問題回報，小型 PR 則大多直接通過。管理員可為每個 repo 設定審查深度，選項有 Quick、Standard 和 Deep。只有當漏掉一個 bug 的代價高於額外的審查時間成本時，才值得選用 Deep。</p>
+<p><strong>其他 agent 會先驗證審查意見，再交由人員查看。</strong></p>
 <ol>
-<li>好幾個 agent 同時找 bug。</li>
-<li>另一組 agent 對每條發現投票，夠多個同意是真的才貼出來。</li>
-<li>只講風格、診斷訊息、清理的意見直接丟掉。這些過濾規則他們在自己的 PR 上做過 A/B 測試才留下來。</li>
-<li>剩下的依嚴重度排序，標成 <strong>Important</strong>、<strong>Nit</strong> 或 <strong>Pre-existing</strong>（本來就有的問題）。最後一種是為了不讓「這個 PR 沒造成的 bug」看起來像作者的錯。</li>
+<li>多個 agent 同時找 bug。</li>
+<li>另一組 agent 逐項投票，只有足夠多的 agent 認定問題確實存在，才會發布該則意見。</li>
+<li>系統會濾除只涉及風格、診斷訊息或程式碼清理的意見。團隊在自己的 PR 上做過 A/B 測試後，才保留這些過濾規則。</li>
+<li>系統依嚴重程度將其餘意見排序，標示為 <strong>Important</strong>、<strong>Nit</strong> 或 <strong>Pre-existing</strong>（既有問題）。最後一種標記可避免將既有 bug 誤歸因於這次 PR 的作者。</li>
 </ol>
-<p><strong>每條意見都要回應。</strong> 不是修掉，就是寫理由關掉。常常 agent 晚上就把修正做完，作者早上回來時 PR 已經又跑完一輪。</p>
-<h3 id="3">第 3 層：可以擋住合併的安全審查<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
-<p>安全有獨立的自動審查。bug 審查或安全審查只要還有一條沒處理，PR 就不能合併。誤報（false positive）的處理方式一樣：寫一句理由關掉。之後的 commit 如果修好了，那條會自己消失。</p>
-<p>想自己用，可以裝開源的 security review GitHub Action，或用 <code>/security-review</code> 指令。</p>
-<h3 id="4">第 4 層：會擋人的自動檢查<a class="headerlink" href="#4" title="Permanent link">¶</a></h3>
-<p>就是常見的那些：lint、型別檢查、各平台的測試、build。一個普通的 CLI PR，在有人看之前可能已經跑了幾十項檢查。</p>
-<p>PR 範本會問：這個改動怎麼測的？要怎麼退回？Claude 可以幫忙填，但要由提出這個改動的人簽名負責。</p>
-<h3 id="5">第 5 層：看風險決定要幾個人核准<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
-<p>改文件跟改自動更新程式，風險不一樣，審法也不一樣。</p>
+<p><strong>每則意見都要回應。</strong> 可以修正問題，或說明理由後關閉該則意見。agent 經常在夜間完成修正，等作者隔天早上回來，PR 已經完成新一輪審查。</p>
+<h3 id="3">第 3 層：安全審查與合併條件<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
+<p>安全問題另有獨立的自動審查。只要 bug 審查或安全審查還有任何一則意見未處理，PR 就不能合併。遇到誤報（false positive）時，同樣可以寫一句理由後關閉該則意見。若後續 commit 已修正問題，對應的意見就會自動消失。</p>
+<p>想自行導入安全審查，可以安裝開源的 security review GitHub Action，或使用 <code>/security-review</code> 指令。</p>
+<h3 id="4">第 4 層：合併前必須通過的自動檢查<a class="headerlink" href="#4" title="Permanent link">¶</a></h3>
+<p>自動檢查包括 lint、型別檢查、各平台的測試與 build。一般的 CLI PR 在人工審查之前，可能已經執行了幾十項檢查。</p>
+<p>PR 範本要求說明如何測試及退回這次改動。Claude 可以協助填寫，但仍須由提出改動的人簽名負責。</p>
+<h3 id="5">第 5 層：依風險決定人工核准人數<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
+<p>修改文件與修改自動更新程式的風險不同，所需的人工核准人數也不同。</p>
 <table>
 <thead>
 <tr>
 <th>風險</th>
 <th>例子</th>
-<th>要幾個人核准</th>
+<th>所需的人工核准人數</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>低</td>
-<td>文件、文案、只給內部用的功能、藏在開關後面的新增功能</td>
-<td>不用人，自動審查和安全檢查都綠就好</td>
+<td>文件、文案、僅供內部使用的功能、由功能開關控制的新功能</td>
+<td>免人工核准，自動審查與安全檢查均須通過</td>
 </tr>
 <tr>
 <td>中</td>
-<td>一般產品改動；碰到敏感區域，例如快取、自動更新程式、system prompt</td>
+<td>一般產品改動、涉及快取、自動更新程式、system prompt 等敏感區域的改動</td>
 <td>一個人</td>
 </tr>
 <tr>
 <td>高</td>
-<td>風險最高的程式，加上少數規定一定要兩個人的路徑</td>
+<td>風險最高的程式碼，以及少數明定須由兩人核准的路徑</td>
 <td>兩個人</td>
 </tr>
 </tbody>
 </table>
-<p>幾條配套規則：</p>
+<p>除了風險分級，團隊還有以下核准規則。</p>
 <ul>
-<li><strong>由改動決定等級，不看作者。</strong> 一個分類器讀改動、決定風險等級。另一個分類器再問：就算等級說不用，這個改動是不是還是需要多一個人？code owner 標成敏感的路徑、任何 CI workflow 檔，一定要有人。</li>
-<li><strong>只有信任名單上的作者能走輕量路線。</strong> 名單上大多是負責那個 repo 的團隊。其他人都要第二個人核准。</li>
-<li><strong>agent 的核准不算人的核准。</strong> 自動審查可以放行低風險改動，但不能補上「要一個人」的那個位置。</li>
-<li><strong>誰叫 agent 寫的，誰就要負責。</strong> agent 寫的 PR，指揮它的人算一個必要審查者，跟他自己打字寫的一樣。</li>
-<li><strong>核准只對某一個 commit 有效。</strong> 之後如果有系統沒辦法擔保的新 commit 進來，例如 agent 推上來的、或有人手動解衝突的 merge，就要重新核准。</li>
+<li><strong>風險等級取決於改動內容，與作者身分無關。</strong> 第一個分類器根據改動內容判定風險等級。即使該等級不要求人工核准，另一個分類器仍會判斷是否需要多一人核准。凡是 code owner 標為敏感的路徑及任何 CI workflow 檔案，都必須有人核准。</li>
+<li><strong>只有信任名單上的作者才能適用簡化的核准流程。</strong> 名單上的作者大多來自負責該 repo 的團隊。其他作者一律需要第二人核准。</li>
+<li><strong>agent 的核准不能計入人工核准人數。</strong> 自動審查可以放行低風險改動。若規定須由一人核准，agent 就不能代替這個人。</li>
+<li><strong>指示 agent 撰寫程式碼的人須為改動負責。</strong> 若 PR 由 agent 撰寫，指示它的人也算一名必要審查者，與親自撰寫程式碼時相同。</li>
+<li><strong>核准只對特定 commit 有效。</strong> 後續若有系統無法擔保的新 commit，就必須重新核准，例如 agent 推送的 commit，或合併時有人手動解決衝突的 merge commit。</li>
 </ul>
-<h3 id="6-merge-queue">第 6 層：merge queue、開關、慢慢上線<a class="headerlink" href="#6-merge-queue" title="Permanent link">¶</a></h3>
+<h3 id="6">第 6 層：合併佇列、功能開關與分階段發布<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>merge queue（合併排隊）</strong>：每個 PR 合併前，會套在最新的 main 上把檢查再跑一次。這樣兩個各自通過的 PR，不會合在一起把 main 弄壞。</li>
-<li><strong>feature flag（功能開關）</strong>：新功能通常先藏在開關後面，只給 Anthropic 員工用。員工用得很兇，常常比使用者先發現退步。</li>
-<li><strong>分階段發布</strong>：公開版本先進 <code>latest</code> 頻道，<code>stable</code> 頻道晚一步跟上。</li>
+<li><strong>merge queue（合併佇列）</strong>：每個 PR 合併前，系統會先將改動套用到最新的 main 上，重新執行檢查，以降低兩個各自通過檢查的 PR 合併後導致 main 出錯的風險。</li>
+<li><strong>feature flag（功能開關）</strong>：團隊通常用功能開關限制新功能的使用範圍，初期只開放給 Anthropic 員工。員工使用頻繁，常比外部使用者更早發現功能退化的問題。</li>
+<li><strong>分階段發布</strong>：公開版本先在 <code>latest</code> 頻道發布，稍後才在 <code>stable</code> 頻道發布。</li>
 </ul>
-<h3 id="7">第 7 層：快速發現、快速退回<a class="headerlink" href="#7" title="Permanent link">¶</a></h3>
-<p>還是會有錯漏過去，所以最後一層是快點抓到。</p>
+<h3 id="7">第 7 層：快速發現問題與退回改動<a class="headerlink" href="#7" title="Permanent link">¶</a></h3>
+<p>前幾層檢查仍可能漏掉問題，因此最後一層著重於上線後如何快速發現問題、退回改動。</p>
 <ul>
-<li>開關不用重新部署就能關。</li>
-<li>Claude Code 有每週輪班的 on-call（值班）。</li>
-<li>事故檢討時會問：這個問題應該由哪一層抓到？</li>
+<li>透過功能開關就能停用功能，無須重新部署。</li>
+<li>Claude Code 團隊每週輪替值班（on-call）人員。</li>
+<li>檢討事故時，團隊會回頭確認哪一層檢查應該發現這個問題。</li>
 </ul>
-<p>他們也承認還缺一塊：目前沒有「revert 或事故數字一上升，就自動收緊核准規則」的斷路器（circuit breaker）。工程師希望先有這個，才讓更多程式碼走「零人工合併」。</p>
-<p>一位同事的說法：放慢速度確實會降低錯誤率，但主要是因為什麼事都做得比較少。他們寧可練習更快發現、更快修好。</p>
-<h2 id="_4">怎麼讓審查員變好<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
-<h3 id="_5">事故變成考題<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<p>團隊目前還沒有能在 revert 或事故數字上升時自動收緊核准規則的斷路器（circuit breaker）。工程師希望先建立這項機制，再擴大免人工核准即可合併的範圍。</p>
+<p>一位同事認為，放慢速度確實會降低錯誤率，但主要原因是整體工作量也跟著減少。團隊更希望練習如何更快發現並修正問題。</p>
+<h2 id="ai">如何評估與改善 AI 審查員的表現<a class="headerlink" href="#ai" title="Permanent link">¶</a></h2>
+<h3 id="_4">用過去的事故建立評估案例<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
 <ol>
 <li>團隊收集過去造成事故的 PR，連同後續的修正和 revert。</li>
-<li>請熟悉那段程式的工程師確認每個 bug 真的存在、在哪裡。</li>
-<li>每有新事故就加一題。</li>
-<li>審查員的 prompt、工具或模型一改，就拿整份考題重考。分數有升就留，沒升就丟。</li>
+<li>請熟悉相關程式碼的工程師確認每個 bug 是否確實存在，並指出所在位置。</li>
+<li>每發生一次新事故，就新增一個評估案例。</li>
+<li>每次調整審查員的 prompt、工具或模型，都會重新執行整套評估。只有分數提高，才保留這次調整。</li>
 </ol>
-<p>這份考題每天跑一次。</p>
-<h3 id="_6">雜訊怎麼量<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
-<p>只要不在乎誤報，要抓到更多 bug 很簡單。所以要另外量雜訊。</p>
+<p>團隊每天也會執行一次完整評估。</p>
+<h3 id="_5">如何衡量審查意見中的雜訊<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
+<p>若不考慮誤報，找出更多 bug 並不難。因此，團隊也會衡量審查意見中的雜訊。</p>
 <ul>
-<li>審查員留的每一則意見，依 PR 上的人怎麼回應來分類：修了、說它錯了、說這是故意的、覺得不重要。</li>
-<li>拿已知乾淨的 PR 給審查員審，數它多常報出「會讓人做出有害修改」的東西。</li>
+<li>依據 PR 參與者的回應，將每則審查意見分為四類，包括已修正、判定為誤報、確認為刻意設計，以及認為問題不重要。</li>
+<li>讓審查員檢查已知沒有問題的 PR，統計可能導致有害修改的審查意見出現的頻率。</li>
 </ul>
-<p>他們寫下來的優先順序是：<strong>先抓到真的 bug，其次才是減少審查輪數。</strong></p>
+<p>團隊明訂優先順序，<strong>先找出確實存在的 bug，再設法減少審查輪數。</strong></p>
 <div class="admonition note">
 <p class="admonition-title">為什麼雜訊在 AI 作者身上更貴</p>
 <p>人看到一則小意見，幾秒就能跳過。
 AI 作者會乖乖去改，於是多一個 commit，再觸發一輪審查。
 同樣一則雜訊，對人是幾秒，對 AI 是一整輪。</p>
 </div>
-<h3 id="_7">審查一定要收斂<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
-<p>AI 作者和 AI 審查員可以互相找事做，永遠停不下來。有一個 CLI 的 PR，晚上自己來回審、改了五十幾輪，最後是作者手動叫停的。</p>
-<p>他們對審查員一直抓的東西跑 <code>git blame</code>，發現大約 59% 是審查員第一輪就已經在的舊程式碼。審查員很少找到新 bug，只是每一輪多挖出幾個舊的。</p>
-<p>這個問題有一部分是他們自己造成的：大家習慣預設跑好幾輪，因為每一輪都會多抓到一點東西。高風險的改動值得這樣做，但不是每個 PR 都值得。</p>
-<p>現在他們把「幾輪才過」跟「抓到多少 bug」一起追蹤，並改了重審規則：</p>
+<h3 id="_6">如何限制重審輪數<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>AI 審查員每提出一則新意見，AI 作者就可能修改程式碼，再次觸發審查。曾有一個 CLI 的 PR 在一夜之間反覆審查、修改了五十幾輪，直到作者手動停止。</p>
+<p>團隊用 <code>git blame</code> 追查審查員反覆指出問題的程式碼，發現約 59% 在第一輪審查時就已存在。審查員很少找到新 bug，通常是每輪多找出幾個舊問題。</p>
+<p>這與團隊的審查習慣有關。由於每輪都能多找出一些問題，大家習慣預設執行多輪審查。高風險改動值得這樣做，但未必每個 PR 都需要。</p>
+<p>現在團隊同時追蹤 PR 通過審查所需的輪數與找出的 bug 數量，並調整了重審規則。</p>
 <ul>
-<li><strong>輪數上限</strong>：三輪之後，審查員會請作者退一步，重新想做法。</li>
-<li><strong>只審新的 diff</strong>：前幾輪過後，只看新改的部分。</li>
-<li><strong>標出整類 bug</strong>：讓作者一次修掉所有同類問題，只修一行不算數。</li>
-<li><strong>不重複</strong>：已經貼過的意見不再貼。</li>
+<li><strong>限制輪數</strong>：三輪之後，審查員會請作者重新評估做法。</li>
+<li><strong>只審新的 diff</strong>：前幾輪過後，只審查新增的改動。</li>
+<li><strong>指出整類 bug</strong>：要求作者一次修正所有同類問題，不能只改被指出的那一行。</li>
+<li><strong>避免重複留言</strong>：不再發布已經提出過的意見。</li>
 </ul>
-<p>另外，審查 agent 每天晚上會掃一遍現有程式碼，把舊 bug 在它跑去別的地方之前抓出來。</p>
-<p>改完之後的內部數字：</p>
+<p>此外，審查 agent 每晚會掃描現有程式碼，以便在既有 bug 擴散到其他地方之前找出問題。</p>
+<p>以下是團隊調整重審規則前後的內部數據。</p>
 <table>
 <thead>
 <tr>
 <th>指標</th>
-<th>改之前</th>
-<th>改之後</th>
+<th>調整前</th>
+<th>調整後</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>一輪審查＋修正就通過</td>
+<td>一輪審查與修正後即通過的比例</td>
 <td>65%</td>
 <td>78%</td>
 </tr>
 <tr>
-<td>要五輪以上</td>
+<td>需要五輪以上的比例</td>
 <td>8.9%</td>
 <td>1.5%</td>
 </tr>
 <tr>
-<td>平均幾輪才過</td>
+<td>通過審查所需的平均輪數</td>
 <td>2.08</td>
 <td>1.32</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_8">人還留在哪裡<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
-<p>叫一位資深工程師從專注的工作中停下來，去抓一個例行錯誤，成本遠高於一次自動審查。所以人的工作從「讀每個 diff」，換成機器不擅長的五種決定：</p>
+<h2 id="_7">人工審查的五項職責<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>請資深工程師中斷手邊的工作去找例行錯誤，成本遠高於一次自動審查。團隊因此將人工審查的重點從逐一閱讀 diff 轉向五項機器較難處理的工作。</p>
 <ol>
-<li><strong>這個該不該做？</strong> 方向、品味、範圍。有個團隊宣布審查瓶頸已經解決，但還是保留人工審查給「團隊外的人送來的改動」，好讓有人問一句「我們真的要做這個嗎？」</li>
-<li><strong>高風險程式</strong>：付款、自動更新程式、CI workflow。</li>
-<li><strong>架構</strong>：會變成別人照抄範本的那種。</li>
-<li><strong>讀證據</strong>：測試輸出、跑了什麼指令和它回傳什麼、截圖、審查員的意見。如果你說不出這些檢查會漏掉什麼，就該要求認真審，別隨手按核准。</li>
-<li><strong>為結果負責</strong>：不管是誰打的字，每個上線的改動都有一個人負責。</li>
+<li><strong>判斷是否該做這項改動</strong>：考量方向、品味與範圍。有個團隊宣布已解決審查瓶頸，仍要求人工審查「團隊外的人送來的改動」，讓審查者有機會問「我們真的要做這個嗎？」</li>
+<li><strong>審查高風險程式碼</strong>：包括付款、自動更新程式與 CI workflow。</li>
+<li><strong>評估架構</strong>：特別是其他人日後可能沿用的架構設計。</li>
+<li><strong>檢視驗證結果</strong>：查看測試輸出、執行過的指令及其回傳結果、截圖和審查意見。如果你說不出這些檢查可能漏掉什麼，就應要求更仔細的審查，暫緩核准。</li>
+<li><strong>為結果負責</strong>：無論程式碼由誰撰寫，每個上線的改動都有人負責。</li>
 </ol>
-<h2 id="_9">機器幫忙讀，那大家怎麼認識程式碼？<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
-<p>這是 code review 的第二個工作：讓大家了解程式碼。以前靠讀同事的 diff 學到東西改了什麼、各部分怎麼接。</p>
-<p>他們沒有正式流程。團隊裡沒人腦中有整個 Claude Code 的完整模型，他們也覺得不需要。想了解某一塊時，就請 Claude 針對那一小塊寫一份說明。幾分鐘就好，而且反映的是今天的程式碼。有些人更進一步，請 Claude 做一個小 artifact，把那段程式畫出來，用自己喜歡的方式學。</p>
-<p>比起一行一行讀小 diff，這更划算。改一行文案的 diff 幾乎學不到東西；你要改的那個模組的說明，可以學到很多。他們預設在公開的 Slack 頻道工作，也有幫助：別人在做什麼，做的當下就看得到。</p>
-<h2 id="_10">「你合的，你負責」<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
-<p>如果你合併了小或中型的改動，之後出問題，團隊慣例是通常由你修。下面幾件事讓這條規則不會變成壞事：</p>
+<h2 id="_8">導入自動審查後，團隊如何了解程式碼？<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<p>Code review 的第二個目的是讓團隊成員了解程式碼。過去，工程師透過閱讀同事的 diff，了解程式碼改了哪些地方、各部分如何銜接。</p>
+<p>團隊目前沒有正式流程。沒有人對整個 Claude Code 的運作方式有完整的理解，團隊也認為沒有這個必要。想了解某個部分時，工程師會請 Claude 針對那段程式碼撰寫說明，幾分鐘內就能讀到符合程式碼現況的內容。有些人還會請 Claude 製作小型 artifact，將程式碼視覺化，用自己偏好的方式學習。</p>
+<p>對團隊來說，閱讀即將修改的模組說明，比逐行閱讀只改了一行文案的小型 diff 更有收穫。團隊平時也習慣在公開的 Slack 頻道工作，成員可以即時了解彼此正在做什麼。</p>
+<h2 id="_9">「你合的，你負責」<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
+<p>小型或中型改動合併後若出現問題，依團隊慣例，通常由合併的人修正。以下做法有助於落實這項分工。</p>
 <ul>
-<li><strong>改動很小</strong>：好審、好除錯、好退回。</li>
-<li><strong>什麼都能退回</strong>：開關、revert、分階段發布，大部分錯誤幾分鐘就能撤掉。</li>
-<li><strong>影響範圍決定門檻</strong>：越貴的程式碼，越多人、越多檢查。</li>
-<li><strong>退步很快浮現</strong>：靠遙測（telemetry）和內部使用。</li>
-<li><strong>不是追究責任</strong>：由你修是因為你最了解狀況；事故檢討看的是系統。</li>
+<li><strong>維持小幅改動</strong>：方便審查、除錯與退回。</li>
+<li><strong>保留退回改動的方式</strong>：透過功能開關、revert 和分階段發布，大部分有問題的改動都能在幾分鐘內撤回。</li>
+<li><strong>依影響範圍設定門檻</strong>：出錯的代價越高，需要參與審查的人越多，檢查項目也越多。</li>
+<li><strong>及早發現功能退化</strong>：透過遙測（telemetry）和內部使用，快速發現問題。</li>
+<li><strong>事故檢討聚焦於系統</strong>：由合併的人修正，是因為他最了解情況。團隊檢討事故時不追究個人責任。</li>
 </ul>
-<p>責任也是共享的。很多人在公開頻道工作，任何人都能看到別人在做什麼、接手一條討論，或叫一個 Claude 去補缺口。</p>
-<h2 id="_11">方向要改，就早點說<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
-<p>agent 讓開始一件事變得很便宜，所以有些工作本來就不該合併。通常是頻道裡有人問「為什麼」、指出之前的決定、或提一條更簡單的路，作者就把 PR 關掉或改方向。</p>
-<p>程式寫得快，關掉 PR 也不覺得可惜。訣竅是：<strong>在討論串裡早點提出不同方向</strong>，不要等 PR 做完才留一則擋人的意見。</p>
-<h2 id="_12">照著做的清單<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
-<p>原文最後給了一份清單，大部分工具現在都有。</p>
+<p>團隊成員也共同分擔責任。許多人在公開頻道工作，任何人都能看到其他成員的進度、接續討論，或請 Claude 協助完成尚未處理的工作。</p>
+<h2 id="_10">及早討論改動方向<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<p>有了 agent，開始實作的成本降低了，有些改動即使已經動工，也未必適合合併。通常只要有人在頻道裡問「為什麼」、提醒大家先前的決定，或提出更簡單的做法，作者就會關閉 PR 或調整方向。</p>
+<p>程式寫得快，關掉 PR 也不覺得可惜。關鍵是<strong>及早在討論串裡提出不同方向</strong>，避免等到 PR 完成才提出阻止合併的意見。</p>
+<h2 id="_11">導入自動審查與分級核准的檢查清單<a class="headerlink" href="#_11" title="Permanent link">¶</a></h2>
+<p>原文最後列出以下清單，其中大部分工具目前都已可用。</p>
 <p><strong>開 PR 之前</strong></p>
 <ul>
-<li>給 agent 可以跑的檢查，寫在一份短的 <code>CLAUDE.md</code> 裡；加上自動跑 formatter 和 linter 的 hook。</li>
-<li>在本機跑 <code>/code-review</code> 和 <code>/security-review</code>，或開一個全新 context 的 subagent 審查。</li>
-<li>加一份 <code>REVIEW.md</code>，把一直重複的審查意見搬進去。</li>
+<li>在精簡的 <code>CLAUDE.md</code> 中列出 agent 可執行的檢查，並加入自動執行 formatter 和 linter 的 hook。</li>
+<li>在本機執行 <code>/code-review</code> 和 <code>/security-review</code>，或另開一個使用全新 context 的 subagent 審查。</li>
+<li>新增 <code>REVIEW.md</code>，將反覆出現的審查意見整理進去。</li>
 </ul>
 <p><strong>每個 PR</strong></p>
 <ul>
-<li>CI 必過。PR 範本加上「測試方式」「風險」「怎麼退回」三欄。</li>
-<li>先在一個 repo 試 AI 審查員（Code Review for Claude Code，或 Claude Code GitHub Action），調幾週 <code>REVIEW.md</code> 再擴大。</li>
-<li>加自動安全審查，規定所有討論串都要處理完才能合併。</li>
-<li>審查深度跟著風險走：例行改動快速過，漏一個 bug 很貴的地方審深一點。</li>
-<li>限制審查輪數；前幾輪過後只審新的 diff。</li>
+<li>要求 CI 必須通過。在 PR 範本中加入「測試方式」「風險」「怎麼退回」三欄。</li>
+<li>先在一個 repo 試用 AI 審查員（Code Review for Claude Code，或 Claude Code GitHub Action），花幾週調整 <code>REVIEW.md</code> 後再擴大導入範圍。</li>
+<li>加入自動安全審查，要求所有討論串都處理完畢才能合併。</li>
+<li>依風險調整審查深度。例行改動採快速審查，漏掉 bug 的代價較高時則深入審查。</li>
+<li>限制審查輪數，前幾輪過後只審新的 diff。</li>
 </ul>
 <p><strong>核准</strong></p>
 <ul>
-<li>把風險等級寫下來，由改動決定、不看作者。先嚴後鬆，有證據才放寬。</li>
-<li>輕量核准路線只給信任的作者。</li>
-<li>用 CODEOWNERS 和 branch protection，讓認證、付款、CI 與發布 workflow、安裝程式永遠需要人。</li>
-<li>機器人的核准不能取代必要的人工核准；有新 commit 就撤銷舊核准。</li>
+<li>明訂風險等級，依改動內容分級，與作者身分無關。先採嚴格標準，有證據支持後再放寬。</li>
+<li>簡化的核准流程僅適用於受信任的作者。</li>
+<li>使用 CODEOWNERS 和 branch protection，要求涉及認證、付款、CI 與發布 workflow、安裝程式的改動一律須經人工核准。</li>
+<li>機器人的核准不能取代必要的人工核准。有新 commit 就撤銷先前的核准。</li>
 </ul>
-<p><strong>合併與之後</strong></p>
+<p><strong>合併與發布後的追蹤</strong></p>
 <ul>
-<li>用 merge queue、功能開關、先內部使用、分階段發布、一步退回。</li>
-<li>把事故和 revert 做成 eval；審查員的 prompt、工具或模型一改就重考。</li>
-<li>量人的時間，用 revert 率和事故率當護欄。</li>
+<li>使用 merge queue 和功能開關，先開放內部使用，再分階段發布，並確保能一步退回改動。</li>
+<li>將事故和 revert 整理成 eval，每次調整審查員的 prompt、工具或模型後都重新評估。</li>
+<li>衡量人工投入的時間，同時追蹤 revert 率和事故率，確認品質是否受到影響。</li>
 </ul>
-<h2 id="_13">往哪裡走<a class="headerlink" href="#_13" title="Permanent link">¶</a></h2>
-<p>Code Review 產品公告說，核准 PR 仍然是人的決定；產品只貼意見，不給核准。Anthropic 自己的 repo 走得更遠：讓 code owner 決定哪些低風險改動可以只靠自動檢查合併，而且這條線還在移動。</p>
-<p>審查漏掉東西時，他們問的是：模型當時缺了什麼資訊？然後把修正寫進 <code>CLAUDE.md</code>、skill，或加一個新檢查。</p>
-<h2 id="_14">延伸思考<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<h2 id="code-review-anthropic">Code Review 的核准權限與 Anthropic 內部做法<a class="headerlink" href="#code-review-anthropic" title="Permanent link">¶</a></h2>
+<p>根據產品公告，Code Review 只會發布審查意見，不會核准 PR。核准與否仍由人決定。在 Anthropic 內部的 repo，則由 code owner 決定哪些低風險改動只需通過自動檢查就能合併，適用範圍仍在調整。</p>
+<p>審查漏掉問題時，團隊會先確認模型當時缺少哪些資訊，再據此更新 <code>CLAUDE.md</code>、調整 skill 或新增檢查。</p>
+<h2 id="_12">延伸思考<a class="headerlink" href="#_12" title="Permanent link">¶</a></h2>
 <ul>
-<li>這套做法很依賴「什麼都能快速退回」。如果你的系統改動退不回來（例如資料庫 migration、對外發出的訊息），第 5 層的風險分級要比原文更嚴。</li>
-<li>「事故變考題」不需要很大的團隊。個人專案修過的 bug、被退回的 PR，一樣可以收成一組固定案例，用來比較換模型或換 prompt 之後審查員有沒有變好。</li>
-<li>審查輪數上限對個人使用 AI 審查也適用：同一個 PR 讓 AI 審到第三輪還在出新意見，通常代表該回頭檢查做法，別再繼續修。</li>
+<li>這套做法很依賴「什麼都能快速退回」。如果系統中的改動無法退回（例如資料庫 migration、對外發出的訊息），第 5 層的風險分級就應比原文更嚴格。</li>
+<li>小型團隊也可以用事故建立評估案例。即使是個人專案，也能將修過的 bug、被退回的 PR 整理成一組固定案例，比較更換模型或 prompt 前後審查員的表現。</li>
+<li>個人使用 AI 審查時也適合限制輪數。如果同一個 PR 到第三輪還有新意見，通常就該先停下來重新評估做法。</li>
 </ul>
-<h2 id="_15">參考來源<a class="headerlink" href="#_15" title="Permanent link">¶</a></h2>
+<h2 id="_13">參考來源<a class="headerlink" href="#_13" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">How the Claude Code team does code review — claude.dev</a>（2026-10-15，文中數字與圖表 FIG A–E 皆出自此篇）</li>
 <li><a href="https://code.claude.com/docs/en/code-review">Code Review for Claude Code 文件</a></li>
@@ -6319,7 +6319,7 @@ AI 作者會乖乖去改，於是多一個 commit，再觸發一輪審查。
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 00:52:46 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

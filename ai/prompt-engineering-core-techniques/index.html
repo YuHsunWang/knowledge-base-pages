@@ -757,12 +757,12 @@
   <a href="#chain-of-thought" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chain of Thought：讓模型推理出來
+        Chain of Thought：引導模型逐步說明推理過程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Chain of Thought：讓模型推理出來">
+    <nav class="md-nav" aria-label="Chain of Thought：引導模型逐步說明推理過程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -890,7 +890,7 @@
   <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三技術比較
+        三種技術的比較
       
     </span>
   </a>
@@ -5676,12 +5676,12 @@
   <a href="#chain-of-thought" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chain of Thought：讓模型推理出來
+        Chain of Thought：引導模型逐步說明推理過程
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Chain of Thought：讓模型推理出來">
+    <nav class="md-nav" aria-label="Chain of Thought：引導模型逐步說明推理過程">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5809,7 +5809,7 @@
   <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三技術比較
+        三種技術的比較
       
     </span>
   </a>
@@ -5912,7 +5912,7 @@
 
 <h1 id="prompt-engineering-chainingcot-loop">Prompt Engineering 核心技術：Chaining、CoT 與 Loop<a class="headerlink" href="#prompt-engineering-chainingcot-loop" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>單一 Prompt 能解決的問題有限。當任務變複雜，需要引入三種核心技術：</p>
+<p>單一 Prompt 能解決的問題有限。處理複雜任務時，需要用到以下三種核心技術。</p>
 <table>
 <thead>
 <tr>
@@ -5924,7 +5924,7 @@
 <tbody>
 <tr>
 <td><strong>Prompt Chaining</strong></td>
-<td>拆解任務為多個有序步驟</td>
+<td>將任務拆成多個依序執行的步驟</td>
 <td>工程師設計固定流程</td>
 </tr>
 <tr>
@@ -5934,42 +5934,42 @@
 </tr>
 <tr>
 <td><strong>Loop Engineering</strong></td>
-<td>循環執行直到目標達成</td>
-<td>模型 + 工程師共同設計</td>
+<td>反覆執行直到達成目標</td>
+<td>模型與工程師共同設計</td>
 </tr>
 </tbody>
 </table>
-<p>三者可以組合使用——例如「用 Chaining 分工、用 CoT 處理推理步驟、用 Loop 反覆優化」。</p>
+<p>三者可以搭配使用，例如用 Chaining 分配工作，用 CoT 引導模型逐步推理，再用 Loop 反覆改善結果。</p>
 <hr>
 <h2 id="prompt-chaining">Prompt Chaining：拆解複雜任務<a class="headerlink" href="#prompt-chaining" title="Permanent link">¶</a></h2>
 <h3 id="_2">原理<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
-<p>把一個複雜任務切分為多個有序的 Prompt，前一步的輸出作為下一步的輸入。每個 Prompt 只做一件事，角色與職責明確。</p>
+<p>先將複雜任務拆成多個步驟，為每一步設計一個 Prompt，再將前一步的輸出作為下一步的輸入。每個 Prompt 只負責一項工作。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/prompt-engineering/01-prompt-chaining.png" data-desc-position="bottom"><img alt="Prompt Chaining 流程圖" src="../../assets/diagrams/prompt-engineering/01-prompt-chaining.png"></a></p>
 <h3 id="_3">適用時機<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
 <ul>
-<li>任務太複雜，一次 Prompt 容易失焦或超出 context 限制</li>
-<li>需要對中間結果做驗證、過濾或人工審核</li>
-<li>不同步驟需要不同的指令風格（例如：摘要→翻譯→潤稿）</li>
+<li>任務太複雜，用單一 Prompt 處理容易失焦或超出 context 的容量限制</li>
+<li>中間結果需要驗證、過濾或人工審核</li>
+<li>各步驟需要不同的指令風格（例如摘要 → 翻譯 → 潤稿）</li>
 </ul>
 <h3 id="_4">實作要點<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
 <p><strong>1. 每個 Prompt 職責單一</strong></p>
 <p>不好的做法：「幫我分析這份報告、寫摘要、翻譯成英文、再建議改善方向。」<br>
-好的做法：拆成四個獨立 Prompt，逐步傳遞。</p>
-<p><strong>2. 定義清晰的輸入輸出格式</strong></p>
-<p>步驟之間的「接口」越明確，錯誤越不容易傳播。考慮使用 JSON 或固定 Markdown 格式作為中間輸出。</p>
+好的做法：將任務拆成四個獨立的 Prompt，逐步傳遞結果。</p>
+<p><strong>2. 明確定義輸入與輸出格式</strong></p>
+<p>各步驟的輸入與輸出格式越明確，錯誤就越不容易傳到下一步。可考慮用 JSON 或固定的 Markdown 格式傳遞中間結果。</p>
 <p><strong>3. 在關鍵節點插入驗證</strong></p>
-<p>若步驟 2 的輸出不符合預期，不應繼續到步驟 3。在 pipeline 中加入格式檢查或品質判斷。</p>
-<p><strong>主要風險：錯誤傳播。</strong> 前段的錯誤會被帶入後續所有步驟。設計時要考慮每個 Prompt 的失敗模式。</p>
+<p>在 pipeline 中加入格式檢查或品質評估。若步驟 2 的輸出不符合預期，就不應繼續執行步驟 3。</p>
+<p><strong>主要風險是錯誤傳播。</strong> 前面步驟的錯誤會影響後續所有步驟。設計時要考慮每個 Prompt 可能出現哪些錯誤。</p>
 <hr>
-<h2 id="chain-of-thought">Chain of Thought：讓模型推理出來<a class="headerlink" href="#chain-of-thought" title="Permanent link">¶</a></h2>
+<h2 id="chain-of-thought">Chain of Thought：引導模型逐步說明推理過程<a class="headerlink" href="#chain-of-thought" title="Permanent link">¶</a></h2>
 <h3 id="_5">原理<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
-<p>要求模型在給出最終答案前，先「顯示思考過程」。這個簡單的改變對推理類問題的準確率提升顯著。</p>
+<p>要求模型在給出最終答案前先「顯示思考過程」。對推理類問題而言，這項調整能顯著提高答題準確率。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/prompt-engineering/02-chain-of-thought.png" data-desc-position="bottom"><img alt="Chain of Thought 推理模式對比" src="../../assets/diagrams/prompt-engineering/02-chain-of-thought.png"></a></p>
 <h3 id="_6">兩種使用方式<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
 <p><strong>Zero-shot CoT</strong>：只需在 Prompt 末尾加上一句話。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>請解決以下問題，並逐步說明你的推理過程。
 </span></code></pre></div>
-<p><strong>Few-shot CoT</strong>：提供帶有推理過程的範例，讓模型學習格式。</p>
+<p><strong>Few-shot CoT</strong>：提供包含推理過程的範例，讓模型學習回答格式。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>問題：小明有 3 個蘋果，給了小華 1 個，又買了 5 個。請問小明現在有幾個？
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>思考過程：
@@ -5987,15 +5987,15 @@
 <h3 id="_7">適用時機<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
 <ul>
 <li>數學計算、邏輯推理</li>
-<li>多步驟決策（例如：投資分析、診斷排查）</li>
-<li>需要可審核的推理過程（避免「說對了但理由是錯的」）</li>
+<li>多步驟決策（例如投資分析、診斷排查）</li>
+<li>需要審核推理過程（避免「說對了但理由是錯的」）</li>
 </ul>
 <h3 id="_8">限制<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
-<p>CoT 對<strong>事實性問題</strong>幫助有限。若模型本身沒有相關知識，推理步驟也會建立在幻覺之上。CoT 改善的是推導過程，不是知識本身。</p>
+<p>CoT 對<strong>事實性問題</strong>的幫助有限。若模型缺乏相關知識，推理仍會建立在模型的幻覺之上。CoT 能改善推導過程，卻無法補足模型欠缺的知識。</p>
 <hr>
 <h2 id="loop-engineering">Loop Engineering：循環執行到收斂<a class="headerlink" href="#loop-engineering" title="Permanent link">¶</a></h2>
 <h3 id="_9">原理<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
-<p>模型不只生成一次回應——它執行動作、觀察結果、評估是否達成目標，再決定繼續或停止。這是現代 AI Agent 的基本控制結構。</p>
+<p>模型每輪都會執行動作、觀察結果，並評估是否已達成目標，再決定要繼續還是停止。這是現代 AI Agent 的基本控制結構。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/prompt-engineering/03-agentic-loop.png" data-desc-position="bottom"><img alt="Agentic Loop 執行週期" src="../../assets/diagrams/prompt-engineering/03-agentic-loop.png"></a></p>
 <h3 id="_10">四個核心步驟<a class="headerlink" href="#_10" title="Permanent link">¶</a></h3>
 <table>
@@ -6016,21 +6016,21 @@
 </tr>
 <tr>
 <td><strong>③ 觀察</strong></td>
-<td>讀取工具回傳的結果，解析環境的當前狀態</td>
+<td>讀取工具回傳的結果，判斷環境目前的狀態</td>
 </tr>
 <tr>
 <td><strong>④ 評估</strong></td>
-<td>判斷目標是否達成；若未達成，調整策略並重新規劃</td>
+<td>判斷是否已達成目標，若尚未達成，就調整策略並重新規劃</td>
 </tr>
 </tbody>
 </table>
 <h3 id="_11">兩種常見變體<a class="headerlink" href="#_11" title="Permanent link">¶</a></h3>
 <p><strong>基本 Agentic Loop（工具使用）</strong><br>
-適用於需要外部工具的任務：網路搜尋、執行程式碼、讀寫資料庫。每輪根據工具回傳結果更新行動。</p>
+適用於需要外部工具的任務，例如網路搜尋、執行程式碼或讀寫資料庫。模型每輪都根據工具回傳的結果調整下一步行動。</p>
 <p><strong>Reflection Loop（自我反思）</strong><br>
-模型生成初稿 → 扮演評審角色批評初稿 → 根據批評修改 → 重複直到品質達標。不需要外部工具，純語言層面的迭代改善。</p>
+模型先生成初稿，再以評審的身分指出問題，根據評語修改內容。模型反覆評閱與修改，直到品質達標。整個過程只靠文字即可完成，無須使用外部工具。</p>
 <h3 id="_12">終止條件設計<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
-<p>Loop 必須有明確的退出條件，否則會無限執行：</p>
+<p>Loop 必須設定明確的終止條件，否則會無限執行。</p>
 <ul>
 <li><strong>最大迭代次數</strong>：<code>max_iterations = 10</code>，超過即強制停止</li>
 <li><strong>完成訊號</strong>：讓模型輸出結構化的 <code>{"done": true}</code> 旗標</li>
@@ -6044,7 +6044,7 @@
 <li>文件優化（反覆潤稿直到評分達標）</li>
 </ul>
 <hr>
-<h2 id="_14">三技術比較<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
+<h2 id="_14">三種技術的比較<a class="headerlink" href="#_14" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -6065,10 +6065,10 @@
 <td>控制方</td>
 <td>工程師（固定流程）</td>
 <td>模型自主</td>
-<td>模型 + 工程師</td>
+<td>模型與工程師</td>
 </tr>
 <tr>
-<td>流程形狀</td>
+<td>流程結構</td>
 <td>線性</td>
 <td>線性（展開）</td>
 <td>循環</td>
@@ -6082,7 +6082,7 @@
 <tr>
 <td>主要風險</td>
 <td>錯誤傳播</td>
-<td>幻覺推理</td>
+<td>以幻覺為基礎推理</td>
 <td>無限迴圈 / 成本失控</td>
 </tr>
 <tr>
@@ -6093,7 +6093,7 @@
 </tr>
 </tbody>
 </table>
-<p>三種技術並非互斥。實務上，一個完整的 AI 系統往往同時用到：Chaining 定義整體流程、CoT 處理每個步驟中的推理、Loop 讓某個步驟反覆嘗試直到成功。</p>
+<p>完整的 AI 系統往往會同時使用這三種技術。Chaining 定義整體流程，CoT 引導模型在各步驟中推理，Loop 則讓模型反覆嘗試某個步驟，直到成功。</p>
 <hr>
 <p><em>延伸閱讀：<a href="../ai-agent-harness-engineering/">AI Agent Harness Engineering 實作指南</a></em></p>
 
@@ -6118,7 +6118,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

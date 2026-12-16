@@ -1654,7 +1654,7 @@
   <a href="#trace-span" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Trace / Span：最重要的觀測原語
+        Trace 與 span 如何記錄執行過程
       
     </span>
   </a>
@@ -1673,21 +1673,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#failure-modesagent" class="md-nav__link">
+  <a href="#trace-agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓 Failure Modes：Agent 特有的壞法
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#observability-evaluation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Observability ≠ Evaluation（但互補）
+        如何從 trace 辨識 Agent 特有的失敗模式
       
     </span>
   </a>
@@ -1698,7 +1687,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地檢查清單〔實務〕
+        線上觀測與離線評估的分工
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 觀測實作檢查清單〔實務〕
       
     </span>
   </a>
@@ -5509,7 +5509,7 @@
   <a href="#trace-span" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Trace / Span：最重要的觀測原語
+        Trace 與 span 如何記錄執行過程
       
     </span>
   </a>
@@ -5528,21 +5528,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#failure-modesagent" class="md-nav__link">
+  <a href="#trace-agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        抓 Failure Modes：Agent 特有的壞法
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#observability-evaluation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Observability ≠ Evaluation（但互補）
+        如何從 trace 辨識 Agent 特有的失敗模式
       
     </span>
   </a>
@@ -5553,7 +5542,18 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        落地檢查清單〔實務〕
+        線上觀測與離線評估的分工
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 觀測實作檢查清單〔實務〕
       
     </span>
   </a>
@@ -5685,23 +5685,23 @@
 
 <h1 id="agent-observability-trace-agent-tool-callscostlatencyfailure-modes">Agent Observability：用 Trace 看清 Agent 在做什麼（Tool Calls、Cost、Latency、Failure Modes）<a class="headerlink" href="#agent-observability-trace-agent-tool-callscostlatencyfailure-modes" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自 OpenTelemetry GenAI 規格與主流觀測平台文件（見文末），2026-06-20。本頁講「<strong>agent 上線後怎麼看它在幹嘛</strong>」：為什麼 trace 是核心、要記哪些訊號、怎麼抓 failure mode，以及和離線評估的分工。</p>
-<p><strong>實證標記</strong>：〔規格〕= 出自 OpenTelemetry GenAI semantic conventions；〔平台〕= 出自觀測平台（LangSmith / Langfuse 等）官方文件；〔實務〕= 業界慣例或本人整理。預設 under-claim。</p>
+<p>本文整理自 OpenTelemetry GenAI 規格與主流觀測平台文件（見文末），資料截至 2026-06-20。內容聚焦於 <strong>agent 上線後的觀測方法</strong>，說明 trace 的作用、應記錄的訊號、如何辨識失敗模式，以及線上觀測與離線評估的分工。</p>
+<p><strong>實證標記</strong>：〔規格〕= 出自 OpenTelemetry GenAI semantic conventions；〔平台〕= 出自觀測平台（LangSmith / Langfuse 等）官方文件；〔實務〕= 業界慣例或本人整理。本文採保守表述。</p>
 </blockquote>
 <h2 id="agent-observability">為什麼 Agent 特別需要 Observability<a class="headerlink" href="#agent-observability" title="Permanent link">¶</a></h2>
-<p>一般後端服務出錯，看一條 log 大概知道哪裡爆。Agent 不一樣：它<strong>多步、非決定性、會自己決定下一步</strong>。同樣的輸入可能走出不同路徑；錯誤常常不是「某行炸了」，而是「第 3 步選錯工具、後面全歪」。〔實務〕</p>
-<p>所以 agent 的核心觀測單位不是單條 log，而是<strong>trace（一次完整執行的全貌）</strong>：把這一次 run 裡的每個 LLM 呼叫、工具呼叫、檢索步驟，串成有父子關係的樹。〔平台〕</p>
-<h2 id="trace-span">Trace / Span：最重要的觀測原語<a class="headerlink" href="#trace-span" title="Permanent link">¶</a></h2>
+<p>一般後端服務出錯時，從一筆日誌大致就能判斷問題出在哪裡。Agent <strong>分多個步驟執行任務，並自行決定下一步</strong>。由於執行過程具有非決定性，即使輸入相同，執行路徑也可能不同。錯誤往往會影響後續步驟。例如，agent 在第 3 步選錯工具，後續步驟仍依據該工具的回傳結果執行，導致最終結果出錯。〔實務〕</p>
+<p>因此，觀測 agent 時，單筆日誌往往不足以說明錯誤如何傳遞。核心觀測單位是 <strong>trace</strong>，它將一次執行中的每次 LLM 呼叫、工具呼叫與檢索步驟，依父子關係組成樹狀結構。〔平台〕</p>
+<h2 id="trace-span">Trace 與 span 如何記錄執行過程<a class="headerlink" href="#trace-span" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Trace</strong>：一次 request 從頭到尾的完整流程。</li>
-<li><strong>Span</strong>：trace 裡的一個步驟。agent 的每個工具呼叫、每次 LLM 呼叫、每個檢索步驟，都是一個<strong>子 span</strong>，串起來就是整條推理鏈。〔規格〕</li>
+<li><strong>Trace</strong>：記錄一次請求從開始到結束的完整流程。</li>
+<li><strong>Span</strong>：記錄 trace 中的一個步驟。Agent 每次呼叫工具、呼叫 LLM 或執行檢索，都對應一個<strong>子 span</strong>。這些 span 串起來，就能呈現完整的推理流程。〔規格〕</li>
 </ul>
 <blockquote>
-<p>〔規格〕<strong>OpenTelemetry GenAI Semantic Conventions</strong> 就是為了統一這件事而生：由 CNCF 旗下 GenAI SIG 自 2024 起制定，定義 <code>gen_ai.*</code> 這組標準屬性——模型名稱、token 數、finish reason、工具/agent 呼叫、provider metadata 等。讓不同框架、不同後端對「一個 LLM span 該長怎樣」有共同語言。</p>
-<p>〔規格〕現況（截至 2026 上半年）多數 GenAI conventions 仍是 <strong>experimental</strong>，屬性還會變；但 LangChain、CrewAI、AutoGen 等框架已能原生或透過 instrumentation 套件吐出 OTel-相容 span，Datadog / Honeycomb / New Relic 等後端也已支援。多代理（multi-agent）的 task/action/memory 慣例仍在發展中。</p>
+<p>〔規格〕CNCF 旗下的 GenAI SIG 自 2024 年起制定 <strong>OpenTelemetry GenAI Semantic Conventions</strong>，讓不同框架與後端能以一致的方式描述 LLM span。規格定義了 <code>gen_ai.*</code> 這組標準屬性，涵蓋模型名稱、token 數、finish reason、工具與 agent 呼叫、provider metadata 等。</p>
+<p>〔規格〕截至 2026 上半年，多數 GenAI conventions 仍處於 <strong>experimental</strong> 階段，屬性還會變動。LangChain、CrewAI、AutoGen 等框架已可透過原生功能或 instrumentation 套件輸出與 OTel 相容的 span，Datadog、Honeycomb、New Relic 等後端也已支援。多代理（multi-agent）的 task/action/memory 慣例仍在發展中。</p>
 </blockquote>
 <h2 id="_1">要記哪些訊號<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>把訊號分三組來想，對應三種你會問的問題：〔實務〕</p>
+<p>依照要診斷的問題，可將觀測訊號分成三類。〔實務〕</p>
 <table>
 <thead>
 <tr>
@@ -5714,66 +5714,66 @@
 <tr>
 <td><strong>正確性訊號</strong></td>
 <td>完整 prompt、回應、工具呼叫的參數與結果、檢索到的內容</td>
-<td>「它為什麼做了這個決定？哪一步開始歪？」</td>
+<td>「Agent 為什麼做出這個決定？從哪一步開始偏離預期？」</td>
 </tr>
 <tr>
 <td><strong>成本訊號</strong></td>
-<td>每步 token 數（in/out）、換算金額、各模型/工具的花費拆分</td>
-<td>「錢花在哪？哪條路徑特別貴？」</td>
+<td>每一步的 token 數（in/out）、換算金額、各模型與工具的費用明細</td>
+<td>「成本集中在哪裡？哪條執行路徑的成本特別高？」</td>
 </tr>
 <tr>
 <td><strong>效能訊號</strong></td>
-<td>端到端延遲、每 span 延遲、P50/P99、錯誤率</td>
-<td>「慢在哪？是哪個工具/模型拖的？」</td>
+<td>端到端延遲、每個 span 的延遲、P50/P99、錯誤率</td>
+<td>「哪個步驟最慢？是哪個工具或模型造成延遲？」</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔平台〕主流平台（LangSmith、Langfuse 等）大致都在 trace/span 上記這幾類：token usage、latency（P50/P99）、error rate、cost breakdown、加上人工或自動的 feedback 分數。差別主要在開源自託管 vs 商用、與框架整合深度。</p>
+<p>〔平台〕主流平台（LangSmith、Langfuse 等）大多會在 trace 和 span 中記錄 token 用量、延遲（P50/P99）、錯誤率、成本明細，以及人工或自動評分。平台之間的差異主要在於採用開源自託管或商用方案，以及與框架整合的程度。</p>
 </blockquote>
-<h2 id="failure-modesagent">抓 Failure Modes：Agent 特有的壞法<a class="headerlink" href="#failure-modesagent" title="Permanent link">¶</a></h2>
-<p>Agent 的失敗不只是「報錯」，更多是「<strong>沒報錯但行為壞掉</strong>」。常見幾類：〔實務〕</p>
+<h2 id="trace-agent">如何從 trace 辨識 Agent 特有的失敗模式<a class="headerlink" href="#trace-agent" title="Permanent link">¶</a></h2>
+<p>Agent 執行失敗時，更常見的情況是<strong>行為已偏離預期，卻沒有回報錯誤</strong>。以下列出常見的失敗模式與診斷線索。〔實務〕</p>
 <table>
 <thead>
 <tr>
-<th>Failure mode</th>
-<th>長相</th>
-<th>在 trace 上的線索</th>
+<th>失敗模式</th>
+<th>具體表現</th>
+<th>trace 中的診斷線索</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>工具呼叫錯誤</strong></td>
-<td>工具名稱/參數錯、回傳格式沒處理</td>
-<td>span 有 error、或工具結果是錯誤訊息</td>
+<td>工具名稱或參數有誤，或未處理工具的回傳格式</td>
+<td>span 記錄了 error，或工具回傳錯誤訊息</td>
 </tr>
 <tr>
 <td><strong>無效迴圈</strong></td>
-<td>反覆呼叫同一工具、原地打轉</td>
-<td>trace 變很長、同一 span 重複出現</td>
+<td>反覆呼叫同一工具，任務卻沒有進展</td>
+<td>trace 變得很長，同一個 span 反覆出現</td>
 </tr>
 <tr>
 <td><strong>錯誤累積</strong></td>
-<td>早一步選錯，後面基於錯誤前提繼續</td>
-<td>結果錯但每步單看「沒報錯」</td>
+<td>前面的步驟做錯選擇，後續步驟仍依據錯誤的前提執行</td>
+<td>最終結果有誤，但逐步檢查時，每一步都沒有回報錯誤</td>
 </tr>
 <tr>
-<td><strong>成本/延遲爆炸</strong></td>
-<td>某條路徑 token 或步數異常多</td>
-<td>cost / span 數在分布尾端</td>
+<td><strong>成本或延遲異常升高</strong></td>
+<td>某條執行路徑的 token 用量或步驟數異常高</td>
+<td>成本或 span 數落在分布尾端</td>
 </tr>
 <tr>
 <td><strong>無聲降級</strong></td>
-<td>工具逾時被當空結果、模型幻覺補洞</td>
-<td>工具 span 逾時但流程照走</td>
+<td>系統將工具逾時視為空結果，模型以虛構內容補足缺漏</td>
+<td>工具呼叫的 span 顯示逾時，流程卻繼續執行</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔平台〕進階做法是<strong>對大量 trace 自動分群</strong>，找出反覆出現的行為與失敗樣態，而不是一條一條人工翻。但分群是「找線索」，不是「下結論」——真正歸因仍要打開該類 trace 細看。〔實務〕</p>
+<p>〔平台〕進階做法是<strong>將大量 trace 自動分群</strong>，找出反覆出現的行為與失敗模式，省去逐筆人工檢視的工夫。分群只能提供線索，仍須仔細檢查該群的 trace 才能判斷原因。〔實務〕</p>
 </blockquote>
-<h2 id="observability-evaluation">Observability ≠ Evaluation（但互補）<a class="headerlink" href="#observability-evaluation" title="Permanent link">¶</a></h2>
-<p>兩者常被混談，分清楚才不會用錯工具：〔實務〕</p>
+<h2 id="_2">線上觀測與離線評估的分工<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>觀測與評估常被混為一談。選擇工具前，可以先釐清兩者的使用時機與要回答的問題。〔實務〕</p>
 <table>
 <thead>
 <tr>
@@ -5785,34 +5785,34 @@
 <tbody>
 <tr>
 <td>時機</td>
-<td>線上、事後看真實流量</td>
-<td>多為離線、對固定資料集</td>
+<td>線上觀測，事後檢視實際流量</td>
+<td>多半離線執行，使用固定資料集</td>
 </tr>
 <tr>
 <td>問題</td>
-<td>「實際發生了什麼？哪裡壞？」</td>
-<td>「改動有沒有讓品質變好/變差？」</td>
+<td>「實際發生了什麼？哪裡出了問題？」</td>
+<td>「改動後，品質提升還是下降？」</td>
 </tr>
 <tr>
 <td>產物</td>
-<td>trace、metric、failure 分群</td>
-<td>指標分數、回歸結果</td>
+<td>trace、指標、失敗模式分群結果</td>
+<td>指標分數、回歸測試結果</td>
 </tr>
 <tr>
 <td>關係</td>
-<td>從線上 trace 撈真實難例 →</td>
-<td>→ 餵進 golden dataset 做回歸</td>
+<td>從線上 trace 挑出實際遇到的困難案例 →</td>
+<td>→ 納入 golden dataset，供回歸測試使用</td>
 </tr>
 </tbody>
 </table>
-<p>健康的循環：<strong>線上 observability 發現 failure → 萃取成 golden dataset 案例 → 離線 evaluation 把關回歸 → 上線後再用 observability 驗證</strong>。詳見 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>。〔實務〕</p>
-<h2 id="_2">落地檢查清單〔實務〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p><strong>線上觀測發現失敗案例後，可將案例整理成 golden dataset 的一部分，再透過離線評估檢查品質是否退步。改動上線後，再次觀測並驗證結果。</strong>詳見 <a href="../llm-evaluation-in-practice/">LLM Evaluation 實務</a>。〔實務〕</p>
+<h2 id="agent">Agent 觀測實作檢查清單〔實務〕<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>先有 trace 再談優化</strong>：沒有逐步 trace，agent 等於黑箱，調什麼都是猜。</li>
-<li><strong>盡量吐 OTel <code>gen_ai.*</code> span</strong>：跟著規格走，換後端不用重做 instrumentation。〔規格〕</li>
-<li><strong>三類訊號都記</strong>：正確性 / 成本 / 效能，缺一類就有一種問題看不到。</li>
-<li><strong>設告警</strong>：latency 飆高、error rate、cost 異常要主動通知，別等使用者抱怨。</li>
-<li><strong>把線上難例回灌評估集</strong>：observability 的最大價值之一，是持續供料給回歸測試。</li>
+<li><strong>先記錄 trace，再著手優化</strong>：缺少各步驟的執行紀錄，就只能靠猜測判斷該調整哪裡。</li>
+<li><strong>盡量輸出符合 OTel 規格、含有 <code>gen_ai.*</code> 屬性的 span</strong>：遵循規格，更換後端時就不必重做 instrumentation。〔規格〕</li>
+<li><strong>記錄三類訊號</strong>：正確性、成本與效能訊號各自對應不同的診斷問題，缺少任何一類，就無法從觀測資料中看出相應的問題。</li>
+<li><strong>設定告警</strong>：延遲急遽升高、錯誤率或成本異常時，系統應主動發出通知，無須等到使用者反映。</li>
+<li><strong>將線上遇到的困難案例納入評估集</strong>：觀測的主要價值之一，是持續為回歸測試提供案例。</li>
 </ol>
 <h2 id="_3">延伸閱讀（本站）<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
@@ -5852,7 +5852,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

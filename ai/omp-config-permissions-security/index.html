@@ -1435,19 +1435,19 @@
   <a href="#1-approval-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Approval Mode
+        1. 工具核准模式（Approval Mode）
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Approval Mode">
+    <nav class="md-nav" aria-label="1. 工具核准模式（Approval Mode）">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#bash" class="md-nav__link">
     <span class="md-ellipsis">
       
-        更細設定
+        個別設定 Bash 的核准方式
       
     </span>
   </a>
@@ -1463,7 +1463,7 @@
   <a href="#2-configyml" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 推薦 config.yml
+        2. config.yml 建議設定
       
     </span>
   </a>
@@ -1471,10 +1471,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-agentsmd-omp" class="md-nav__link">
+  <a href="#3-agentsmd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. AGENTS.md：讓 OMP 記住專案規則
+        3. 在 AGENTS.md 中列出專案規則
       
     </span>
   </a>
@@ -1493,10 +1493,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-project-specific-config" class="md-nav__link">
+  <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Project-specific Config
+        5. 依專案設定核准模式
       
     </span>
   </a>
@@ -1526,10 +1526,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-checklist" class="md-nav__link">
+  <a href="#8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. 安全 Checklist
+        8. 遠端操作安全檢查清單
       
     </span>
   </a>
@@ -1537,7 +1537,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考資料
@@ -5550,19 +5550,19 @@
   <a href="#1-approval-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Approval Mode
+        1. 工具核准模式（Approval Mode）
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1. Approval Mode">
+    <nav class="md-nav" aria-label="1. 工具核准模式（Approval Mode）">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#bash" class="md-nav__link">
     <span class="md-ellipsis">
       
-        更細設定
+        個別設定 Bash 的核准方式
       
     </span>
   </a>
@@ -5578,7 +5578,7 @@
   <a href="#2-configyml" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 推薦 config.yml
+        2. config.yml 建議設定
       
     </span>
   </a>
@@ -5586,10 +5586,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-agentsmd-omp" class="md-nav__link">
+  <a href="#3-agentsmd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. AGENTS.md：讓 OMP 記住專案規則
+        3. 在 AGENTS.md 中列出專案規則
       
     </span>
   </a>
@@ -5608,10 +5608,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-project-specific-config" class="md-nav__link">
+  <a href="#5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Project-specific Config
+        5. 依專案設定核准模式
       
     </span>
   </a>
@@ -5641,10 +5641,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-checklist" class="md-nav__link">
+  <a href="#8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8. 安全 Checklist
+        8. 遠端操作安全檢查清單
       
     </span>
   </a>
@@ -5652,7 +5652,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考資料
@@ -5790,7 +5790,7 @@
 
 <h1 id="omp-coding-agent45">OMP 遠端 Coding Agent（4/5）：設定、權限與安全<a class="headerlink" href="#omp-coding-agent45" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>遠端操作時，權限要先收緊再放寬。本篇整理 Approval Mode、推薦設定檔、專案規則，以及 API Key 的保管方式。</p>
+<p>遠端操作時，建議先限制權限，再視需要放寬。本篇整理工具核准模式（Approval Mode）、建議的設定檔內容、專案規則與 API Key 的保管方式。</p>
 <blockquote>
 <p>資料基準：2026-11（已對照 v19.1.0 官方文件，本頁指令都還能用）。執行前請以 <code>omp --help</code>、<code>omp config list</code> 與 <code>omp models</code> 核對目前版本支援的選項。</p>
 </blockquote>
@@ -5806,17 +5806,17 @@
 <li><a href="../omp-cheat-sheet-web/">指令速查表（網頁）</a></li>
 </ol>
 </details>
-<h2 id="1-approval-mode">1. Approval Mode<a class="headerlink" href="#1-approval-mode" title="Permanent link">¶</a></h2>
+<h2 id="1-approval-mode">1. 工具核准模式（Approval Mode）<a class="headerlink" href="#1-approval-mode" title="Permanent link">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">安全設定</p>
-<p>遠端使用尤其重要。請先確認工具核准模式，再開放遠端控制。</p>
+<p>開放遠端控制前，請先檢查工具核准模式，確認哪些操作需要你核准。</p>
 </div>
-<p>常見模式：</p>
+<p>OMP 常見的工具核准模式如下。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>always-ask
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>write
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>yolo
 </span></code></pre></div>
-<p>概念：</p>
+<p>下表概述各種模式下的核准方式。「自動」表示 OMP 可直接執行該操作，「先詢問」表示執行前會請你確認。</p>
 <table>
 <thead>
 <tr>
@@ -5830,14 +5830,14 @@
 <tr>
 <td><code>always-ask</code></td>
 <td style="text-align: right;">自動</td>
-<td style="text-align: right;">問</td>
-<td style="text-align: right;">問</td>
+<td style="text-align: right;">先詢問</td>
+<td style="text-align: right;">先詢問</td>
 </tr>
 <tr>
 <td><code>write</code></td>
 <td style="text-align: right;">自動</td>
 <td style="text-align: right;">自動</td>
-<td style="text-align: right;">問</td>
+<td style="text-align: right;">先詢問</td>
 </tr>
 <tr>
 <td><code>yolo</code></td>
@@ -5847,17 +5847,16 @@
 </tr>
 </tbody>
 </table>
-<p>遠端操作推薦先使用：</p>
+<p>遠端操作時，建議先用以下指令設定核准模式，之後再視需要調整。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>omp<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>tools.approvalMode<span class="w"> </span>write
 </span></code></pre></div>
-<p>再視需要調整。</p>
-<h3 id="_2">更細設定<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<h3 id="bash">個別設定 Bash 的核准方式<a class="headerlink" href="#bash" title="Permanent link">¶</a></h3>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">tools</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">approvalMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">approval</span><span class="p">:</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">bash</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prompt</span>
 </span></code></pre></div>
-<p>這樣：</p>
+<p>採用這組設定時，OMP 可以自動讀寫檔案，執行 Shell 指令前則會先請你確認。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>讀檔
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>→ 自動
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -5868,7 +5867,7 @@
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>→ 要你確認
 </span></code></pre></div>
 <hr>
-<h2 id="2-configyml">2. 推薦 config.yml<a class="headerlink" href="#2-configyml" title="Permanent link">¶</a></h2>
+<h2 id="2-configyml">2. config.yml 建議設定<a class="headerlink" href="#2-configyml" title="Permanent link">¶</a></h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">modelRoles</span><span class="p">:</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">YOUR_MAIN_MODEL</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">smol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">YOUR_FAST_CHEAP_MODEL</span>
@@ -5890,19 +5889,18 @@
 </span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">  </span><span class="nt">relayUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wss://my.omp.sh</span>
 </span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">  </span><span class="nt">displayName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Shane-Laptop</span>
 </span></code></pre></div>
-<p>位置：</p>
+<p>設定檔位於以下路徑。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>~/.omp/agent/config.yml
 </span></code></pre></div>
-<p>模型名稱請先：</p>
+<p>填寫各角色的模型名稱前，請先用以下指令查看可用的模型。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>omp<span class="w"> </span>models
 </span></code></pre></div>
-<p>再填入。</p>
 <hr>
-<h2 id="3-agentsmd-omp">3. AGENTS.md：讓 OMP 記住專案規則<a class="headerlink" href="#3-agentsmd-omp" title="Permanent link">¶</a></h2>
-<p>Repository：</p>
+<h2 id="3-agentsmd">3. 在 AGENTS.md 中列出專案規則<a class="headerlink" href="#3-agentsmd" title="Permanent link">¶</a></h2>
+<p>在專案的程式碼儲存庫中，用以下檔案記錄 OMP 應遵守的規則。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>AGENTS.md
 </span></code></pre></div>
-<p>範例：</p>
+<p>例如，可以列出專案使用的開發工具、測試要求，以及哪些操作需要事先確認。</p>
 <div class="language-markdown highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gh"># Project Instructions</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">-</span><span class="w"> </span>Python 使用 uv
@@ -5913,7 +5911,7 @@
 </span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">-</span><span class="w"> </span>TypeScript 使用 strict mode
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">-</span><span class="w"> </span>Commit message 使用 Conventional Commits
 </span></code></pre></div>
-<p>這樣就不需要每次重新提醒。</p>
+<p>這樣就不必每次都提醒 OMP 遵守這些規則。</p>
 <hr>
 <h2 id="4-agentsmd">4. 推薦的 AGENTS.md<a class="headerlink" href="#4-agentsmd" title="Permanent link">¶</a></h2>
 <div class="language-markdown highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gh"># Project Agent Rules</span>
@@ -5950,27 +5948,27 @@
 </span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="k">-</span><span class="w"> </span>Never expose API keys or tokens.
 </span></code></pre></div>
 <hr>
-<h2 id="5-project-specific-config">5. Project-specific Config<a class="headerlink" href="#5-project-specific-config" title="Permanent link">¶</a></h2>
-<p>例如工作專案：</p>
+<h2 id="5">5. 依專案設定核准模式<a class="headerlink" href="#5" title="Permanent link">¶</a></h2>
+<p>以工作專案為例，專案設定檔的路徑如下。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>~/Projects/work/.omp/config.yml
 </span></code></pre></div>
-<p>可以比較保守：</p>
+<p>可以採用較嚴格的核准模式，讓 OMP 在寫檔或執行 Shell 指令前先詢問你。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">tools</span><span class="p">:</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">approvalMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always-ask</span>
 </span></code></pre></div>
-<p>私人專案：</p>
+<p>私人專案則可以使用自己的設定檔。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>~/Projects/personal/.omp/config.yml
 </span></code></pre></div>
-<p>可以：</p>
+<p>例如，可以讓 OMP 自動寫檔，但執行 Shell 指令前仍須先詢問你。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">tools</span><span class="p">:</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">approvalMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">write</span>
 </span></code></pre></div>
 <hr>
 <h2 id="6-openai-compatible-provider">6. 自訂 OpenAI-compatible Provider<a class="headerlink" href="#6-openai-compatible-provider" title="Permanent link">¶</a></h2>
-<p>檔案：</p>
+<p>在以下檔案中設定自訂 Provider。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>~/.omp/agent/models.yml
 </span></code></pre></div>
-<p>範例：</p>
+<p>以下是自訂 Provider 的設定範例。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nt">providers</span><span class="p">:</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">my-provider</span><span class="p">:</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">baseUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://api.example.com/v1</span>
@@ -5982,52 +5980,51 @@
 </span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="nt">contextWindow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128000</span>
 </span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">        </span><span class="nt">maxTokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8192</span>
 </span></code></pre></div>
-<p>API Key 不要直接硬編碼。</p>
-<p>例如：</p>
+<p>請勿將 API Key 的值直接寫入設定檔。</p>
+<p>例如，可以先將 API Key 存入環境變數。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">MY_API_KEY</span><span class="o">=</span><span class="s2">"..."</span>
 </span></code></pre></div>
-<p>然後：</p>
+<p>接著查詢該 Provider 的模型清單。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>omp<span class="w"> </span>models<span class="w"> </span>my-provider
 </span></code></pre></div>
 <hr>
 <h2 id="7-api-key">7. API Key 安全<a class="headerlink" href="#7-api-key" title="Permanent link">¶</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">API Key 安全</p>
-<p>API Key 請透過環境變數或 Provider 登入管理，不要提交至 Git。</p>
+<p>請透過環境變數或 Provider 的登入機制管理 API Key，切勿將 API Key 提交至 Git。</p>
 </div>
-<p>不要：</p>
+<p>請勿像下例一樣將 API Key 的值寫入設定檔，再將檔案提交至 Git。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">apiKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sk-xxxxxxxx</span>
 </span></code></pre></div>
-<p>然後 commit 進 Git。</p>
-<p>推薦：</p>
+<p>建議在設定檔中填入環境變數名稱。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">apiKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OPENAI_API_KEY</span>
 </span></code></pre></div>
-<p>再設定：</p>
+<p>接著設定該環境變數。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"..."</span>
 </span></code></pre></div>
-<p>或者使用：</p>
+<p>也可以使用以下指令登入 Provider。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>omp<span class="w"> </span>login
 </span></code></pre></div>
 <hr>
-<h2 id="8-checklist">8. 安全 Checklist<a class="headerlink" href="#8-checklist" title="Permanent link">¶</a></h2>
-<p>在正式長期使用前確認：</p>
+<h2 id="8">8. 遠端操作安全檢查清單<a class="headerlink" href="#8" title="Permanent link">¶</a></h2>
+<p>開始長期使用前，請逐項確認。</p>
 <ul>
-<li>[ ] Full-control URL 沒有放到公開位置</li>
-<li>[ ] API Key 沒有 Commit</li>
+<li>[ ] 未將 Full-control URL 放在公開位置</li>
+<li>[ ] 未將 API Key 提交至 Git</li>
 <li>[ ] <code>.env</code> 已加入 <code>.gitignore</code></li>
-<li>[ ] <code>approvalMode</code> 不是在不了解風險時直接使用完全自動模式</li>
-<li>[ ] <code>bash</code> 高風險命令需要確認</li>
-<li>[ ] Production DB 有額外保護</li>
-<li>[ ] 不允許 Agent 自動 Push <code>main</code></li>
-<li>[ ] 不允許 Agent 自動 Deploy Production</li>
-<li>[ ] 其他電腦與網路的使用符合當地 IT Policy</li>
-<li>[ ] Host 筆電啟用磁碟加密</li>
-<li>[ ] Host 系統有登入密碼</li>
+<li>[ ] 若將 <code>approvalMode</code> 設為完全自動模式，已事先了解相關風險</li>
+<li>[ ] 執行高風險的 <code>bash</code> 指令前須先確認</li>
+<li>[ ] 正式環境的資料庫有額外保護措施</li>
+<li>[ ] 不允許 Agent 自動將變更推送至 <code>main</code></li>
+<li>[ ] 不允許 Agent 自動部署至正式環境</li>
+<li>[ ] 使用其他電腦與網路時，符合當地的 IT 政策</li>
+<li>[ ] Host 筆電已啟用磁碟加密</li>
+<li>[ ] Host 系統已設定登入密碼</li>
 <li>[ ] 不共用 Full-control Collab URL</li>
 </ul>
 <hr>
 <p>上一篇：<a href="../omp-collab-remote-control/">Collab 遠端控制</a>　·　下一篇：<a href="../omp-mobile-notifications-workflow/">手機通知與日常流程</a></p>
-<h2 id="_3">參考資料<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="_2">參考資料<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ul>
 <li>Settings：<a href="https://github.com/can1357/oh-my-pi/blob/main/docs/settings.md">https://github.com/can1357/oh-my-pi/blob/main/docs/settings.md</a></li>
 <li>Configuration Usage：<a href="https://github.com/can1357/oh-my-pi/blob/main/docs/config-usage.md">https://github.com/can1357/oh-my-pi/blob/main/docs/config-usage.md</a></li>
@@ -6055,7 +6052,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

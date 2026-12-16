@@ -1948,7 +1948,7 @@
   <a href="#server-primitives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Server 能暴露什麼（三種 primitives）
+        Server 提供的三種 primitives
       
     </span>
   </a>
@@ -1956,10 +1956,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#local-vs-remote-transport" class="md-nav__link">
+  <a href="#local-vs-remote" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local vs Remote：核心是 Transport
+        Local vs Remote 的傳輸方式與部署差異
       
     </span>
   </a>
@@ -1993,7 +1993,7 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 工具輸出 = 不可信輸入
+        2. 將工具輸出視為不可信的輸入
       
     </span>
   </a>
@@ -2062,10 +2062,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mcp-token-api-keyanthropic" class="md-nav__link">
+  <a href="#mcp-token-api-key-anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一個常見大坑：MCP token ≠ 服務的 API key〔Anthropic〕
+        MCP token 與服務原生 API key 的差異〔Anthropic〕
       
     </span>
   </a>
@@ -5620,7 +5620,7 @@
   <a href="#server-primitives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Server 能暴露什麼（三種 primitives）
+        Server 提供的三種 primitives
       
     </span>
   </a>
@@ -5628,10 +5628,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#local-vs-remote-transport" class="md-nav__link">
+  <a href="#local-vs-remote" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Local vs Remote：核心是 Transport
+        Local vs Remote 的傳輸方式與部署差異
       
     </span>
   </a>
@@ -5665,7 +5665,7 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 工具輸出 = 不可信輸入
+        2. 將工具輸出視為不可信的輸入
       
     </span>
   </a>
@@ -5734,10 +5734,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#mcp-token-api-keyanthropic" class="md-nav__link">
+  <a href="#mcp-token-api-key-anthropic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一個常見大坑：MCP token ≠ 服務的 API key〔Anthropic〕
+        MCP token 與服務原生 API key 的差異〔Anthropic〕
       
     </span>
   </a>
@@ -5878,12 +5878,12 @@
 
 <h1 id="mcp-server-local-vs-remoteauth-security-boundary">MCP 生態系指南：Server 類型、Local vs Remote、Auth 與 Security Boundary<a class="headerlink" href="#mcp-server-local-vs-remoteauth-security-boundary" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自 MCP 官方規格與 Anthropic 文件（見文末），2026-06-20。本頁是「<strong>概念地圖</strong>」，幫你在接 MCP 時判斷：要接什麼類型的 server、放本地還是遠端、怎麼授權、信任邊界在哪。實作細節以官方規格為準。</p>
-<p><strong>資料基準 2026-11</strong>：已對照 MCP 規格 <strong>2026-07-28 版</strong>（目前最新）。這一版把協定改成無狀態，影響「Local vs Remote」和「Auth」兩節，改動處標了「2026-07-28」。</p>
-<p><strong>實證標記</strong>：〔規格〕= 出自 MCP 官方 spec；〔Anthropic〕= 出自 Anthropic 官方文件；〔實務〕= 業界慣例/本人整理，未必是規範。預設 under-claim，拿不準的地方會明講。</p>
+<p>本文整理自 MCP 官方規格與 Anthropic 文件（見文末），2026-06-20。整合 MCP 時，這份<strong>概念地圖</strong>可協助你選擇 server 類型、部署位置（本機或遠端）與授權方式，並釐清信任邊界。實作細節以官方規格為準。</p>
+<p><strong>資料基準 2026-11</strong>，已對照當時最新的 MCP 規格 <strong>2026-07-28 版</strong>。這一版將協定改為無狀態，影響「Local vs Remote」和「Auth」兩節，相關變更已標示「2026-07-28」。</p>
+<p>本文使用三種<strong>實證標記</strong>。其中，〔規格〕代表 MCP 官方規格，〔Anthropic〕代表 Anthropic 官方文件，〔實務〕代表業界慣例或我整理的做法，未必是規範。我會保守解讀資料，並明確指出不確定之處。</p>
 </blockquote>
 <h2 id="_1">一句話定義<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p><strong>MCP（Model Context Protocol）是一個開放協定，讓 LLM 應用以統一介面連到外部工具與資料源。</strong> 它用 JSON-RPC 2.0 做 client–server 通訊，把「模型要用的能力」標準化，避免每個整合都自己造輪子。〔規格〕</p>
+<p><strong>MCP（Model Context Protocol）是開放協定，讓 LLM 應用程式透過統一介面連接外部工具與資料來源。</strong> Client 與 server 透過 JSON-RPC 2.0 通訊。MCP 將模型使用外部功能的方式標準化，開發者無須為每項整合重新設計介面。〔規格〕</p>
 <h2 id="_2">三方角色<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -5896,17 +5896,17 @@
 <tbody>
 <tr>
 <td><strong>Host</strong></td>
-<td>跑 LLM、決定要連哪些 server 的應用</td>
+<td>執行 LLM 並決定要連接哪些 server 的應用程式</td>
 <td>Claude Desktop、Claude Code、IDE 外掛</td>
 </tr>
 <tr>
 <td><strong>Client</strong></td>
-<td>Host 內部，與單一 server 維持 1:1 連線的元件</td>
-<td>Host 為每個 server 開一個 client</td>
+<td>Host 內部與單一 server 維持 1:1 連線的元件</td>
+<td>Host 為每個 server 建立一個 client</td>
 </tr>
 <tr>
 <td><strong>Server</strong></td>
-<td>暴露能力（工具/資料/提示）給 client 的程式</td>
+<td>提供工具、資料或提示給 client 的程式</td>
 <td>GitHub server、檔案系統 server、資料庫 server</td>
 </tr>
 </tbody>
@@ -5914,10 +5914,10 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/mcp/01-host-client-server.png" data-desc-position="bottom"><img alt="MCP Host 內含 Clients，各自連接單一 Server 與信任邊界" src="../../assets/diagrams/mcp/01-host-client-server.png"></a>
 <em>圖：Host 內每個 Client 與單一 Server 維持 1:1 連線；跨越 Host 對 Server 的信任邊界時，工具輸出須視為不可信輸入。</em></p>
 <blockquote>
-<p>一個 Host 可同時連多個 Server；這個「單一 client、多個 server」的部署型態，是後面 auth 安全考量的關鍵。〔規格〕</p>
+<p>一個 Host 可同時連接多個 Server。評估授權風險時，需特別考量這種「單一 client、多個 server」的部署方式。〔規格〕</p>
 </blockquote>
-<h2 id="server-primitives">Server 能暴露什麼（三種 primitives）<a class="headerlink" href="#server-primitives" title="Permanent link">¶</a></h2>
-<p>MCP server 對外提供的能力分三類，理解這個分類比理解「server 種類」更實用：〔規格〕</p>
+<h2 id="server-primitives">Server 提供的三種 primitives<a class="headerlink" href="#server-primitives" title="Permanent link">¶</a></h2>
+<p>了解 MCP server 能提供哪些功能時，從以下三種 primitives 著手，比按 server 類型分類更實用。〔規格〕</p>
 <table>
 <thead>
 <tr>
@@ -5930,14 +5930,14 @@
 <tbody>
 <tr>
 <td><strong>Tools</strong></td>
-<td>可被模型呼叫、會產生副作用的函式（查 API、寫檔、下單）</td>
+<td>模型可呼叫且會產生副作用的函式（查詢 API、寫入檔案、下單）</td>
 <td>模型決定何時呼叫</td>
 <td>函式呼叫</td>
 </tr>
 <tr>
 <td><strong>Resources</strong></td>
-<td>唯讀的結構化資料/檔案內容，供模型讀取</td>
-<td>應用/模型挑選載入</td>
+<td>供模型讀取的唯讀結構化資料或檔案內容</td>
+<td>由應用程式或模型選擇要載入的內容</td>
 <td>GET 資源</td>
 </tr>
 <tr>
@@ -5948,9 +5948,9 @@
 </tr>
 </tbody>
 </table>
-<p>實務上多數人講「MCP server」時指的是 <strong>Tools</strong> 型；但 Resources / Prompts 在「給模型餵 context」上同樣重要。〔實務〕</p>
-<h2 id="local-vs-remote-transport">Local vs Remote：核心是 Transport<a class="headerlink" href="#local-vs-remote-transport" title="Permanent link">¶</a></h2>
-<p>MCP 規格定義兩種標準傳輸方式，<strong>這就是「本地 server」與「遠端 server」的技術分界</strong>：〔規格〕</p>
+<p>實務上，多數人提到「MCP server」時，指的是提供 <strong>Tools</strong> 的 server。若要為模型提供 context，Resources 和 Prompts 也同樣重要。〔實務〕</p>
+<h2 id="local-vs-remote">Local vs Remote 的傳輸方式與部署差異<a class="headerlink" href="#local-vs-remote" title="Permanent link">¶</a></h2>
+<p>MCP 規格定義了兩種標準傳輸方式。<strong>本機與遠端 server 的技術差異在於傳輸方式</strong>。〔規格〕</p>
 <table>
 <thead>
 <tr>
@@ -5962,58 +5962,58 @@
 <tbody>
 <tr>
 <td>傳輸</td>
-<td>Host 把 server 當<strong>子行程</strong>啟動，用 stdin/stdout 收發 JSON-RPC（換行分隔）</td>
-<td>server 是<strong>獨立行程</strong>，用 HTTP POST 收發；2026-07-28 起沒有 session、也沒有 GET 端點，要收變更通知改用 <code>subscriptions/listen</code></td>
+<td>Host 將 server 當作<strong>子行程</strong>啟動，透過 stdin/stdout 收發 JSON-RPC 訊息（以換行分隔）</td>
+<td>server 是<strong>獨立行程</strong>，透過 HTTP POST 收發訊息。自 2026-07-28 起，協定取消了 session 和 GET 端點，接收變更通知需改用 <code>subscriptions/listen</code></td>
 </tr>
 <tr>
 <td>部署</td>
-<td>跟 Host 同一台機器</td>
-<td>可在任意主機，多 client 連同一 server</td>
+<td>與 Host 位於同一台機器</td>
+<td>可部署在任意主機，多個 client 可連接同一個 server</td>
 </tr>
 <tr>
 <td>認證</td>
-<td>通常靠本機行程權限，無網路 auth</td>
+<td>通常依賴本機行程權限，不涉及網路授權</td>
 <td>需要正式的網路授權（見下節 OAuth）</td>
 </tr>
 <tr>
 <td>適合</td>
-<td>存取本機檔案、跑本地工具、低延遲、私密資料不出機器</td>
+<td>存取本機檔案、執行本機工具、要求低延遲或私密資料須留在本機的情境</td>
 <td>SaaS 整合、團隊共用、集中維運</td>
 </tr>
 <tr>
 <td>風險面</td>
-<td>子行程能做的事 = Host 帳號能做的事</td>
+<td>子行程的權限與 Host 帳號相同</td>
 <td>網路曝險、token 外洩、跨 server mix-up</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>規格是 <strong>transport-agnostic</strong> 的：除 stdio 與 Streamable HTTP 外，client/server 也可自訂傳輸，只要支援雙向訊息交換即可。〔規格〕</p>
-<p><strong>2026-07-28 版的無狀態改動</strong>〔規格〕：</p>
+<p>MCP 規格不限定傳輸方式（<strong>transport-agnostic</strong>）。除了 stdio 與 Streamable HTTP，client 和 server 也可自訂傳輸方式，只要支援雙向訊息交換即可。〔規格〕</p>
+<p><strong>2026-07-28 版改用無狀態協定後的變更</strong>〔規格〕</p>
 <ul>
-<li>拿掉 <code>initialize</code> 握手和 <code>Mcp-Session-Id</code>。每個請求自己在 <code>_meta</code> 帶協定版本和 client 能力。</li>
-<li>server 必須實作 <code>server/discover</code>，讓 client 事先查它支援哪些版本和能力。</li>
-<li>server 需要跨呼叫記住東西時，自己發一個 handle，當一般工具參數傳回來。</li>
-<li>回應串流斷掉不能續傳，client 要用新的 request ID 重送。</li>
-<li>舊的 HTTP+SSE 傳輸（2025-03-26 起就不建議）正式列為 Deprecated；Roots、Sampling、Logging 三個功能也列為 Deprecated。</li>
+<li>取消 <code>initialize</code> 握手和 <code>Mcp-Session-Id</code>。每個請求都在 <code>_meta</code> 中附上協定版本與 client 支援的功能。</li>
+<li>server 必須實作 <code>server/discover</code>，讓 client 能事先查詢 server 支援的版本與功能。</li>
+<li>若 server 需要在多次呼叫之間保留狀態，就由 server 發出 handle，供 client 在後續呼叫時當作一般工具參數傳回。</li>
+<li>回應串流中斷後無法續傳，client 必須使用新的 request ID 重新送出請求。</li>
+<li>舊版 HTTP+SSE 傳輸方式自 2025-03-26 起便不建議使用，這次正式列為 Deprecated。Roots、Sampling、Logging 三項功能也列為 Deprecated。</li>
 </ul>
-<p>〔實務〕無狀態讓遠端 server 比較好水平擴充，負載平衡器不用再把同一個 session 黏在同一台機器。</p>
-<p>〔實務〕選型口訣：<strong>資料/工具只在本機、且只有你自己用 → local stdio；要跨人、跨機、跨團隊共用 → remote HTTP。</strong> 別為了「看起來專業」把單機工具硬包成遠端服務，徒增 auth 與維運成本。</p>
+<p>〔實務〕無狀態協定讓遠端 server 更容易水平擴充，因為負載平衡器無須再將同一個 session 的請求導向同一台機器。</p>
+<p>〔實務〕<strong>資料或工具只在本機，且僅供自己使用時，建議選擇 local stdio。若要讓多人、多台機器或多個團隊共用，建議選擇 remote HTTP。</strong> 將單機工具部署為遠端服務會增加授權與維運成本，應先確認是否有此需求。</p>
 </blockquote>
 <h2 id="security-boundary">Security Boundary（信任邊界）<a class="headerlink" href="#security-boundary" title="Permanent link">¶</a></h2>
-<p>這是接 MCP 最容易出事、也最值得先想清楚的部分。</p>
+<p>整合 MCP 前，應先釐清哪些 server 可以信任、如何處理工具輸出，以及如何保護憑證。</p>
 <h3 id="1-host-server">1. Host 對 Server 的信任<a class="headerlink" href="#1-host-server" title="Permanent link">¶</a></h3>
-<p>連一個 MCP server，等於把「該 server 宣稱的工具」放進模型可呼叫的範圍。<strong>惡意或被攻陷的 server 可以</strong>：回傳帶有 prompt injection 的工具輸出、宣告誤導性的工具描述、誘導模型做出未授權動作。〔實務〕</p>
-<p>→ 對策：只連可信來源的 server；把高風險工具（寫入、刪除、外送、轉帳）設成<strong>需人工確認</strong>再執行。〔Anthropic〕</p>
-<h3 id="2">2. 工具輸出 = 不可信輸入<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
-<p>工具/Resource 回傳的內容會進入模型 context，<strong>可被當成 prompt injection 載體</strong>。把模型看到的所有外部文字都當「使用者可能偽造的輸入」處理，不要讓工具輸出直接觸發特權動作。〔實務〕</p>
+<p>連接 MCP server 後，模型可呼叫該 server 宣告的工具。<strong>惡意或遭入侵的 server</strong> 可以在工具輸出中夾帶 prompt injection、提供誤導性的工具描述，或誘導模型執行未經授權的操作。〔實務〕</p>
+<p>→ 只連接來源可信的 server，並將高風險工具（寫入、刪除、對外傳送資料、轉帳）設為<strong>需經人工確認</strong>才能執行。〔Anthropic〕</p>
+<h3 id="2">2. 將工具輸出視為不可信的輸入<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<p>工具或 Resource 回傳的內容會進入模型的 context，<strong>可能夾帶 prompt injection</strong>。應將模型讀取的所有外部文字視為「使用者可能偽造的輸入」，避免讓工具輸出直接觸發需要特權的操作。〔實務〕</p>
 <h3 id="3">3. 憑證不該進入執行沙箱<a class="headerlink" href="#3" title="Permanent link">¶</a></h3>
-<p>在受管代理（如 Anthropic Managed Agents / vault 模式）的設計裡，<strong>MCP 憑證不放進 sandbox</strong>：沙箱內的程式（含模型寫的程式）看到的是占位符，真正的 secret 由平台側 proxy 在請求<strong>離開沙箱後（at egress）</strong>才注入。這讓 prompt injection 也偷不到金鑰。〔Anthropic〕</p>
-<p>→ 自建時的對應原則：<strong>別把 API key 寫進 system prompt 或對話訊息</strong>——那會被永久存進 session 歷史、被 <code>events.list</code> 讀到、被 compaction 摘要帶走。〔Anthropic〕</p>
+<p>受管代理（如 Anthropic Managed Agents / vault 模式）將 <strong>MCP 憑證保留在沙箱外</strong>。沙箱內的程式（包括模型撰寫的程式）只能看到占位符。平台端的 proxy 要等請求<strong>離開沙箱後（at egress）</strong>才會注入真正的 secret，因此即使發生 prompt injection，也無法竊取金鑰。〔Anthropic〕</p>
+<p>→ 自建系統時，<strong>不要將 API key 寫入 system prompt 或對話訊息</strong>。這會讓金鑰永久留在 session 歷史紀錄中，能透過 <code>events.list</code> 讀取，也會被納入 compaction 摘要。〔Anthropic〕</p>
 <h3 id="4-server-mix-up">4. 跨 server mix-up<a class="headerlink" href="#4-server-mix-up" title="Permanent link">¶</a></h3>
-<p>MCP 是「單一 client、多 server」型態，比一般 OAuth 場景更易遭 mix-up 攻擊。規格因此建議授權伺服器依 <strong>RFC 9207</strong> 在授權回應帶 <code>iss</code> 參數；回應裡有 <code>iss</code> 時，client 必須先核對它跟記下的 issuer 一樣，才能兌換授權碼。〔規格〕</p>
+<p>MCP 採用「單一 client、多 server」的架構，比一般 OAuth 情境更容易遭受 mix-up 攻擊。因此，規格建議授權伺服器依 <strong>RFC 9207</strong> 在授權回應中附上 <code>iss</code> 參數。若回應包含 <code>iss</code>，client 必須先確認其值與先前記錄的 issuer 一致，才能兌換授權碼。〔規格〕</p>
 <h2 id="auth">Auth（授權）<a class="headerlink" href="#auth" title="Permanent link">¶</a></h2>
-<p>MCP 不綁單一身分系統，而是<strong>遵循 OAuth 2.1 的慣例</strong>。〔規格〕</p>
+<p>MCP <strong>遵循 OAuth 2.1 的慣例</strong>，不限定使用單一身分系統。〔規格〕</p>
 <h3 id="_3">兩種授權粒度<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
 <table>
 <thead>
@@ -6026,13 +6026,13 @@
 <tbody>
 <tr>
 <td><strong>Per-server</strong></td>
-<td>整台 server 連線時就要 auth，每個請求都要帶有效 token</td>
-<td>所有工具都敏感時，較簡單</td>
+<td>連接 server 時即須取得授權，每個請求都須附上有效的 token</td>
+<td>所有工具都屬於敏感工具時，設定較簡單</td>
 </tr>
 <tr>
 <td><strong>Per-tool</strong></td>
-<td>只有特定工具需要 auth；公開工具免 token，呼叫受保護工具時才觸發 OAuth flow</td>
-<td>同一 server 想混合公開與受保護工具</td>
+<td>只有特定工具需要授權。公開工具不需要 token，呼叫受保護的工具時才觸發 OAuth 流程</td>
+<td>同一個 server 同時提供公開與受保護的工具</td>
 </tr>
 </tbody>
 </table>
@@ -6040,19 +6040,19 @@
 <ul>
 <li>授權回應有 <code>iss</code> 時，Client 必須依 <strong>RFC 9207</strong> 核對（緩解 mix-up）。</li>
 <li>Access token 應作為 <strong>JWT</strong> 對 IdP 的 <strong>JWKS</strong> 端點驗證。</li>
-<li>Client 憑證綁定發它的授權伺服器：要用 issuer 當 key 存，不能拿去別的授權伺服器用；授權伺服器換了就要重新註冊（2026-07-28）。</li>
-<li>Client 註冊方式改變：<strong>Dynamic Client Registration（RFC 7591）列為 Deprecated</strong>，改推 Client ID Metadata Documents；舊方式為了相容還能用（2026-07-28）。</li>
-<li>近期規格用多個 SEP 把授權對齊 OAuth 2.0 / OpenID Connect 的實務部署方式（含 client registration 演進、企業託管授權）。</li>
+<li>Client 憑證與核發憑證的授權伺服器綁定。儲存時須以 issuer 為索引鍵，憑證不得用於其他授權伺服器。更換授權伺服器時，須重新註冊（2026-07-28）。</li>
+<li>Client 註冊方式已有調整。<strong>Dynamic Client Registration（RFC 7591）列為 Deprecated</strong>，目前建議使用 Client ID Metadata Documents。為維持相容性，仍可使用舊方式（2026-07-28）。</li>
+<li>近期規格透過多項 SEP，讓授權機制符合 OAuth 2.0 / OpenID Connect 的實際部署方式，涵蓋 client 註冊方式的演進與企業託管授權。</li>
 </ul>
-<h3 id="mcp-token-api-keyanthropic">一個常見大坑：MCP token ≠ 服務的 API key〔Anthropic〕<a class="headerlink" href="#mcp-token-api-keyanthropic" title="Permanent link">¶</a></h3>
-<p>託管型 MCP server（如 <code>mcp.notion.com</code>、<code>mcp.linear.app</code>）通常要的是 <strong>OAuth bearer token</strong>，<strong>不是</strong>該服務的原生 API key。例：Notion 的 <code>ntn_</code> integration token 能打 Notion REST API，但<strong>不能</strong>當 Notion MCP server 的憑證——兩者是不同的 auth 系統。接託管 MCP 卡 401 時，先確認你給的是不是對的那種 token。</p>
+<h3 id="mcp-token-api-key-anthropic">MCP token 與服務原生 API key 的差異〔Anthropic〕<a class="headerlink" href="#mcp-token-api-key-anthropic" title="Permanent link">¶</a></h3>
+<p>託管型 MCP server（如 <code>mcp.notion.com</code>、<code>mcp.linear.app</code>）通常要求使用 <strong>OAuth bearer token</strong>，而非該服務的原生 API key。以 Notion 為例，Notion REST API 和 Notion MCP server 使用不同的授權系統。<code>ntn_</code> integration token 可用來呼叫 Notion REST API，但<strong>不能</strong>作為 Notion MCP server 的憑證。連接託管型 MCP server 時若收到 401 回應，請先確認提供的 token 類型是否正確。</p>
 <h2 id="mcp">接 MCP 前的檢查清單〔實務〕<a class="headerlink" href="#mcp" title="Permanent link">¶</a></h2>
 <ol>
 <li>我要的是 Tool、Resource 還是 Prompt？（決定怎麼用）</li>
-<li>資料/工具該放 local（stdio）還是 remote（HTTP）？（決定 transport 與 auth 成本）</li>
+<li>資料或工具適合放在本機（stdio）還是遠端（HTTP）？（影響傳輸方式與授權成本）</li>
 <li>這個 server 來源可信嗎？高風險工具有沒有設人工確認？</li>
-<li>憑證怎麼保管？有沒有不小心寫進 prompt / 對話？</li>
-<li>託管 MCP 要的是 OAuth token 還是 API key？拿對了嗎？</li>
+<li>憑證如何保管？是否誤寫進 prompt 或對話訊息？</li>
+<li>託管型 MCP server 需要 OAuth token 還是 API key？提供的憑證類型是否正確？</li>
 </ol>
 <h2 id="_5">延伸閱讀（本站）<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <ul>
@@ -6091,7 +6091,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

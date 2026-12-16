@@ -2414,10 +2414,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#agent-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        解決什麼痛點
+        Agent 的輸出與輸入如何消耗 token
       
     </span>
   </a>
@@ -2436,7 +2436,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         「少說」的規則
@@ -2450,7 +2450,7 @@
   <a href="#65" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼舊的「65%」不能用了
+        為什麼「省 65%」不再適用
       
     </span>
   </a>
@@ -2458,7 +2458,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         指令
@@ -2469,7 +2469,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -2480,10 +2480,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        什麼時候用 / 不要用
+        適用與不適用的情境
       
     </span>
   </a>
@@ -2491,7 +2491,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         和本庫其他工具的關係
@@ -2502,7 +2502,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5528,10 +5528,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#agent-token" class="md-nav__link">
     <span class="md-ellipsis">
       
-        解決什麼痛點
+        Agent 的輸出與輸入如何消耗 token
       
     </span>
   </a>
@@ -5550,7 +5550,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         「少說」的規則
@@ -5564,7 +5564,7 @@
   <a href="#65" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼舊的「65%」不能用了
+        為什麼「省 65%」不再適用
       
     </span>
   </a>
@@ -5572,7 +5572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         指令
@@ -5583,7 +5583,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -5594,10 +5594,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        什麼時候用 / 不要用
+        適用與不適用的情境
       
     </span>
   </a>
@@ -5605,7 +5605,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         和本庫其他工具的關係
@@ -5616,7 +5616,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5730,70 +5730,70 @@
 <h1 id="caveman-agent-token">Caveman：讓 Agent 少說、少讀的省 Token 工具組<a class="headerlink" href="#caveman-agent-token" title="Permanent link">¶</a></h1>
 <blockquote>
 <p>整理自官方 repo 與外部介紹（見文末）。資料基準 2026-11（Caveman v4.2.0）。</p>
-<p>⚠️ 文中百分比都是<strong>作者 repo 與第三方文章的宣稱值</strong>，不是本庫自己重測的結果，當「量級參考」看。</p>
+<p>⚠️ 文中的百分比均取自<strong>作者的 repo 與第三方文章</strong>。本庫未另行重測，這些數字僅供估計節省幅度。</p>
 </blockquote>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>Caveman 原本是一個 Claude Code skill：叫 agent 講話像穴居人，丟掉客套、只留重點，藉此省下輸出 token。4.0 之後它變成六件工具，除了「少說」，還會壓縮工具輸出（log、JSON、測試結果），讓模型「少讀」。</p>
-<p><strong>本頁 2026-06 版寫的「輸出省約 65%」已經不成立。</strong> 作者在新模型上重測，跟一句「Answer concisely.」相比，<code>/caveman</code> 只再少約 5%，<code>/ultracave</code> 再少約 38%（依下方表格的總數計算）。現在比較大的省量來自「少讀」那一件。</p>
-<h2 id="_2">解決什麼痛點<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>Claude 預設語氣是寫給「人」看的：溫暖、會保留、會整理。在 <strong>agent 對 agent、內部 pipeline、批次處理</strong>這類「輸出給程式讀」的場景，這種語氣會浪費額度。</p>
-<p>另一個更大的浪費在輸入端：<code>git diff</code>、測試輸出、大份 JSON 會整份塞進 context，每次呼叫都重算一次。</p>
+<p>Caveman 最初是 Claude Code 的一個 skill，要求 agent 模仿穴居人的語氣，省略客套話、只說重點，藉此減少輸出 token。從 4.0 起，Caveman 擴充為六項工具。除了縮短回答（「少說」），還能壓縮 log、JSON 和測試結果等工具輸出，減少模型需要讀取的內容（「少讀」）。</p>
+<p><strong>本頁 2026-06 版提到的「輸出省約 65%」已不再適用。</strong> 作者用新模型重測後發現，以只加一句「Answer concisely.」為基準，<code>/caveman</code> 的輸出 token 只再減少約 5%，<code>/ultracave</code> 則再減少約 38%（依下方重測表格的總數計算）。目前，壓縮工具輸出（「少讀」）能省下更多 token。</p>
+<h2 id="agent-token">Agent 的輸出與輸入如何消耗 token<a class="headerlink" href="#agent-token" title="Permanent link">¶</a></h2>
+<p>Claude 預設以人為讀者，語氣親切、措辭有所保留，也會整理回答的結構。在 <strong>agent 之間傳遞訊息、內部 pipeline、批次處理</strong>等由程式讀取輸出的情境中，這些表達方式會額外消耗 token。</p>
+<p>輸入端消耗的額外 token 更多。<code>git diff</code>、測試輸出和大型 JSON 會完整放入 context，每次呼叫模型都會重新計算這些 token。</p>
 <h2 id="40">六件工具（4.0 起）<a class="headerlink" href="#40" title="Permanent link">¶</a></h2>
-<p>裝好後六件預設都開著，可以各自關掉（<code>caveman status</code> 看狀態，<code>caveman off browse</code> 關掉一件）。</p>
+<p>安裝後，六項工具預設全部啟用，也可以個別停用。用 <code>caveman status</code> 查看狀態，用 <code>caveman off browse</code> 停用 Browse。</p>
 <table>
 <thead>
 <tr>
 <th>工具</th>
-<th>做什麼</th>
-<th>作者量到的數字</th>
+<th>功能</th>
+<th>作者的實測結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Say less</strong>（少說）</td>
-<td>回答變短，程式碼原樣保留</td>
-<td>比「Answer concisely.」再少約 5%；<code>/ultracave</code> 再少約 38%（n=10）</td>
+<td>縮短回答，保留程式碼原文</td>
+<td>比「Answer concisely.」再少約 5%，<code>/ultracave</code> 再少約 38%（n=10）</td>
 </tr>
 <tr>
 <td><strong>Read less</strong>（少讀）</td>
-<td>log、JSON、CSV、測試輸出先壓縮，再給模型讀</td>
-<td>整段 session 輸入 token 少 33.2%（6 個合成任務、18 組對照）</td>
+<td>先壓縮 log、JSON、CSV 和測試輸出，再交給模型讀取</td>
+<td>整個 session 的輸入 token 減少 33.2%（6 個合成任務、18 組對照）</td>
 </tr>
 <tr>
 <td><strong>Auto</strong></td>
-<td>每個問題自動挑模型和 effort（思考力度）</td>
-<td>中期結果：成本是 Opus xhigh 的 0.46 倍，品質差距還沒定論</td>
+<td>依問題自動選擇模型和 effort（思考力度）</td>
+<td>中期結果顯示，成本為 Opus xhigh 的 0.46 倍，品質差距尚無定論</td>
 </tr>
 <tr>
 <td><strong>Blocks</strong></td>
-<td>agent 寫過的腳本留下來重複用</td>
+<td>儲存 agent 寫過的腳本，供後續重複使用</td>
 <td>一次測試執行 397 → 76 token</td>
 </tr>
 <tr>
 <td><strong>Waste fixes</strong></td>
-<td>找出 token 花在哪；暫停時讓 prompt cache 不過期</td>
-<td>還沒量</td>
+<td>找出消耗 token 的環節，並在暫停時避免 prompt cache 過期</td>
+<td>尚未測量</td>
 </tr>
 <tr>
 <td><strong>Browse</strong></td>
-<td>網頁內容壓縮後才回傳</td>
-<td>單一 200 列表格頁：121 對 15,704 token</td>
+<td>壓縮網頁內容後再回傳</td>
+<td>單一表格頁面（200 列）的測試結果為 121 對 15,704 token</td>
 </tr>
 </tbody>
 </table>
 <p>只有 Auto 需要帳號（免費）。作者另外推出桌面版 Caveman Code，本頁不涵蓋。</p>
-<h2 id="_3">「少說」的規則<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>新版不再追求「破碎文法」，改成一套固定句型：</p>
+<h2 id="_2">「少說」的規則<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>新版不再追求「破碎文法」，改用固定句型。</p>
 <ul>
-<li><strong>先講答案</strong>：<code>[東西] [動作] [原因]. [下一步].</code> 不打招呼、不重述。</li>
-<li><strong>一句一個意思</strong>：參考飛機維修手冊的 ASD-STE100 受控英文，每句最多 20 字、主動語態。</li>
-<li><strong>意思不能丟</strong>：冠詞可以省，<em>not</em>、<em>never</em>、<em>only</em> 不能省；數字和單位照抄。</li>
+<li><strong>先給答案</strong>：<code>[東西] [動作] [原因]. [下一步].</code> 省略寒暄，不重述問題。</li>
+<li><strong>每句只表達一個意思</strong>：參考飛機維修手冊採用的 ASD-STE100 受控英文，每句最多 20 字，使用主動語態。</li>
+<li><strong>保留原意</strong>：可以省略冠詞，但必須保留 <em>not</em>、<em>never</em>、<em>only</em>，數字和單位也要照原文保留。</li>
 <li><strong>程式碼、指令、路徑、錯誤訊息逐字保留。</strong></li>
-<li><strong>該講完整就講完整</strong>：安全警告、不可逆操作、使用者看不懂時，改回完整句子。</li>
+<li><strong>必要時改用完整句子</strong>：提出安全警告、涉及不可逆操作，或使用者無法理解時，都要完整說明。</li>
 <li><strong>不改寫你的 prompt。</strong></li>
 </ul>
-<h2 id="65">為什麼舊的「65%」不能用了<a class="headerlink" href="#65" title="Permanent link">¶</a></h2>
-<p>舊數字是拿「什麼都不說」當基準。現在的模型只要一句「Answer concisely.」就會自己變短，那才是真正的基準。作者的重測（claude-opus-5-5，10 題）：</p>
+<h2 id="65">為什麼「省 65%」不再適用<a class="headerlink" href="#65" title="Permanent link">¶</a></h2>
+<p>舊版以未加精簡指令的回答為基準。現在的模型只要收到一句「Answer concisely.」就會縮短回答，因此應以加上這句指令後的輸出量為基準。下表列出作者用 claude-opus-5-5 重測 10 題的結果。</p>
 <table>
 <thead>
 <tr>
@@ -5820,13 +5820,13 @@
 </tr>
 </tbody>
 </table>
-<p>另外兩個要注意的成本：</p>
+<p>估算費用時，還要考慮兩個因素。</p>
 <ul>
-<li>規則本身每次要吃約 1,160 個輸入 token。</li>
-<li>按「次數」計費的工具（例如 GitHub Copilot），回答變短一毛都不會省。</li>
+<li>規則本身每次約占 1,160 個輸入 token。</li>
+<li>使用按次計費的工具（例如 GitHub Copilot）時，縮短回答不會降低費用。</li>
 </ul>
-<p>第三方的結果也不一致：JetBrains 86 個真實任務 A/B 測試，品質沒有可量到的下降，但輸出只少 8.5%；Elastic 自己改寫的版本在 8 個 MCP 情境少 63.6%。</p>
-<h2 id="_4">指令<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>第三方測試的結果也有差異。JetBrains 以 86 個真實任務做 A/B 測試，未測得品質下降，但輸出只減少 8.5%。Elastic 自行改寫的版本則在 8 個 MCP 情境中減少了 63.6% 的輸出。</p>
+<h2 id="_3">指令<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5853,7 +5853,7 @@
 </tr>
 <tr>
 <td><code>/caveman-compress &lt;file&gt;</code></td>
-<td>壓縮 <code>CLAUDE.md</code> 這類記憶檔並留備份；作者量到 5 個檔每檔少 22.8%–49.1%</td>
+<td>壓縮 <code>CLAUDE.md</code> 這類記憶檔並保留備份。作者實測 5 個檔案，每個檔案的 token 數減少 22.8%–49.1%</td>
 </tr>
 <tr>
 <td><code>/caveman-stats</code></td>
@@ -5861,15 +5861,15 @@
 </tr>
 </tbody>
 </table>
-<p><strong>哪些資料會送出去</strong>（依官方 README 的 Privacy 段落）：</p>
+<p><strong>哪些資料會傳到外部</strong>（依官方 README 的 Privacy 段落）</p>
 <ul>
-<li><strong>只裝 skill</strong>：在本機跑，什麼都不送。唯一例外是 <code>/caveman-compress</code>，會把你壓縮的檔案送給你設定的模型供應商。</li>
-<li><strong>CLI</strong>：預設會送使用統計（指令、token 數、隨機安裝 ID、作業系統、IP），不送 prompt、程式碼和路徑。用 <code>caveman telemetry off</code> 或 <code>DO_NOT_TRACK=1</code> 關掉。</li>
-<li><strong>Auto</strong>：登入並選用後，每次提問會把最新的問題（連同 agent 附上的 <code>CLAUDE.md</code>、記憶、@ 提到的檔案）、上一個問題和上次回覆的結尾送到 Caveman Cloud。免費方案可能被留下來改進路由。</li>
-<li><strong>送到 Caveman Cloud 模型的請求</strong>：整份請求（system prompt、工具結果、程式碼）都會經過 Caveman Cloud。用 <code>caveman providers cloud off</code> 關掉。</li>
+<li><strong>只安裝 skill</strong>：在本機執行，不對外傳送資料。唯一的例外是 <code>/caveman-compress</code>，會將要壓縮的檔案送到你設定的模型供應商。</li>
+<li><strong>CLI</strong>：預設會傳送使用統計（指令、token 數、隨機安裝 ID、作業系統、IP），不傳送 prompt、程式碼或路徑。可用 <code>caveman telemetry off</code> 或 <code>DO_NOT_TRACK=1</code> 停用。</li>
+<li><strong>Auto</strong>：登入並選用 Auto 後，每次提問都會將最新的問題（含 agent 附上的 <code>CLAUDE.md</code>、記憶和用 @ 提及的檔案）、上一個問題及上次回覆的結尾送到 Caveman Cloud。若使用免費方案，這些資料可能會保留下來，用於改善路由。</li>
+<li><strong>送到 Caveman Cloud 模型的請求</strong>：完整請求（含 system prompt、工具結果、程式碼）都會經過 Caveman Cloud。可用 <code>caveman providers cloud off</code> 停用雲端路由。</li>
 </ul>
-<p>機密 repo 別開 Auto 和雲端路由。</p>
-<h2 id="_5">安裝<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>處理機密 repo 時，請勿啟用 Auto 或雲端路由。</p>
+<h2 id="_4">安裝<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 只裝「少說」skill</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>npx<span class="w"> </span>skills<span class="w"> </span>add<span class="w"> </span>JuliusBrussee/caveman<span class="w"> </span>-g
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -5882,8 +5882,8 @@
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># Windows PowerShell</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>irm<span class="w"> </span>https://raw.githubusercontent.com/JuliusBrussee/caveman/v4.2.0/install.ps1<span class="w"> </span><span class="p">|</span><span class="w"> </span>iex
 </span></code></pre></div>
-<p>npm 12 以後擋掉從 git 安裝；v3.1.0 以前的一行指令會失敗，請用上面的版本。License：MIT。GitHub 約 12.2 萬★（2026-11）。</p>
-<h2 id="_6">什麼時候用 / 不要用<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>npm 12 以後會阻擋從 git 安裝，因此 v3.1.0 以前的單行安裝指令會失敗，請改用上方的版本。License：MIT。GitHub 約 12.2 萬★（2026-11）。</p>
+<h2 id="_5">適用與不適用的情境<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5910,13 +5910,13 @@
 </tr>
 </tbody>
 </table>
-<p>注意：壓縮偶爾會把必要的限定條件一起拿掉，複雜推理的輸出要留意。作者另外整理了一份「Caveman 輸掉的情況」（<code>docs/HONEST-NUMBERS.md</code>），用之前值得看。</p>
-<h2 id="_7">和本庫其他工具的關係<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>壓縮有時會刪去必要的限定條件，尤其要留意涉及複雜推理的回答。使用前，建議先看作者整理的「Caveman 輸掉的情況」（<code>docs/HONEST-NUMBERS.md</code>）。</p>
+<h2 id="_6">和本庫其他工具的關係<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../9router-ai-router-token-saver/">9Router</a> 和 <a href="../rtk-tokscale-token-tooling/">RTK＋tokscale</a> 也壓縮工具輸出，跟 Caveman 的「Read less」重疊，同時開要留意重複壓縮。</li>
-<li><a href="../prompt-caching-cost-latency/">Prompt Caching</a> 是另一條路：不減少內容，讓重複的前綴變便宜。</li>
+<li><a href="../prompt-caching-cost-latency/">Prompt Caching</a> 會保留完整內容，降低重複前綴的成本。</li>
 </ul>
-<h2 id="_8">參考來源<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h2 id="_7">參考來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://github.com/JuliusBrussee/caveman">JuliusBrussee/caveman — GitHub</a>（官方，v4.2.0 README，數字與機制主要依據）</li>
 <li><a href="https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/">Speak to AI agents like cavemen to save tokens — JetBrains AI Blog</a></li>
@@ -5945,7 +5945,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月23日 05:38:08 UTC">2026年11月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

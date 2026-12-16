@@ -2007,10 +2007,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#ponytail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponytail 如何減少程式碼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一句話
+        選擇實作方式的七個步驟
       
     </span>
   </a>
@@ -2021,7 +2032,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        七層階梯
+        自動啟用機制與強度設定
       
     </span>
   </a>
@@ -2032,17 +2043,6 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼一直開著
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         其他指令
       
     </span>
@@ -2051,10 +2051,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#benchmark" class="md-nav__link">
+  <a href="#ponytail-benchmark" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Benchmark（作者測的）
+        Ponytail 作者的 benchmark 與測試限制
       
     </span>
   </a>
@@ -2073,7 +2073,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         我的用法
@@ -2084,7 +2084,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -2095,7 +2095,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5506,10 +5506,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#ponytail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponytail 如何減少程式碼
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一句話
+        選擇實作方式的七個步驟
       
     </span>
   </a>
@@ -5520,7 +5531,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        七層階梯
+        自動啟用機制與強度設定
       
     </span>
   </a>
@@ -5531,17 +5542,6 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        怎麼一直開著
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         其他指令
       
     </span>
@@ -5550,10 +5550,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#benchmark" class="md-nav__link">
+  <a href="#ponytail-benchmark" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Benchmark（作者測的）
+        Ponytail 作者的 benchmark 與測試限制
       
     </span>
   </a>
@@ -5572,7 +5572,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         我的用法
@@ -5583,7 +5583,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         安裝
@@ -5594,7 +5594,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5708,16 +5708,16 @@
 <h1 id="ponytail-coding-agent-claude-code-plugin">Ponytail：讓 Coding Agent 少寫一點的 Claude Code Plugin<a class="headerlink" href="#ponytail-coding-agent-claude-code-plugin" title="Permanent link">¶</a></h1>
 <blockquote>
 <p>整理自 <a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a> 4.10.0 的 README、skill 原檔與 benchmark 報告，2026-10-03。</p>
-<p>⚠️ 文中的節省比例是作者的 benchmark，本庫沒有重跑。</p>
+<p>⚠️ 文中的節省比例來自 Ponytail 作者的 benchmark，本站未重跑測試。</p>
 </blockquote>
-<h2 id="_1">一句話<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>叫 agent 做一個日期選擇器，它會裝 flatpickr、包一層元件、加樣式表，再開始討論時區。Ponytail 會讓它回你一行：</p>
+<h2 id="ponytail">Ponytail 如何減少程式碼<a class="headerlink" href="#ponytail" title="Permanent link">¶</a></h2>
+<p>請 agent 做一個日期選擇器，它會安裝 flatpickr、封裝成元件、加上樣式表，再開始討論時區。啟用 Ponytail 後，agent 會改用瀏覽器內建的日期選擇器，只需一行 HTML。</p>
 <div class="language-html highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cm">&lt;!-- ponytail: browser has one --&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"date"</span><span class="p">&gt;</span>
 </span></code></pre></div>
-<p>這是一個 Claude Code plugin，裝了之後每個 session 都自動開著，逼 agent 選最省事、還能用的寫法。名字來自每家公司都有的那位綁馬尾資深工程師：你給他看五十行，他不說話，換成一行。</p>
-<h2 id="_2">七層階梯<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>寫程式之前，agent 由上往下問，停在第一個成立的那層：</p>
+<p>Ponytail 是一個 Claude Code plugin。安裝後，每個 session 都會自動啟用，要求 agent 選擇最簡單可行的做法。Ponytail 這個名字來自那位每家公司都有的馬尾資深工程師。他看完五十行程式碼，默默改成一行。</p>
+<h2 id="_1">選擇實作方式的七個步驟<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>動手寫程式前，agent 會依序檢查以下條件，找到第一個符合的做法就停止。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1. 這東西需要存在嗎？    → 不需要就跳過（YAGNI）
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2. 這個 codebase 裡有了嗎？→ 重用，別重寫
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>3. 標準函式庫做得到嗎？   → 用它
@@ -5726,14 +5726,14 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>6. 一行寫得完嗎？         → 一行
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>7. 都不行才寫最少能動的版本
 </span></code></pre></div>
-<p>階梯有兩條但書，我覺得是它跟「叫模型寫短一點」最大的差別：</p>
+<p>我覺得 Ponytail 和「叫模型寫短一點」最大的差別，在於選擇做法時還得遵守兩項原則。</p>
 <ul>
-<li><strong>先讀懂再偷懶。</strong> 階梯在理解問題之後才跑。改 bug 前要先 grep 所有呼叫端，修在共用函式，不是只修工單點名的那條路。</li>
-<li><strong>有些東西不准省。</strong> 信任邊界的輸入驗證、防止資料遺失的錯誤處理、安全措施、無障礙基本功，一律保留。</li>
+<li><strong>先理解問題，再簡化實作。</strong> agent 必須先理解問題，才能按上述順序選擇做法。修正 bug 前，要先用 grep 找出所有呼叫端，再從共用函式修正問題，不能只處理工單提到的執行路徑。</li>
+<li><strong>保留必要的防護與無障礙功能。</strong> 信任邊界的輸入驗證、防止資料遺失的錯誤處理、安全措施與基本無障礙功能都要保留。</li>
 </ul>
-<p>刻意抄的捷徑要留 <code>ponytail:</code> 註解，寫清楚天花板在哪、之後怎麼升級。<code>/ponytail-debt</code> 會把這些註解收成一張清單。</p>
-<h2 id="_3">怎麼一直開著<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>Plugin 掛了三個 hook（Claude Code 在特定時機自動執行的指令）：</p>
+<p>刻意簡化實作時，要用 <code>ponytail:</code> 註解寫明目前的限制和日後的升級方式。<code>/ponytail-debt</code> 會把這些註解整理成清單。</p>
+<h2 id="_2">自動啟用機制與強度設定<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p>Ponytail 設定了三個 hook，也就是 Claude Code 在特定時機自動執行的指令。</p>
 <table>
 <thead>
 <tr>
@@ -5748,16 +5748,16 @@
 </tr>
 <tr>
 <td>SubagentStart</td>
-<td>subagent 也注入</td>
+<td>將 ponytail 規則也注入 subagent</td>
 </tr>
 <tr>
 <td>UserPromptSubmit</td>
-<td>追蹤你有沒有切換強度</td>
+<td>追蹤使用者是否切換強度</td>
 </tr>
 </tbody>
 </table>
-<p>hook 用 Node.js 跑，<code>node</code> 要在 PATH 上。找不到的話 skill 本身照樣能叫，只是不會自動開。</p>
-<p>強度有三段，用 <code>/ponytail lite|full|ultra</code> 切，預設 full：</p>
+<p>hook 由 Node.js 執行，PATH 中必須找得到 <code>node</code>。如果找不到，仍可手動呼叫 skill，但無法自動啟用。</p>
+<p>用 <code>/ponytail lite|full|ultra</code> 可切換三種強度，預設為 full。</p>
 <table>
 <thead>
 <tr>
@@ -5768,20 +5768,20 @@
 <tbody>
 <tr>
 <td>lite</td>
-<td>照你要的做，順便用一行提更省的做法，讓你選</td>
+<td>依需求實作，另用一行提出更精簡的做法，供使用者選擇</td>
 </tr>
 <tr>
 <td>full</td>
-<td>階梯強制執行</td>
+<td>強制依序檢查上述條件</td>
 </tr>
 <tr>
 <td>ultra</td>
-<td>先刪再加，交出一行版本，同時質疑需求本身</td>
+<td>先刪再加，提供一行版本，同時質疑需求本身</td>
 </tr>
 </tbody>
 </table>
-<p>說「stop ponytail」或「normal mode」就關掉。</p>
-<h2 id="_4">其他指令<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>說「stop ponytail」或「normal mode」即可關閉 Ponytail。</p>
+<h2 id="_3">其他指令<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5792,11 +5792,11 @@
 <tbody>
 <tr>
 <td><code>/ponytail-review</code></td>
-<td>只抓過度設計的 code review：每條寫位置、刪什麼、用什麼取代</td>
+<td>只檢查過度設計，逐項列出位置、可刪除的內容與替代做法</td>
 </tr>
 <tr>
 <td><code>/ponytail-audit</code></td>
-<td>同上，掃整個 repo</td>
+<td>同上，檢查範圍涵蓋整個 repo</td>
 </tr>
 <tr>
 <td><code>/ponytail-debt</code></td>
@@ -5808,13 +5808,13 @@
 </tr>
 </tbody>
 </table>
-<p><code>/ponytail-review</code> 不找 bug，只找可以刪的東西，要跟一般 review 搭著用。</p>
-<h2 id="benchmark">Benchmark（作者測的）<a class="headerlink" href="#benchmark" title="Permanent link">¶</a></h2>
-<p>作者讓無頭模式的 Claude Code 改一個真的 FastAPI + React 專案（tiangolo 的 full-stack-fastapi-template），12 張功能工單，用留下的 <code>git diff</code> 評分。模型是 Haiku 4.5，每組跑 4 次。</p>
+<p><code>/ponytail-review</code> 只找出可刪除的程式碼，不檢查 bug，需搭配一般的 code review 使用。</p>
+<h2 id="ponytail-benchmark">Ponytail 作者的 benchmark 與測試限制<a class="headerlink" href="#ponytail-benchmark" title="Permanent link">¶</a></h2>
+<p>Ponytail 作者以無頭模式執行 Claude Code，讓它在實際的 FastAPI + React 專案（tiangolo 的 full-stack-fastapi-template）中處理 12 張功能工單，再依產生的 <code>git diff</code> 評分。測試使用 Haiku 4.5，每組執行 4 次。</p>
 <table>
 <thead>
 <tr>
-<th>對照沒裝 skill</th>
+<th>以未安裝 skill 為基準</th>
 <th style="text-align: right;">程式行數</th>
 <th style="text-align: right;">token</th>
 <th style="text-align: right;">成本</th>
@@ -5849,33 +5849,34 @@
 </tr>
 </tbody>
 </table>
-<p>差距集中在有過度設計陷阱的題目。日期選擇器從 404 行變 23 行，顏色選擇器從 287 行變 23 行，因為它改用原生 <code>&lt;input&gt;</code>。本來就很精簡的題目，幾乎沒差。</p>
-<p>報告自己列了限制：</p>
+<p>在這次測試中，差距主要出現在容易過度設計的題目。啟用 Ponytail 後，agent 改用原生 <code>&lt;input&gt;</code>，日期選擇器從 404 行減至 23 行，顏色選擇器從 287 行減至 23 行。原本實作就很精簡的題目，測試結果幾乎沒有差異。</p>
+<p>作者在報告中列出以下限制。</p>
 <ul>
-<li>只測 Haiku 4.5，大模型的差距可能變小也可能變大</li>
-<li>安全檢查只是底線：6 題、確定性檢查，只看有沒有拿掉<strong>已知</strong>的防護，不代表程式碼安全</li>
-<li>n=4，前端題的行數每次跑差很多（同一個自製元件 300–570 行）</li>
+<li>只測了 Haiku 4.5，換用更大的模型，差距可能縮小，也可能擴大</li>
+<li>安全檢查只有 6 題，採用確定性檢查，只確認是否移除了<strong>已知</strong>的防護，通過檢查不代表程式碼安全</li>
+<li>n=4，前端題的程式行數在各次測試間差異很大（同一個自製元件為 300–570 行）</li>
 </ul>
-<p>README 首頁寫的 80–94%，是更早的單輪生成測試。有人在 issue #126 指出，沒裝 skill 的模型會在答案裡塞說明文字和選項，所以那個落差有一部分是假的。作者把 agentic 數字當成修正後的版本。這段處理我覺得很老實。</p>
-<p>作者也提醒：省成本是附帶效果。會花 thinking token 反覆推敲階梯的推理模型，成本可能反而上升，GPT-5.5 就是這樣。</p>
+<p>README 首頁的 80–94% 來自更早的單輪生成測試。有人在 issue #126 指出，未安裝 skill 時，模型的回答會包含說明文字和選項，因而高估了節省幅度。作者將 agentic 測試結果視為修正後的數據。</p>
+<p>我覺得作者很坦率地交代了早期測試的問題。</p>
+<p>作者也提醒，節省成本只是附帶效果。推理模型若花費 thinking token 反覆推敲上述七個步驟，成本反而可能上升，GPT-5.5 就是如此。</p>
 <h2 id="caveman">跟 Caveman 的差別<a class="headerlink" href="#caveman" title="Permanent link">¶</a></h2>
-<p>本庫寫過 <a href="../caveman-token-compression-skill/">Caveman</a>。兩個都號稱省 token，打的地方不同：</p>
+<p>本站也介紹過 <a href="../caveman-token-compression-skill/">Caveman</a>。兩者都宣稱能節省 token，做法各有不同。</p>
 <ul>
-<li>Caveman 壓的是<strong>講話</strong>：拿掉客套和贅字，程式碼原樣保留。</li>
-<li>Ponytail 壓的是<strong>程式碼本身</strong>：一開始就不寫不需要的東西。</li>
+<li>Caveman 精簡<strong>回覆文字</strong>，刪除客套話和贅字，程式碼原樣保留。</li>
+<li>Ponytail 減少<strong>程式碼本身</strong>的篇幅，從一開始就省去不必要的實作。</li>
 </ul>
-<p>上面的 benchmark 裡 caveman 被當成對照組。在 agentic 任務上，它的 token 和成本反而微增。</p>
-<h2 id="_5">我的用法<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>我一直開著 full。我的全域規則本來就有「最少程式碼、不加沒人要的抽象」這一條。Ponytail 把它變成一張可以照著走的階梯，加上一張「不准省」的清單，比一句原則好執行。</p>
-<p>它只管寫什麼程式碼，不管怎麼說話。回報格式還是看 Claude Code 的 output style。</p>
-<h2 id="_6">安裝<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>在 Ponytail 作者的 agentic 測試中，作為對照組的 caveman 比未安裝 skill 時多用了少量 token，成本也略高。</p>
+<h2 id="_4">我的用法<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>我一直開著 full。我的全域規則本來就有「最少程式碼、不加沒人要的抽象」這一條。Ponytail 列出選擇實作方式的順序，也列出「不准省」的項目。我覺得這比單靠一句原則更容易執行。</p>
+<p>Ponytail 只管程式碼怎麼寫，回報格式仍由 Claude Code 的 output style 決定。</p>
+<h2 id="_5">安裝<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <p>在 Claude Code 裡分兩次送出：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/plugin marketplace add DietrichGebert/ponytail
 </span></code></pre></div>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/plugin install ponytail@ponytail
 </span></code></pre></div>
-<p>README 特別註明兩行要分開送，一起送會裝不起來。Codex、Cursor、Gemini CLI 等也有對應安裝方式，見 repo。</p>
-<h2 id="_7">參考來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>README 特別註明，兩行指令必須分開送出，否則會安裝失敗。Codex、Cursor、Gemini CLI 等也有對應的安裝方式，詳見 repo。</p>
+<h2 id="_6">參考來源<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail — GitHub</a>（README、<code>skills/ponytail/SKILL.md</code>、<code>hooks/claude-codex-hooks.json</code>）</li>
 <li>Benchmark 報告：repo 內 <code>benchmarks/results/2026-06-18-agentic.md</code></li>
@@ -5902,7 +5903,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月3日 16:35:19 UTC">2026年10月3日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

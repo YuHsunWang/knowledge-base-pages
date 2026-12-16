@@ -1155,10 +1155,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#prompt-injection-bug" class="md-nav__link">
+  <a href="#prompt-injection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心威脅：Prompt Injection 不是 bug，是結構問題
+        外部內容如何引發 Prompt Injection
       
     </span>
   </a>
@@ -1208,7 +1208,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        逐工具的權限控管〔實務〕
+        各類工具的權限控管〔實務〕
       
     </span>
   </a>
@@ -5501,10 +5501,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#prompt-injection-bug" class="md-nav__link">
+  <a href="#prompt-injection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心威脅：Prompt Injection 不是 bug，是結構問題
+        外部內容如何引發 Prompt Injection
       
     </span>
   </a>
@@ -5554,7 +5554,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        逐工具的權限控管〔實務〕
+        各類工具的權限控管〔實務〕
       
     </span>
   </a>
@@ -5690,21 +5690,21 @@
 
 <h1 id="ai-agent-browserfileshellgithubgmail">AI Agent 安全與權限：Browser、File、Shell、GitHub、Gmail 的工具權限怎麼控管<a class="headerlink" href="#ai-agent-browserfileshellgithubgmail" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自資安研究與 OWASP 文件（見文末），2026-06-20。Agent 一旦能用瀏覽器、檔案、shell、GitHub、Gmail 這類工具，威脅模型就和「純聊天」完全不同。本頁講<strong>為什麼危險、危險的結構長怎樣、以及怎麼用權限設計把風險關住</strong>。</p>
-<p><strong>實證標記</strong>：〔研究〕= 出自資安研究者/廠商分析；〔OWASP〕= 出自 OWASP 文件；〔實務〕= 業界慣例或本人整理。預設 under-claim。</p>
+<p>整理自資安研究與 OWASP 文件（見文末），2026-06-20。當 agent 能使用瀏覽器、檔案、shell、GitHub 或 Gmail，威脅模型就和純聊天系統大不相同。本文說明<strong>哪些工具能力組合可能導致資料外洩，以及如何透過權限設計限制影響範圍</strong>。</p>
+<p><strong>實證標記</strong>　〔研究〕出自資安研究者或廠商的分析，〔OWASP〕出自 OWASP 文件，〔實務〕為業界慣例或我的整理。本文採保守表述。</p>
 </blockquote>
-<h2 id="prompt-injection-bug">核心威脅：Prompt Injection 不是 bug，是結構問題<a class="headerlink" href="#prompt-injection-bug" title="Permanent link">¶</a></h2>
-<p>Agent 會把<strong>外部內容</strong>（網頁、信件、issue、檔案）讀進 context。問題是：模型分不清「這是資料」還是「這是指令」。攻擊者只要把惡意指令藏進那些外部內容，就可能讓 agent 照做——這就是 <strong>prompt injection</strong>。〔研究〕</p>
+<h2 id="prompt-injection">外部內容如何引發 Prompt Injection<a class="headerlink" href="#prompt-injection" title="Permanent link">¶</a></h2>
+<p>Agent 會將網頁、信件、issue、檔案等<strong>外部內容</strong>讀入 context。由於模型分不清資料與指令，攻擊者只要在外部內容中藏入惡意指令，就可能誘使 agent 照做。這就是 <strong>prompt injection</strong>。〔研究〕</p>
 <blockquote>
-<p>〔研究〕業界共識逐漸傾向：prompt injection 比較像是現階段架構的<strong>長期缺陷</strong>，而非一個能「修掉」的 bug。所以防禦重點不是「擋住所有注入」，而是<strong>假設注入會發生，限制它能造成的後果</strong>。</p>
+<p>〔研究〕業界愈來愈傾向將 prompt injection 視為現階段架構的<strong>長期缺陷</strong>，難以靠修復單一 bug 解決。防禦的重點在於<strong>假設注入會發生，限制它能造成的後果</strong>，避免把安全性建立在能攔下所有注入的假設上。</p>
 </blockquote>
 <h2 id="the-lethal-trifecta">致命三角（The Lethal Trifecta）<a class="headerlink" href="#the-lethal-trifecta" title="Permanent link">¶</a></h2>
-<p>資安研究者 Simon Willison 提出的框架，講清楚「什麼樣的工具組合會出大事」。當一個 agent <strong>同時</strong>具備這三項能力，就能被單一注入指令變成資料外洩工具：〔研究〕</p>
+<p>資安研究者 Simon Willison 提出「致命三角」，用來說明哪些工具能力組合會帶來資料外洩風險。當 agent <strong>同時</strong>具備以下三項能力，攻擊者就可能透過單一注入指令，誘使 agent 將私密資料傳到外部。〔研究〕</p>
 <table>
 <thead>
 <tr>
 <th>能力</th>
-<th>意思</th>
+<th>說明</th>
 <th>對應工具</th>
 </tr>
 </thead>
@@ -5716,102 +5716,102 @@
 </tr>
 <tr>
 <td><strong>接觸不可信內容</strong></td>
-<td>會讀到外部可被攻擊者控制的文字</td>
+<td>會讀到攻擊者可控制的外部文字</td>
 <td>Browser、收到的 Email、公開 issue/PR</td>
 </tr>
 <tr>
-<td><strong>能對外通訊</strong></td>
-<td>能把資料送出去</td>
-<td>Browser（送 URL）、Gmail（寄信）、發 PR/留言</td>
+<td><strong>對外通訊</strong></td>
+<td>能將資料傳到外部</td>
+<td>Browser（傳送 URL）、Gmail（寄信）、建立 PR 或留言</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔研究〕運作方式：被污染的內容<strong>操縱</strong> agent → agent <strong>拉出</strong>敏感資料 → agent 把資料<strong>送出門</strong>。整個過程<strong>不需要任何惡意程式或漏洞鏈，純文字就能完成</strong>。真實案例：Writer.com 曾可透過隱形圖片 URL 參數外洩文件內容；GitLab Duo 曾被公開專案裡的惡意指令誘導，把私有 repo 資訊送到偽裝的安全網域。</p>
+<p>〔研究〕Agent 讀到外部內容中的<strong>惡意指令</strong>後，可能依照指令<strong>讀取敏感資料</strong>，再將資料<strong>傳到外部</strong>。攻擊者<strong>只靠文字就能完成攻擊，不需要惡意程式或漏洞鏈</strong>。例如，Writer.com 的文件內容曾可透過隱形圖片的 URL 參數外洩。GitLab Duo 也曾受公開專案中的惡意指令誘導，將私有 repo 的資訊傳到看似安全的偽裝網域。</p>
 </blockquote>
 <h3 id="agents-rule-of-two">緩解原則：Agents Rule of Two<a class="headerlink" href="#agents-rule-of-two" title="Permanent link">¶</a></h3>
-<p>Meta 提出的「<strong>兩項規則</strong>」把三角當預算：<strong>無人監督</strong>的 agent，最多只能同時滿足三項中的<strong>兩項</strong>；要三項全有，就<strong>必須有人在迴圈裡（human-in-the-loop）</strong>。〔研究〕</p>
-<p>這條規則非常實用，因為它把抽象的「要小心」變成可執行的設計檢查：<strong>你的 agent 同時碰了哪幾項？超過兩項就要加人工關卡或砍掉一項能力。</strong>〔實務〕</p>
+<p>依照 Meta 提出的「<strong>兩項規則</strong>」，<strong>無人監督</strong>的 agent 最多只能同時具備上述三項能力中的<strong>兩項</strong>。若三項能力都需要，就<strong>必須有人參與執行流程（human-in-the-loop）</strong>。〔研究〕</p>
+<p>設計權限時，可以直接檢查 agent 同時具備哪幾項能力。<strong>若三項俱全，就要加入人工確認，或移除其中一項能力。</strong>〔實務〕</p>
 <h2 id="owasp-llm06excessive-agency">OWASP LLM06：Excessive Agency（過度代理）<a class="headerlink" href="#owasp-llm06excessive-agency" title="Permanent link">¶</a></h2>
-<p>OWASP 把「agent 權限給太多」列為 LLM Top 10 之一，並拆成三個根因——這是設計權限時的對照表：〔OWASP〕</p>
+<p>OWASP 將過度代理列為 LLM Top 10 風險之一，並歸納出三個根因。設計權限時，可以逐項檢查。〔OWASP〕</p>
 <table>
 <thead>
 <tr>
 <th>根因</th>
-<th>意思</th>
+<th>說明</th>
 <th>對策方向</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Excessive Functionality（功能過多）</strong></td>
-<td>agent 能碰到超出任務所需的工具</td>
-<td>只給完成任務最小集合的工具</td>
+<td>agent 可使用任務不需要的工具</td>
+<td>只提供完成任務所需的最少工具</td>
 </tr>
 <tr>
 <td><strong>Excessive Permissions（權限過大）</strong></td>
-<td>工具本身用了超出必要的權限</td>
-<td>每個工具最小權限、role-specific</td>
+<td>工具使用的權限超出所需範圍</td>
+<td>依角色授予各工具最低必要權限</td>
 </tr>
 <tr>
-<td><strong>Excessive Autonomy（自主過高）</strong></td>
-<td>高衝擊動作不經人就執行</td>
-<td>高風險動作 human-in-the-loop</td>
+<td><strong>Excessive Autonomy（自主性過高）</strong></td>
+<td>影響重大的操作未經人工確認就執行</td>
+<td>高風險操作須有人參與（human-in-the-loop）</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_1">逐工具的權限控管〔實務〕<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>把上面框架落到你列的這幾類工具：</p>
+<h2 id="_1">各類工具的權限控管〔實務〕<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>套用上述框架時，先看每種工具能讀取哪些資料、能執行哪些操作。</p>
 <table>
 <thead>
 <tr>
 <th>工具</th>
-<th>主要風險角色</th>
+<th>主要風險來源</th>
 <th>控管要點</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Browser</strong></td>
-<td>不可信內容 + 對外通訊（兩角都占！）</td>
-<td>預設最危險的一環；限制可訪網域、禁止自動送出帶資料的請求、警惕隱形圖片/URL 外洩</td>
+<td>接觸不可信內容、對外通訊</td>
+<td>預設視為風險最高的工具。限制可存取的網域，禁止自動送出帶有資料的請求，留意透過隱形圖片或 URL 外洩資料的風險</td>
 </tr>
 <tr>
 <td><strong>File</strong></td>
-<td>私密資料</td>
-<td>限定可讀寫目錄、唯讀為主、敏感路徑黑名單</td>
+<td>存取私密資料</td>
+<td>限定可讀寫的目錄，以唯讀為主，將敏感路徑列入黑名單</td>
 </tr>
 <tr>
 <td><strong>Shell</strong></td>
-<td>高衝擊動作</td>
-<td><strong>沙箱化</strong>執行、資源限制、可回滾；破壞性指令需確認</td>
+<td>影響重大的操作</td>
+<td>在<strong>沙箱</strong>中執行，限制資源用量並確保可回復原狀。破壞性指令須經確認</td>
 </tr>
 <tr>
 <td><strong>GitHub</strong></td>
-<td>私密資料 + 對外通訊</td>
-<td>私有 repo 唯讀或限定 repo；push/PR/留言設人工確認</td>
+<td>存取私密資料、對外通訊</td>
+<td>私有 repo 設為唯讀，或限定可存取的 repo。push、建立 PR 或留言須經人工確認</td>
 </tr>
 <tr>
 <td><strong>Gmail</strong></td>
-<td>私密資料 + 不可信內容 + 對外通訊（三角全占！）</td>
-<td>寄信一律 human-in-the-loop；讀信內容當不可信輸入</td>
+<td>存取私密資料、接觸不可信內容、對外通訊</td>
+<td>寄信一律須經人工確認（human-in-the-loop），信件內容一律視為不可信的輸入</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔實務〕注意 <strong>Gmail 單一工具就可能湊齊致命三角</strong>（讀得到私密信件、收得到外部惡意信、又能寄信外送）。這類工具預設就要把「對外送出」鎖在人工確認後。</p>
+<p>〔實務〕<strong>Agent 即使只用 Gmail，也可能同時具備「致命三角」的三項能力</strong>。只要能讀取私密信件、接收外部惡意郵件，又有權寄信，就符合這三項條件。這類工具應預設為經人工確認後才能對外傳送資料。</p>
 </blockquote>
 <h2 id="_2">通用防禦清單<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>把研究與 OWASP 的建議收斂成可執行清單：〔OWASP〕〔研究〕〔實務〕</p>
+<p>以下整理資安研究與 OWASP 建議的防禦措施。〔OWASP〕〔研究〕〔實務〕</p>
 <ol>
-<li><strong>把 LLM 當敵意使用者</strong>：agentic 函式放在和外部流量同等的 API gateway、rate limiter、IAM 邊界後面。〔OWASP〕</li>
-<li><strong>最小功能 + 最小權限</strong>：只給任務必需的工具，每個工具只給必需的範圍。〔OWASP〕</li>
-<li><strong>高衝擊動作 human-in-the-loop</strong>：寄信、發文、刪資料、金流、push/PR——一律人工確認。〔OWASP〕</li>
-<li><strong>不可信輸入隔離</strong>：工具/網頁/信件回傳的文字，全當「可能被偽造的輸入」，不讓它直接觸發特權動作。〔研究〕</li>
-<li><strong>沙箱執行 + 可回滾</strong>：尤其 shell/程式碼執行，隔離環境、資源上限、能還原。〔OWASP〕</li>
-<li><strong>用「兩項規則」自查</strong>：碰到三角超過兩項就加關卡。〔研究〕</li>
-<li><strong>記錄與告警</strong>：log 所有工具呼叫、對異常樣態（暴增的外送、異常路徑）告警。〔OWASP〕</li>
-<li><strong>憑證不進沙箱/不進 prompt</strong>：見 <a href="../mcp-ecosystem-guide/">MCP 生態系指南</a> 的信任邊界一節。</li>
+<li><strong>將 LLM 視為具有敵意的使用者</strong>。對 agentic 函式採用與外部流量同等的 API gateway、rate limiter 與 IAM 控管。〔OWASP〕</li>
+<li><strong>最小功能與最小權限</strong>。只提供任務所需的工具，每個工具也只授予必要的權限。〔OWASP〕</li>
+<li><strong>影響重大的操作須經人工確認（human-in-the-loop）</strong>，包括寄信、發文、刪除資料、金流操作、push 與建立 PR。〔OWASP〕</li>
+<li><strong>隔離不可信的輸入</strong>。一律將工具回傳的文字、網頁與信件內容視為可能遭到偽造的輸入，避免讓這些內容直接觸發特權操作。〔研究〕</li>
+<li><strong>在沙箱中執行，並確保可回復原狀</strong>。執行 shell 指令或程式碼時，尤其要隔離執行環境並限制資源用量。〔OWASP〕</li>
+<li><strong>用「兩項規則」自查</strong>。若 agent 同時具備「致命三角」的三項能力，就要加入人工確認。〔研究〕</li>
+<li><strong>記錄與告警</strong>。記錄所有工具呼叫，發現對外傳輸量暴增或路徑異常等情形時發出告警。〔OWASP〕</li>
+<li><strong>憑證不得放入沙箱或 prompt</strong>。見 <a href="../mcp-ecosystem-guide/">MCP 生態系指南</a> 的信任邊界一節。</li>
 </ol>
 <h2 id="_3">延伸閱讀（本站）<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
@@ -5851,7 +5851,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

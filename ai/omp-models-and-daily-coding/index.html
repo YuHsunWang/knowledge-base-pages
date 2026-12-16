@@ -1437,10 +1437,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-omp-prompt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 基本使用
+        4. 啟動 OMP 與日常開發的 Prompt 範例
       
     </span>
   </a>
@@ -1462,7 +1462,7 @@
   <a href="#6-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Session 保存與繼續
+        6. 接續 Session 與建立分支
       
     </span>
   </a>
@@ -5597,10 +5597,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-omp-prompt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. 基本使用
+        4. 啟動 OMP 與日常開發的 Prompt 範例
       
     </span>
   </a>
@@ -5622,7 +5622,7 @@
   <a href="#6-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Session 保存與繼續
+        6. 接續 Session 與建立分支
       
     </span>
   </a>
@@ -5768,7 +5768,7 @@
 
 <h1 id="omp-coding-agent25-coding">OMP 遠端 Coding Agent（2/5）：模型角色與日常 Coding<a class="headerlink" href="#omp-coding-agent25-coding" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>不同工作交給不同模型，再用清楚的 Prompt 讓 Agent 照步驟做事。本篇也說明怎麼接續和分支 Session。</p>
+<p>本篇說明如何依工作類型選擇模型、用 Prompt 指定 Agent 的執行步驟，以及如何接續既有的 Session 或從中建立分支。</p>
 <blockquote>
 <p>資料基準：2026-11（已對照 v19.1.0 官方文件，本頁指令都還能用）。執行前請以 <code>omp --help</code>、<code>omp config list</code> 與 <code>omp models</code> 核對目前版本支援的選項。</p>
 </blockquote>
@@ -5785,7 +5785,7 @@
 </ol>
 </details>
 <h2 id="1-omp-model-roles">1. OMP 的 Model Roles<a class="headerlink" href="#1-omp-model-roles" title="Permanent link">¶</a></h2>
-<p>OMP 可按工作類型切換模型。常見角色：</p>
+<p>OMP 可依工作類型切換模型。下表列出常見的模型角色與用途。</p>
 <table>
 <thead>
 <tr>
@@ -5828,7 +5828,7 @@
 </tr>
 </tbody>
 </table>
-<p>範例：</p>
+<p>以下是為不同角色指定模型的設定範例。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">modelRoles</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic/claude-sonnet-4-5</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">smol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai/gpt-4.1-mini</span>
@@ -5839,33 +5839,33 @@
 </blockquote>
 <hr>
 <h2 id="2">2. 模型切換<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
-<p>進入 OMP：</p>
+<p>若要在互動介面中切換模型，先啟動 OMP。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>omp
 </span></code></pre></div>
-<p>在互動介面輸入：</p>
+<p>接著在互動介面輸入以下指令。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/model
 </span></code></pre></div>
-<p>也可在啟動時指定：</p>
+<p>也可以在啟動 OMP 時直接指定 Provider 和模型。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>omp<span class="w"> </span>--model<span class="w"> </span>&lt;provider&gt;/&lt;model&gt;
 </span></code></pre></div>
-<p>或：</p>
+<p>啟動時也可以使用以下寫法。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>omp<span class="w"> </span>--model<span class="w"> </span>slow
 </span></code></pre></div>
-<p>或使用 Role 參照寫法：</p>
+<p>若要明確參照角色，可使用以下寫法。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>omp<span class="w"> </span>--model<span class="w"> </span>@slow
 </span></code></pre></div>
 <h3 id="role-cycle">Role Cycle<a class="headerlink" href="#role-cycle" title="Permanent link">¶</a></h3>
-<p>設定：</p>
+<p>以下範例設定了三個角色的切換順序。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">cycleOrder</span><span class="p">:</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smol</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">slow</span>
 </span></code></pre></div>
-<p>設定後可在這三個 Role 間切換。</p>
+<p>設定後，就能在這三個角色之間依序切換。</p>
 <h3 id="_2">模型選擇策略<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/omp-remote/02-model-role-strategy.png" data-desc-position="bottom"><img alt="模型角色切換策略" src="../../assets/diagrams/omp-remote/02-model-role-strategy.png"></a></p>
 <p><em>圖 1：模型角色切換策略</em></p>
-<p>可依工作量選擇 Role：</p>
+<p>可依工作量選擇合適的模型角色。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>smol
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>→ 搜尋
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>→ 小改動
@@ -5887,7 +5887,7 @@
 </span></code></pre></div>
 <hr>
 <h2 id="3-thinking-level">3. Thinking Level<a class="headerlink" href="#3-thinking-level" title="Permanent link">¶</a></h2>
-<p>如果模型支援 reasoning：</p>
+<p>如果模型支援推理（reasoning），可以在啟動 OMP 時指定推理等級。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>omp<span class="w"> </span>--thinking<span class="w"> </span>high
 </span></code></pre></div>
 <p>常見等級：</p>
@@ -5898,16 +5898,16 @@
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>high
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>xhigh
 </span></code></pre></div>
-<p>是否真正支援取決於 Provider / Model。</p>
+<p>實際支援哪些等級，取決於 Provider 和模型。</p>
 <hr>
-<h2 id="4">4. 基本使用<a class="headerlink" href="#4" title="Permanent link">¶</a></h2>
-<p>進入專案：</p>
+<h2 id="4-omp-prompt">4. 啟動 OMP 與日常開發的 Prompt 範例<a class="headerlink" href="#4-omp-prompt" title="Permanent link">¶</a></h2>
+<p>先切換到專案目錄。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span>~/Projects/my-project
 </span></code></pre></div>
-<p>啟動：</p>
+<p>接著啟動 OMP。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>omp
 </span></code></pre></div>
-<p>範例 Prompt：</p>
+<p>若要先了解專案架構，可以請 Agent 說明各部分的關係，並要求它不要修改檔案。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>先閱讀整個專案架構。
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>不要修改任何檔案。
@@ -5921,7 +5921,7 @@
 </span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>
 </span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>彼此之間的關係。
 </span></code></pre></div>
-<p>Debug：</p>
+<p>除錯時，可以先請 Agent 重現問題、找出原因並分析影響範圍，等你確認後再修改程式。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>找出 login API 為什麼偶爾會出現 500。
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>先：
@@ -5931,7 +5931,7 @@
 </span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
 </span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>在我確認之前不要修改程式。
 </span></code></pre></div>
-<p>修改：</p>
+<p>確認後，再請 Agent 修正問題、執行測試並回報結果。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>執行剛才的修正。
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>完成後：
@@ -5943,10 +5943,10 @@
 </span></code></pre></div>
 <hr>
 <h2 id="5-prompt">5. 建議的 Prompt 模板<a class="headerlink" href="#5-prompt" title="Permanent link">¶</a></h2>
-<p>不要只輸入：</p>
+<p>請 Agent 修正錯誤時，避免只給一句籠統的指示。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>fix bug
 </span></code></pre></div>
-<p>推薦：</p>
+<p>建議在 Prompt 中寫明修改前的分析步驟、修改後的驗證方式，以及哪些操作不能執行。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>分析這個 bug。
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>要求：
@@ -5960,7 +5960,7 @@
 </span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>7. 最後輸出 git diff summary
 </span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>8. 不要 push
 </span></code></pre></div>
-<p>大型工作：</p>
+<p>處理大型任務時，可以請 Agent 先分析架構、擬定計畫，再拆分可平行處理的工作。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>orchestrate
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>完成 payment service refactor。
@@ -5976,23 +5976,23 @@
 </span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>7. 不要 push
 </span></code></pre></div>
 <hr>
-<h2 id="6-session">6. Session 保存與繼續<a class="headerlink" href="#6-session" title="Permanent link">¶</a></h2>
-<p>正常啟動：</p>
+<h2 id="6-session">6. 接續 Session 與建立分支<a class="headerlink" href="#6-session" title="Permanent link">¶</a></h2>
+<p>一般啟動方式：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>omp
 </span></code></pre></div>
-<p>繼續最近 session：</p>
+<p>接續最近一次的 Session：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>omp<span class="w"> </span>--continue
 </span></code></pre></div>
-<p>或：</p>
+<p>也可以使用簡寫：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>omp<span class="w"> </span>-c
 </span></code></pre></div>
-<p>從歷史 session 選：</p>
+<p>從歷史紀錄中選擇要接續的 Session：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>omp<span class="w"> </span>--resume
 </span></code></pre></div>
-<p>指定 session：</p>
+<p>以 ID 指定要接續的 Session：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>omp<span class="w"> </span>--resume<span class="w"> </span>&lt;session-id&gt;
 </span></code></pre></div>
-<p>Fork：</p>
+<p>從指定的 Session 建立分支（Fork）：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>omp<span class="w"> </span>--fork<span class="w"> </span>&lt;session&gt;
 </span></code></pre></div>
 <hr>
@@ -6024,7 +6024,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

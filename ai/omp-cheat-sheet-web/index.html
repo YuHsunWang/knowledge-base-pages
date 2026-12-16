@@ -1519,7 +1519,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        開始前，筆電要先準備好
+        遠端操作前的筆電設定與執行條件
       
     </span>
   </a>
@@ -1541,7 +1541,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        在網頁裡能做的事
+        網頁操作
       
     </span>
   </a>
@@ -5500,7 +5500,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        開始前，筆電要先準備好
+        遠端操作前的筆電設定與執行條件
       
     </span>
   </a>
@@ -5522,7 +5522,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        在網頁裡能做的事
+        網頁操作
       
     </span>
   </a>
@@ -5690,11 +5690,11 @@
 
 <h1 id="omp">OMP 速查表（網頁）<a class="headerlink" href="#omp" title="Permanent link">¶</a></h1>
 <h2 id="_1">摘要<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>在其他電腦或手機上，只用瀏覽器控制筆電上的 OMP。這裡不用安裝任何東西；指令、檔案修改和測試都在筆電執行。筆電那端的指令請看 <a href="../omp-cheat-sheet/">OMP 指令速查表（本機）</a>。</p>
+<p>在其他電腦或手機上，只要用瀏覽器就能控制筆電上的 OMP，無須額外安裝軟體。OMP 會在筆電上執行指令、修改檔案和執行測試。筆電上的操作指令請看 <a href="../omp-cheat-sheet/">OMP 指令速查表（本機）</a>。</p>
 <blockquote>
 <p>資料基準：2026-11（已對照 v19.1.0 官方文件，本頁指令都還能用）。OMP 版本會變，實際行為以 <a href="https://github.com/can1357/oh-my-pi/blob/main/docs/collab.md">Collab 官方文件</a>為準。</p>
 </blockquote>
-<h2 id="_2">開始前，筆電要先準備好<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="_2">遠端操作前的筆電設定與執行條件<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5709,7 +5709,7 @@
 </tr>
 <tr>
 <td>筆電上的 OMP 正在執行</td>
-<td>OMP 關掉，Session 就不見了</td>
+<td>OMP 關掉就無法遠端連線，已儲存的 Session 仍可在本機續用</td>
 </tr>
 <tr>
 <td>已經開啟 Collab</td>
@@ -5736,8 +5736,8 @@
 </tr>
 </tbody>
 </table>
-<p>一個網址對應一個 Session。多個專案同時開時，每個專案有各自的網址。</p>
-<h2 id="_3">在網頁裡能做的事<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>一個網址對應一個 Session。同時開啟多個專案時，每個專案都有自己的網址。</p>
+<h2 id="_3">網頁操作<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -5761,7 +5761,7 @@
 </tbody>
 </table>
 <h2 id="prompt">常用 Prompt<a class="headerlink" href="#prompt" title="Permanent link">¶</a></h2>
-<p>看狀態，不改東西：</p>
+<p>查看專案狀態，不修改檔案：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>先查看目前 git status。
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>告訴我：
@@ -5774,12 +5774,12 @@
 <p>外出時問進度：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>現在進度到哪？
 </span></code></pre></div>
-<p>先分析，不動資料庫：</p>
+<p>先分析測試失敗的原因，暫不修改資料庫：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>分析目前失敗的 test。
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>先不要修改 database migration。
 </span></code></pre></div>
-<p>讀懂專案：</p>
+<p>了解專案架構：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>先閱讀整個專案架構。
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>不要修改任何檔案。
@@ -5793,7 +5793,7 @@
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>彼此之間的關係。
 </span></code></pre></div>
-<p>修 bug（先說計畫再動手）：</p>
+<p>修正 bug（修改前先說明計畫）：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>分析這個 bug。
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>要求：
@@ -5807,7 +5807,7 @@
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>7. 最後輸出 git diff summary
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>8. 不要 push
 </span></code></pre></div>
-<p>接著做功能：</p>
+<p>繼續開發功能：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>繼續完成 user dashboard。
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>完成後：
@@ -5826,7 +5826,7 @@
 <p>在他人管理的電腦或網路上使用時，必須遵守該環境的 IT、安全與資料處理政策。不應使用 OMP Collab 來規避明確禁止的外部工具、資料外傳限制或安全控制。</p>
 </div>
 <ul>
-<li>用完不需要時，離開 Session（<code>/leave</code>）。</li>
+<li>不再需要遠端操作時，請離開 Session（<code>/leave</code>）。</li>
 <li>不要在網頁裡貼出 API Key 或 Token。</li>
 </ul>
 <h2 id="_5">參考資料<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
@@ -5857,7 +5857,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

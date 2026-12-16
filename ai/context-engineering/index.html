@@ -5700,10 +5700,10 @@
 
 <h1 id="context-engineering-prompt-engineering">Context Engineering：超越 Prompt Engineering 的下一個前線<a class="headerlink" href="#context-engineering-prompt-engineering" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自外部來源（見文末），2026-06-19。Context engineering 被視為 prompt engineering 在生產環境的演化後繼者：從「調字句」升級為「設計模型看到的整個資訊環境」。</p>
+<p>整理自外部來源（見文末），2026-06-19。Context engineering 被視為 prompt engineering 在生產環境中的下一個發展階段，設計範圍從 prompt 的措辭擴及模型生成回應時能取得的所有資訊。</p>
 </blockquote>
 <h2 id="_1">一句話定義<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p><strong>Context engineering = 刻意設計與管理「模型在生成回應時所看到 / 知道的一切」。</strong> 它把整個 context window 當成一個要被工程化的設計面,而不只是把 prompt 的字句調好。</p>
+<p><strong>Context engineering 是有系統地設計與管理模型生成回應時能取得的所有資訊。</strong> 設計時除了斟酌 prompt 的措辭，也要規劃整個 context window 的內容。</p>
 <h2 id="prompt-engineering">與 Prompt Engineering 的四個差異<a class="headerlink" href="#prompt-engineering" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -5716,33 +5716,33 @@
 <tbody>
 <tr>
 <td><strong>範圍 Scope</strong></td>
-<td>聚焦「措辭」</td>
-<td>涵蓋所有輸入:prompt、system、範例、檢索資料、工具輸出、護欄、對話史</td>
+<td>聚焦於措辭</td>
+<td>涵蓋所有輸入，包括 prompt、system、範例、檢索資料、工具輸出、護欄與對話歷史</td>
 </tr>
 <tr>
 <td><strong>動態 Dynamics</strong></td>
-<td>相對靜態的模板</td>
-<td>執行期依當前 query 動態組裝</td>
+<td>使用相對靜態的模板</td>
+<td>執行時依當前 query 動態組裝 context</td>
 </tr>
 <tr>
 <td><strong>焦點 Focus</strong></td>
 <td><em>怎麼問</em></td>
-<td><em>要提供什麼資訊</em> 給模型</td>
+<td><em>要提供哪些資訊給模型</em></td>
 </tr>
 <tr>
 <td><strong>整合 Integration</strong></td>
-<td>把模型當孤立的文字處理器</td>
-<td>把工具、API、記憶納入迴圈,模型是大系統的一環</td>
+<td>將模型視為獨立的文字處理器</td>
+<td>將模型視為整體系統的一環，並把工具、API 與記憶納入執行迴圈</td>
 </tr>
 </tbody>
 </table>
-<p>一個比喻:prompt engineering 像導一場戲的某一幕,context engineering 是把整個舞台與道具都搭起來。</p>
+<p>執行時，context engineering 除了考慮如何提問，還要依當前 query 選取並組合模型需要的資訊。</p>
 <h2 id="context">Context 由什麼組成<a class="headerlink" href="#context" title="Permanent link">¶</a></h2>
-<p>模型生成時，context window 裡通常包含:</p>
+<p>模型生成回應時，context window 通常包含以下內容。</p>
 <ul>
 <li>System 指令 / 角色定義</li>
 <li>使用者 query</li>
-<li>檢索進來的外部知識（RAG）</li>
+<li>透過檢索取得的外部知識（RAG）</li>
 <li>對話歷史</li>
 <li>工具 / function schema</li>
 <li>記憶系統（短期 + 長期）</li>
@@ -5750,35 +5750,35 @@
 </ul>
 <h2 id="_2">五個核心管理技巧<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>選擇 / 相關性（Selection）</strong>：只放進相關資訊（相關性評分、向量相似度），避免分心。</li>
-<li><strong>壓縮（Compression）</strong>：把長歷史 / 長文件摘要成更短的表示,塞進有限視窗。</li>
-<li><strong>排序（Ordering）</strong>：階層化擺放,例如把持久的 system prompt 放在 context 最上方。</li>
-<li><strong>隔離（Isolation）</strong>：依角色切分（system / user / assistant）並用不同格式標記（JSON、bullet、tagged text）。</li>
-<li><strong>檢索整合（Retrieval）</strong>：用 RAG 注入即時事實 / 領域知識,讓輸出有所依據。</li>
+<li><strong>選擇 / 相關性（Selection）</strong>：依相關性評分或向量相似度篩選資訊，只保留相關內容，避免模型分心。</li>
+<li><strong>壓縮（Compression）</strong>：將冗長的對話歷史或文件整理成摘要，讓內容能放入有限的視窗。</li>
+<li><strong>排序（Ordering）</strong>：按層級安排資訊，例如將持續生效的 system prompt 放在 context 開頭。</li>
+<li><strong>隔離（Isolation）</strong>：依角色（system / user / assistant）區分內容，並用不同格式（JSON、bullet、tagged text）標記。</li>
+<li><strong>檢索整合（Retrieval）</strong>：透過 RAG 提供即時資訊或領域知識，讓模型的輸出有所依據。</li>
 </ol>
 <blockquote>
-<p><strong>和實作篇的四個槓桿怎麼對應</strong>：本篇這五項是「對 context 做哪些<strong>操作</strong>」的分類；<a href="../context-engineering-in-practice/">實作篇</a>的 Context Budget / Memory / Retrieval / Tool Result 壓縮則是「系統裡要建哪些<strong>機制</strong>」。對應關係：選擇＋檢索整合 → Retrieval；壓縮 → Context Budget 與 Tool Result 壓縮；排序與隔離屬於組裝手法，實作篇未單獨列為槓桿；而 <strong>Memory 是實作篇才出現的第五塊</strong>（跨 session 持久化），本篇未涵蓋。兩套並非競爭關係，讀完概念先看操作分類，要動手時照實作篇的機制搭。</p>
+<p><strong>五種操作與實作篇四種機制的關係</strong>：本篇依<strong>操作</strong>分類，<a href="../context-engineering-in-practice/">實作篇</a> 則從系統設計的角度說明要建置哪些<strong>機制</strong>。選擇與檢索整合對應 Retrieval，壓縮對應 Context Budget 與 Tool Result 壓縮。排序與隔離是組裝 context 的方法，實作篇未將兩者單獨列為機制。<strong>Memory 是實作篇才討論的第五個部分</strong>，負責跨 session 持久儲存資訊。理解這五種操作後，可參考實作篇搭配各種機制。</p>
 </blockquote>
 <h2 id="_3">三個常見失敗模式<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Context Rot（脈絡腐化）</strong>：context 變得很大時,模型對特定事實的回憶反而<strong>變差</strong>——資訊越多不一定越好。</li>
-<li><strong>Distraction（分心）</strong>：放進不相關內容,會讓模型給出離題答案。</li>
-<li><strong>Overflow（溢出）</strong>：資訊超過視窗,重要片段被丟棄或忽略。</li>
+<li><strong>Context Rot（脈絡腐化）</strong>：context 很長時，模型回想特定事實的能力反而會<strong>下降</strong>。資訊越多，效果不一定越好。</li>
+<li><strong>Distraction（分心）</strong>：加入不相關的內容會讓模型的回答偏離主題。</li>
+<li><strong>Overflow（溢出）</strong>：資訊量超過視窗容量時，重要片段會遭到捨棄或忽略。</li>
 </ul>
 <h2 id="_4">相關框架<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Model Context Protocol（MCP）</strong>：一個正在成形的標準,用一致方式向模型描述工具與能力。</li>
-<li><strong>Context engine</strong>：一個自動化層,在執行期即時編排所有 context 組裝（檢索、記憶、prompt 建構）。</li>
+<li><strong>Model Context Protocol（MCP）</strong>：一項正在成形的標準，讓系統能以一致的方式向模型描述工具與能力。</li>
+<li><strong>Context engine</strong>：負責組裝 context 的自動化層，在執行時即時協調檢索、記憶存取與 prompt 建構。</li>
 </ul>
 <h2 id="_5">核心啟示<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <blockquote>
 <p>「效能的提升,越來越不是來自更好的模型,而是來自更聰明的 context。」</p>
 </blockquote>
-<p>把模型當「資訊環境的工程」來做,而不是當黑箱來戳。</p>
+<p>設計模型的資訊環境時，要規劃模型能取得哪些資訊、這些資訊如何組織，避免只靠反覆試問來調整結果。</p>
 <h2 id="_6">與本庫其他筆記的關係<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <ul>
-<li>這是 <a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a> 的自然續集（從「怎麼問」擴到「給什麼」）。</li>
-<li>其中「檢索整合」這塊由 RAG 系列展開，入口是 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a>（該篇開頭有五站閱讀路徑）。</li>
+<li>本篇延續 <a href="../prompt-engineering-core-techniques/">Prompt Engineering 核心技術</a>，從「怎麼問」談到「要提供哪些資訊」。</li>
+<li>RAG 系列詳述檢索整合的方法，可從 <a href="../rag-retrieval-augmented-generation/">RAG 完整指南</a> 開頭的五站閱讀路徑讀起。</li>
 <li>記憶系統的類型、更新與腐化問題見 <a href="../agent-memory-systems/">Agent Memory 系統</a>。</li>
 </ul>
 <h2 id="_7">參考來源<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
@@ -5810,7 +5810,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

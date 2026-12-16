@@ -1671,7 +1671,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先分清楚：你在評什麼
+        評估對象與方法
       
     </span>
   </a>
@@ -1682,7 +1682,7 @@
   <a href="#rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RAG 評估：把檢索與生成拆開量
+        RAG 評估：分別衡量檢索與生成品質
       
     </span>
   </a>
@@ -1693,7 +1693,7 @@
   <a href="#agent-trajectory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Trajectory 評估：過程對不對，比結果對不對更難
+        Agent Trajectory 評估：工具呼叫與執行過程
       
     </span>
   </a>
@@ -1704,7 +1704,7 @@
   <a href="#golden-dataset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Golden Dataset：離線評估的地基
+        Golden Dataset：建立與維護離線測試集
       
     </span>
   </a>
@@ -1715,7 +1715,7 @@
   <a href="#llm-as-judge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LLM-as-Judge 的限制：好用，但別盡信
+        LLM-as-Judge 的系統性偏誤與緩解方法
       
     </span>
   </a>
@@ -1726,7 +1726,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一條最小可行的評估流水線〔實務〕
+        最小可行的評估流程〔實務〕
       
     </span>
   </a>
@@ -5498,7 +5498,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        先分清楚：你在評什麼
+        評估對象與方法
       
     </span>
   </a>
@@ -5509,7 +5509,7 @@
   <a href="#rag" class="md-nav__link">
     <span class="md-ellipsis">
       
-        RAG 評估：把檢索與生成拆開量
+        RAG 評估：分別衡量檢索與生成品質
       
     </span>
   </a>
@@ -5520,7 +5520,7 @@
   <a href="#agent-trajectory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Agent Trajectory 評估：過程對不對，比結果對不對更難
+        Agent Trajectory 評估：工具呼叫與執行過程
       
     </span>
   </a>
@@ -5531,7 +5531,7 @@
   <a href="#golden-dataset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Golden Dataset：離線評估的地基
+        Golden Dataset：建立與維護離線測試集
       
     </span>
   </a>
@@ -5542,7 +5542,7 @@
   <a href="#llm-as-judge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LLM-as-Judge 的限制：好用，但別盡信
+        LLM-as-Judge 的系統性偏誤與緩解方法
       
     </span>
   </a>
@@ -5553,7 +5553,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一條最小可行的評估流水線〔實務〕
+        最小可行的評估流程〔實務〕
       
     </span>
   </a>
@@ -5678,11 +5678,11 @@
 
 <h1 id="llm-evaluation-rag-agent-trajectorygolden-dataset-llm-as-judge">LLM Evaluation 實務：RAG 評估、Agent Trajectory、Golden Dataset 與 LLM-as-Judge 的限制<a class="headerlink" href="#llm-evaluation-rag-agent-trajectorygolden-dataset-llm-as-judge" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自評估框架官方文件與學術論文（見文末），2026-06-20。本頁是「<strong>怎麼評 LLM 系統</strong>」的實務地圖：分清楚你在評的是「最終答案」還是「過程」，挑對指標，並認清 LLM-as-judge 不是萬靈丹。</p>
-<p><strong>實證標記</strong>：〔論文〕= 出自學術論文；〔框架〕= 出自評估框架官方文件（RAGAS / LangSmith 等）；〔實務〕= 業界慣例或本人整理，未必是規範。預設 under-claim，拿不準的地方會明講。</p>
+<p>本文整理自評估框架官方文件與學術論文（見文末），資料截至 2026-06-20。<strong>評估 LLM 系統</strong>時，先釐清要評估的是最終答案還是執行過程，再選擇合適的指標。若採用 LLM-as-judge，還要考慮評審模型的偏誤。</p>
+<p><strong>實證標記</strong>：〔論文〕代表學術論文，〔框架〕代表評估框架的官方文件（RAGAS / LangSmith 等），〔實務〕代表業界慣例或我的整理，未必是規範。文中採保守解讀，並明確指出不確定之處。</p>
 </blockquote>
-<h2 id="_1">先分清楚：你在評什麼<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>評 LLM 系統最常見的錯，是把「不同層次的東西」用同一把尺量。先把對象拆開：〔實務〕</p>
+<h2 id="_1">評估對象與方法<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>評估 LLM 系統時，最常見的錯誤是用同一套標準衡量不同層次的表現。下表列出各類評估要回答的問題與常用方法。〔實務〕</p>
 <table>
 <thead>
 <tr>
@@ -5699,81 +5699,81 @@
 </tr>
 <tr>
 <td><strong>RAG 系統</strong></td>
-<td>檢索對不對？生成有沒有忠於來源？</td>
-<td>RAGAS 類指標（拆檢索/生成）</td>
+<td>是否檢索到相關資訊？生成的回答是否忠於來源？</td>
+<td>RAGAS 類指標（分別評估檢索與生成）</td>
 </tr>
 <tr>
 <td><strong>Agent 軌跡</strong></td>
-<td>過程中的每一步工具呼叫對不對？</td>
+<td>每一步的工具呼叫是否正確？</td>
 <td>trajectory match、step-level judge</td>
 </tr>
 <tr>
 <td><strong>離線回歸</strong></td>
-<td>改了東西有沒有變差？</td>
+<td>系統變更後，表現是否退步？</td>
 <td>golden dataset + 自動指標</td>
 </tr>
 </tbody>
 </table>
-<p>口訣：<strong>答案層看「結果」，agent 層看「過程」，回歸層看「有沒有退步」。</strong> 混在一起評，通常兩邊都評不準。〔實務〕</p>
-<h2 id="rag">RAG 評估：把檢索與生成拆開量<a class="headerlink" href="#rag" title="Permanent link">¶</a></h2>
-<p>RAG 出錯有兩種完全不同的來源——<strong>檢索沒撈到對的東西</strong>，或<strong>撈到了但生成亂講</strong>。好的評估要能分辨是哪一種。RAGAS 框架把這拆成四個核心指標：〔框架〕</p>
+<p><strong>評估答案時看結果，評估 Agent 時看執行過程，做回歸測試時看表現是否退步。</strong> 混在一起評估，通常很難準確判斷各層次的表現。〔實務〕</p>
+<h2 id="rag">RAG 評估：分別衡量檢索與生成品質<a class="headerlink" href="#rag" title="Permanent link">¶</a></h2>
+<p>RAG 系統出錯時，要區分兩種情況。可能是<strong>未檢索到所需資訊</strong>，也可能是<strong>已檢索到所需資訊，模型卻生成了缺乏依據的回答</strong>。RAGAS 框架用四個核心指標分別衡量這兩個環節。〔框架〕</p>
 <table>
 <thead>
 <tr>
 <th>指標</th>
-<th>量什麼</th>
+<th>評估內容</th>
 <th>對應環節</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Faithfulness（忠實度）</strong></td>
-<td>回答是否只根據檢索到的內容、沒有捏造</td>
+<td>回答是否完全依據檢索到的內容，有無捏造資訊</td>
 <td>生成</td>
 </tr>
 <tr>
 <td><strong>Answer Relevancy（答案相關性）</strong></td>
-<td>回答是否切題、有回應到問題</td>
+<td>回答是否切題、回應了使用者的問題</td>
 <td>生成</td>
 </tr>
 <tr>
 <td><strong>Context Precision（脈絡精確率）</strong></td>
-<td>撈回來的內容裡，有多少是真的相關</td>
+<td>檢索結果中有多少內容與問題相關</td>
 <td>檢索</td>
 </tr>
 <tr>
 <td><strong>Context Recall（脈絡召回率）</strong></td>
-<td>需要的相關資訊有多少被成功撈回</td>
+<td>檢索結果涵蓋了多少所需的相關資訊</td>
 <td>檢索</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>〔框架〕RAGAS 的設計賣點之一是<strong>多數指標不需大量人工標註的標準答案</strong>，可用 LLM 輔助計算——但這也意味著它繼承了 LLM-as-judge 的偏誤（見下節），數字要當「相對趨勢」看，不要當絕對真值。〔實務〕</p>
-<p>〔實務〕實務上 faithfulness 偏低 → 多半是 prompt 沒約束模型「只根據脈絡回答」或生成模型太愛自由發揮；context recall 偏低 → 是 chunking / 檢索 / reranking 的問題。先看是哪一類指標掉，再決定改哪一段，比盲調有效。詳見 <a href="../rag-advanced-techniques/">RAG 進階系列</a>。</p>
+<p>〔框架〕RAGAS 的一項優點是<strong>多數指標不需要大量人工標註的標準答案</strong>，可由 LLM 輔助計算。〔實務〕這也會引入 LLM-as-judge 的偏誤（見下文）。我建議用分數觀察相對趨勢，避免把分數當成絕對真值。</p>
+<p>〔實務〕Faithfulness 偏低，多半是因為 prompt 未要求模型「只根據脈絡回答」，或模型在生成時自行補充了缺乏依據的內容。Context Recall 偏低，問題則出在切分文件（chunking）、檢索或重新排序（reranking）。先確認哪一類指標下降，再調整對應環節，通常比盲目調整更有效。詳見 <a href="../rag-advanced-techniques/">RAG 進階系列</a>。</p>
 </blockquote>
-<h2 id="agent-trajectory">Agent Trajectory 評估：過程對不對，比結果對不對更難<a class="headerlink" href="#agent-trajectory" title="Permanent link">¶</a></h2>
-<p>Agent 會跨多步呼叫工具。只看最終結果會漏掉「<strong>結果對但過程亂</strong>」（瞎貓碰死耗子）與「<strong>過程合理但最後一步失誤</strong>」這兩種重要情況。所以 agent 要評<strong>軌跡（trajectory）</strong>——整串訊息與工具呼叫的序列。〔框架〕</p>
+<h2 id="agent-trajectory">Agent Trajectory 評估：工具呼叫與執行過程<a class="headerlink" href="#agent-trajectory" title="Permanent link">¶</a></h2>
+<p>Agent 會在多個步驟中呼叫工具。判斷執行過程是否正確，比判斷結果是否正確更難。只看最終結果，會忽略兩種情況：<strong>執行過程有誤，結果卻碰巧正確</strong>，或是<strong>過程合理，卻在最後一步出錯</strong>。因此，評估 Agent 時還要檢查<strong>軌跡（trajectory）</strong>，也就是完整的訊息與工具呼叫序列。〔框架〕</p>
 <p>常見做法分兩類：〔框架〕</p>
 <ul>
-<li><strong>Trajectory match（對標準軌跡比對）</strong>：把 agent 實際的工具呼叫序列，跟預期序列比對（嚴格逐步、或允許順序/超集）。適合有明確正解流程的任務。</li>
-<li><strong>LLM judge on trajectory</strong>：沒有單一標準流程時，用一個 LLM 評審判斷整串軌跡是否合理。靈活但繼承 judge 偏誤。</li>
+<li><strong>Trajectory match（標準軌跡比對）</strong>：比對 Agent 實際與預期的工具呼叫序列。可以嚴格逐步比對，也可以允許順序不同，或接受預期序列的超集。適合有明確標準流程的任務。</li>
+<li><strong>LLM judge on trajectory</strong>：任務沒有單一標準流程時，可由 LLM 評審判斷整段軌跡是否合理。這種方法較有彈性，但也會受到評審模型偏誤的影響。</li>
 </ul>
 <blockquote>
-<p>〔論文〕針對工具使用的評估還有更細的切法：BFCL（Berkeley Function-Calling Leaderboard）測「工具名稱與參數對不對」；τ-bench（Tool-Agent-User）則在<strong>模擬使用者互動</strong>的真實場景（如航空客服改票）測 agent，比單回合函式呼叫更接近實況。</p>
-<p>〔論文〕一個值得記住的限制：<strong>LLM 模擬的使用者並不是真人的可靠替身</strong>——用 LLM 扮演 user 來跑 agentic 評估，結果可能與真人測試系統性偏離。模擬 user 適合大量回歸，不能完全取代真人驗收。</p>
+<p>〔論文〕評估工具使用能力時，BFCL（Berkeley Function-Calling Leaderboard）檢查工具名稱與參數是否正確。τ-bench（Tool-Agent-User）則在航空客服改票等實際情境中，透過<strong>模擬使用者互動</strong>測試 Agent，比單回合函式呼叫更接近實際使用情況。</p>
+<p>〔論文〕<strong>LLM 模擬的使用者無法可靠地取代真人</strong>。由 LLM 扮演使用者來評估 Agent，結果可能與真人測試有系統性的差異。模擬使用者適合大規模回歸測試，無法完全取代真人驗收。</p>
 </blockquote>
-<h2 id="golden-dataset">Golden Dataset：離線評估的地基<a class="headerlink" href="#golden-dataset" title="Permanent link">¶</a></h2>
-<p>要能「改了東西、自動知道有沒有變差」，你需要一份<strong>golden dataset</strong>（黃金測試集）：一組固定的輸入 + 期望輸出/期望行為。〔實務〕</p>
-<p>建一份能用的 golden dataset，實務上注意：〔實務〕</p>
+<h2 id="golden-dataset">Golden Dataset：建立與維護離線測試集<a class="headerlink" href="#golden-dataset" title="Permanent link">¶</a></h2>
+<p>要在系統變更後自動檢查表現是否退步，需要一份 <strong>golden dataset</strong>（黃金測試集），其中包含一組固定的輸入，以及對應的預期輸出或行為。〔實務〕</p>
+<p>建立與維護 golden dataset 時，我建議注意以下幾點。〔實務〕</p>
 <ol>
-<li><strong>覆蓋真實分布</strong>：從真實 log 取樣，別只放工程師想得到的乾淨案例；要刻意納入難例、邊界、已知會出錯的 case。</li>
-<li><strong>標註成本是真成本</strong>：高品質標準答案要人標，貴。RAG 類指標部分可繞過標註，但 agent / 複雜任務多半繞不過。</li>
-<li><strong>會腐化</strong>：模型、prompt、資料來源一變，舊的期望輸出可能就過期；golden set 要當「會維護的資產」，不是寫一次就丟。</li>
-<li><strong>小而準 &gt; 大而髒</strong>：幾十個被仔細審過的案例，常比幾千個自動生成、沒人看過的案例更能抓到退步。</li>
+<li><strong>涵蓋實際使用分布</strong>：從真實使用紀錄取樣，除了工程師能預想到的理想情境，也要刻意納入難例、邊界案例與已知會出錯的情況。</li>
+<li><strong>估算標註成本</strong>：高品質的標準答案需要人工標註，成本較高。部分 RAG 指標可省去標註，但評估 Agent 或複雜任務時，多半仍需要人工標註。</li>
+<li><strong>持續更新</strong>：模型、prompt 或資料來源變更後，原本的預期輸出可能不再適用，需要持續維護測試集。</li>
+<li><strong>優先確保案例品質</strong>：幾十個仔細審核過的案例，往往比幾千個自動生成、未經審核的案例更能找出退步之處。</li>
 </ol>
-<h2 id="llm-as-judge">LLM-as-Judge 的限制：好用，但別盡信<a class="headerlink" href="#llm-as-judge" title="Permanent link">¶</a></h2>
-<p>用一個強模型當「評審」去打分，是現在最普及的自動評估法——便宜、可擴展、和人類偏好有一定相關。但它有<strong>系統性偏誤</strong>，且這些偏誤無法靠提示完全消除：〔論文〕</p>
+<h2 id="llm-as-judge">LLM-as-Judge 的系統性偏誤與緩解方法<a class="headerlink" href="#llm-as-judge" title="Permanent link">¶</a></h2>
+<p>由能力較強的模型擔任評審，是目前最普及的自動評估方法。這種方法成本低、容易擴大規模，評分與人類偏好也有一定的相關性。不過，評審模型有<strong>系統性偏誤</strong>，單靠調整提示無法完全消除。〔論文〕</p>
 <table>
 <thead>
 <tr>
@@ -5795,27 +5795,27 @@
 </tr>
 <tr>
 <td><strong>Self-enhancement / self-preference（自我偏好）</strong></td>
-<td>給「自己或同源模型的輸出」打更高分</td>
-<td>約 10–25% 的自我偏好；強模型上更明顯〔論文〕</td>
+<td>對自己或同源模型的輸出給予較高分數</td>
+<td>約 10–25% 的自我偏好，在強模型上更明顯〔論文〕</td>
 </tr>
 </tbody>
 </table>
-<p><strong>緩解（只能部分緩解，不能根除）</strong>：〔論文〕〔實務〕
-- 隨機化答案順序、跑兩個方向再平均 → 壓 position bias。
-- 在評分準則裡明確「不因長度加分」、必要時懲罰冗長 → 壓 verbosity bias。
-- <strong>用與受測模型不同來源的模型當評審</strong> → 壓 self-preference bias（這條最重要，別讓模型評自己）。
-- 給結構化評分準則（rubric）+ 要求逐項理由，比讓它直接吐一個分數穩。</p>
+<p><strong>以下方法只能部分緩解偏誤。</strong>〔論文〕〔實務〕
+- 隨機排列答案，再分別以兩種順序評分並取平均，以降低位置偏誤。
+- 在評分準則中明訂「不因長度加分」，必要時對冗長的回答扣分，以降低冗長偏誤。
+- <strong>選用與受測模型來源不同的評審模型</strong>，以降低自我偏好。我認為最重要的是避免讓模型評自己的回答。
+- 提供結構化評分準則（rubric），並要求評審逐項說明理由，比只要求給出總分更穩定。</p>
 <blockquote>
-<p>〔實務〕底線心法：LLM-as-judge 是<strong>篩選與相對排序</strong>的好工具，不是絕對真值來源。高風險決策（上線與否、模型汰換）至少要有一層人工抽查；judge 的分數要定期拿真人標註做校準，否則你會在一個有偏的尺上持續最佳化。</p>
+<p>〔實務〕LLM-as-judge 適合用來<strong>篩選與排序</strong>，評分不宜視為絕對真值。決定是否上線或汰換模型等高風險事項時，至少要安排一層人工抽查。也要定期用人工標註結果校準評審模型，否則系統會持續朝有偏誤的評分標準最佳化。</p>
 </blockquote>
-<h2 id="_2">一條最小可行的評估流水線〔實務〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="_2">最小可行的評估流程〔實務〕<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong>定義成功</strong>：先寫清楚「好」長什麼樣（rubric），再談指標。</li>
-<li><strong>建小而準的 golden set</strong>：從真實 log 取樣，含難例。</li>
-<li><strong>分層評</strong>：RAG 拆檢索/生成；agent 評軌跡；最終答案才上 judge。</li>
-<li><strong>judge 去偏</strong>：換源模型、隨機順序、rubric + 理由。</li>
-<li><strong>人工校準</strong>：定期用真人標註校 judge，抓漂移。</li>
-<li><strong>回歸把關</strong>：每次改動對 golden set 重跑，看有沒有退步。</li>
+<li><strong>定義成功條件</strong>：先寫明評分準則（rubric），再選擇指標。</li>
+<li><strong>建立小規模、高品質的測試集</strong>：從真實使用紀錄取樣，並納入難例。</li>
+<li><strong>分層評估</strong>：分別評估 RAG 的檢索與生成品質，檢查 Agent 的軌跡，最後才用評審模型評估最終答案。</li>
+<li><strong>降低評審偏誤</strong>：選用不同來源的評審模型，隨機排列答案，提供評分準則並要求說明理由。</li>
+<li><strong>人工校準</strong>：定期用人工標註結果校準評審模型，檢查評分是否漂移。</li>
+<li><strong>回歸測試</strong>：每次變更後都用同一份 golden dataset 重跑測試，檢查表現是否退步。</li>
 </ol>
 <h2 id="_3">延伸閱讀（本站）<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
@@ -5859,7 +5859,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年8月8日 15:52:02 UTC">2026年8月8日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     

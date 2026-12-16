@@ -1909,7 +1909,7 @@
   <a href="#progressive-disclosure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心架構:漸進揭露（Progressive Disclosure）
+        漸進揭露（Progressive Disclosure）的三層載入機制
       
     </span>
   </a>
@@ -1928,10 +1928,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
       
-        各平台怎麼用（有差異,別搞混）
+        各平台的 Skill 設定與執行環境
       
     </span>
   </a>
@@ -1939,7 +1939,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         安全提醒
@@ -1950,10 +1950,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼對你有用
+        文件製作與 Agent 設計
       
     </span>
   </a>
@@ -1961,7 +1961,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5498,7 +5498,7 @@
   <a href="#progressive-disclosure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        核心架構:漸進揭露（Progressive Disclosure）
+        漸進揭露（Progressive Disclosure）的三層載入機制
       
     </span>
   </a>
@@ -5517,10 +5517,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#skill" class="md-nav__link">
     <span class="md-ellipsis">
       
-        各平台怎麼用（有差異,別搞混）
+        各平台的 Skill 設定與執行環境
       
     </span>
   </a>
@@ -5528,7 +5528,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         安全提醒
@@ -5539,10 +5539,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#agent" class="md-nav__link">
     <span class="md-ellipsis">
       
-        為什麼對你有用
+        文件製作與 Agent 設計
       
     </span>
   </a>
@@ -5550,7 +5550,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         參考來源
@@ -5656,11 +5656,11 @@
 
 <h1 id="anthropic-agent-skills-document-skillspdf-docx-pptx-xlsx">Anthropic Agent Skills 與官方 Document Skills（PDF / DOCX / PPTX / XLSX）<a class="headerlink" href="#anthropic-agent-skills-document-skillspdf-docx-pptx-xlsx" title="Permanent link">¶</a></h1>
 <blockquote>
-<p>整理自 Claude 官方文件與 <code>anthropics/skills</code> repo（見文末），2026-06-19。資料基準 2026-11（重新對照官方文件）。介紹 Agent Skills 的運作原理（漸進揭露架構）與最實用的官方 Document Skills。</p>
+<p>本文整理自 Claude 官方文件與 <code>anthropics/skills</code> repo（見文末），2026-06-19。資料基準為 2026-11（重新對照官方文件）。本文介紹 Agent Skills 如何透過漸進揭露分層載入內容，以及各平台使用官方 Document Skills 的方式。</p>
 </blockquote>
 <h2 id="agent-skill">什麼是 Agent Skill<a class="headerlink" href="#agent-skill" title="Permanent link">¶</a></h2>
-<p><strong>Skill = 一個資料夾</strong>,內含指令、腳本、資源,Claude 在相關時<strong>按需載入</strong>,把通用 agent 變成特定領域的專家。標準見 <a href="https://agentskills.io">agentskills.io</a>。</p>
-<p>每個 skill 必有一個 <code>SKILL.md</code>:</p>
+<p>每個 <strong>Skill</strong> 都是一個資料夾，內含指令、腳本與資源。Claude 會依任務需求<strong>載入相關內容</strong>，讓通用 agent 能依照特定領域的流程處理任務。標準見 <a href="https://agentskills.io">agentskills.io</a>。</p>
+<p>每個 skill 都必須包含一個 <code>SKILL.md</code>，格式如下。</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nn">---</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pdf-processing</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Extract text and tables from PDFs, fill forms, merge documents. Use when working with PDF files.</span>
@@ -5670,9 +5670,9 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1">## Instructions</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p p-Indicator">[</span><span class="nv">Claude 要遵循的步驟</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
-<p><code>name</code>：≤64 字、僅小寫+數字+連字號、不可含 <code>claude</code>/<code>anthropic</code>。<code>description</code>：≤1024 字,要寫清楚「做什麼 + 何時用」。</p>
-<h2 id="progressive-disclosure">核心架構:漸進揭露（Progressive Disclosure）<a class="headerlink" href="#progressive-disclosure" title="Permanent link">¶</a></h2>
-<p>這是 Skills 省 token 的關鍵——分三層載入:</p>
+<p><code>name</code> 最多 64 字，只能使用小寫字母、數字和連字號，且不可包含 <code>claude</code> 或 <code>anthropic</code>。<code>description</code> 最多 1024 字，應清楚說明「做什麼 + 何時用」。</p>
+<h2 id="progressive-disclosure">漸進揭露（Progressive Disclosure）的三層載入機制<a class="headerlink" href="#progressive-disclosure" title="Permanent link">¶</a></h2>
+<p>Skills 將內容分成三層，依使用時機載入，以節省 token。</p>
 <table>
 <thead>
 <tr>
@@ -5685,8 +5685,8 @@
 <tbody>
 <tr>
 <td><strong>L1 Metadata</strong></td>
-<td>啟動就載（一直在）</td>
-<td>每 skill 約 100 tok</td>
+<td>啟動時載入，持續保留在 context 中</td>
+<td>每個 skill 約 100 tok</td>
 <td><code>name</code> + <code>description</code></td>
 </tr>
 <tr>
@@ -5697,15 +5697,15 @@
 </tr>
 <tr>
 <td><strong>L3 Resources / Code</strong></td>
-<td>用到才載</td>
+<td>需要時才載入</td>
 <td>實質無上限</td>
-<td>額外 md、腳本、資料;<strong>腳本經 bash 執行,程式碼本身不進 context,只回傳輸出</strong></td>
+<td>額外的 md 檔、腳本與資料。<strong>腳本透過 bash 執行，只有輸出會回傳給模型，程式碼本身不會進入 context</strong></td>
 </tr>
 </tbody>
 </table>
-<p>所以你可以裝<strong>很多</strong> skill 而幾乎不吃 context(平時只有 L1 的描述在),用到哪個才把它的內文與資源拉進來。腳本走 bash 執行、只回結果,比讓模型即時生成等效程式碼更省也更可靠。</p>
+<p>即使安裝多個 skill，平時也只有各自的 L1 metadata 會占用 context。Claude 在觸發某個 skill 時才載入其指令，需要其他資源時再載入。透過 bash 執行既有腳本、只回傳結果，比讓模型即時生成等效的程式碼更省 token，也更可靠。</p>
 <h2 id="document-skills">官方 Document Skills<a class="headerlink" href="#document-skills" title="Permanent link">¶</a></h2>
-<p>直接從 agent 生成/編修 Office 檔,生產級:</p>
+<p>Agent 可透過官方 Document Skills 直接建立或編輯 Office 文件與 PDF。</p>
 <table>
 <thead>
 <tr>
@@ -5716,46 +5716,46 @@
 <tbody>
 <tr>
 <td><strong>PPTX</strong></td>
-<td>建簡報、編輯投影片、分析簡報內容</td>
+<td>建立簡報、編輯投影片、分析簡報內容</td>
 </tr>
 <tr>
 <td><strong>XLSX</strong></td>
-<td>建試算表、分析資料、產生含圖表的報告</td>
+<td>建立試算表、分析資料、產生含圖表的報告</td>
 </tr>
 <tr>
 <td><strong>DOCX</strong></td>
-<td>建/編輯 Word 文件、排版</td>
+<td>建立、編輯 Word 文件與調整版面</td>
 </tr>
 <tr>
 <td><strong>PDF</strong></td>
-<td>抽取/填表/合併、產生格式化 PDF 報告</td>
+<td>擷取內容、填寫表單、合併檔案、產生格式化的 PDF 報告</td>
 </tr>
 </tbody>
 </table>
-<p>授權:<strong>Document skills 為 source-available（非開源)</strong>,作為複雜生產級 skill 的參考;repo 內多數其他 skill 為 Apache 2.0。</p>
-<h2 id="_1">各平台怎麼用（有差異,別搞混）<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p><strong>Document Skills 採用 source-available 授權（原始碼可供查閱，非開源）</strong>。開發供生產環境使用的複雜 skill 時，可參考這些實作。repo 中多數其他 skill 採用 Apache 2.0 授權。</p>
+<h2 id="skill">各平台的 Skill 設定與執行環境<a class="headerlink" href="#skill" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Claude API</strong>：在 <code>container.skills</code> 列出 skill 的 <code>type</code> 和 <code>skill_id</code>（pre-built 如 <code>pptx</code>/<code>xlsx</code>/<code>docx</code>/<code>pdf</code>,自訂的經 <code>/v1/skills</code> 上傳),並開啟 code execution tool。跑在 code execution container,<strong>無網路、不能裝套件</strong>。上傳的自訂 skill 整個 workspace 共用。（2026-11：官方文件已不再列 beta header。）</li>
-<li><strong>claude.ai</strong>：建立文件時 pre-built skills 已在背景運作;自訂 skill 以 zip 上傳（Pro/Max/Ultra/Team/Enterprise,要開 code execution）。</li>
-<li><strong>Claude Code</strong>：<strong>只吃 Custom Skills</strong>（檔案系統式,放 <code>~/.claude/skills/</code> 或專案 <code>.claude/skills/</code>,有完整網路權限)。官方文件明說內建的 document skills 不在 Claude Code 裡（Claude Code 只內建 Claude API skill）;但 <code>anthropics/skills</code> repo 裡的版本可經 plugin 安裝:
+<li><strong>Claude API</strong>：在 <code>container.skills</code> 列出各 skill 的 <code>type</code> 和 <code>skill_id</code>，並啟用 code execution tool。預建 skill 包括 <code>pptx</code>、<code>xlsx</code>、<code>docx</code> 和 <code>pdf</code>。自訂 skill 透過 <code>/v1/skills</code> 上傳後，整個 workspace 都能使用。Skill 在 code execution container 中執行，<strong>無法連網或安裝套件</strong>。（截至 2026-11，官方文件已不再列出 beta header。）</li>
+<li><strong>claude.ai</strong>：建立文件時，預建 skill 已在背景執行。自訂 skill 以 zip 檔上傳（適用於 Pro/Max/Ultra/Team/Enterprise，需啟用 code execution）。</li>
+<li><strong>Claude Code</strong>：<strong>僅支援 Custom Skills</strong>，透過檔案系統載入，存放於 <code>~/.claude/skills/</code> 或專案的 <code>.claude/skills/</code>，具備完整網路權限。官方文件指出，Claude Code 只內建 Claude API skill，未內建 Document Skills。可透過 plugin 安裝 <code>anthropics/skills</code> repo 中的版本。
   <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/plugin marketplace add anthropics/skills
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/plugin install document-skills@anthropic-agent-skills
 </span></code></pre></div>
-  之後直接喊:「用 PPTX skill 把這份大綱做成簡報」。</li>
+  安裝後，就可以直接說「用 PPTX skill 把這份大綱做成簡報」。</li>
 </ul>
-<p>⚠️ Custom skill <strong>不跨平台同步</strong>:claude.ai、API、Claude Code 各自管理上傳。Claude Code 的 skill 可以包成 plugin 分享。</p>
-<p><code>anthropics/skills</code> repo 在 2026-11 共有 19 個 skill,除了四個 document skills,還有 <code>mcp-builder</code>、<code>skill-creator</code>、<code>frontend-design</code>、<code>webapp-testing</code>、<code>claude-api</code> 等。</p>
-<h2 id="_2">安全提醒<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>只用<strong>可信來源</strong>的 skill（自製或 Anthropic 官方)。惡意 skill 能指使 Claude 執行與宣稱用途不符的工具/程式碼,造成資料外洩或未授權存取。用第三方 skill 前<strong>逐檔審查</strong>(SKILL.md、腳本、會不會對外連網)。把裝 skill 當成「裝軟體」看待。</p>
-<h2 id="_3">為什麼對你有用<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>⚠️ 自訂 skill <strong>不會跨平台同步</strong>，需在 claude.ai、API 和 Claude Code 分別管理。Claude Code 的 skill 可封裝成 plugin 分享。</p>
+<p>截至 2026-11，<code>anthropics/skills</code> repo 共有 19 個 skill。除了四個 Document Skills，還包括 <code>mcp-builder</code>、<code>skill-creator</code>、<code>frontend-design</code>、<code>webapp-testing</code>、<code>claude-api</code> 等。</p>
+<h2 id="_1">安全提醒<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>安裝 skill 時，應比照安裝軟體的方式審查，只使用<strong>來源可信</strong>的 skill（自製或 Anthropic 官方提供）。惡意 skill 能指使 Claude 呼叫工具或執行程式碼，做出與宣稱用途不符的操作，造成資料外洩或未授權存取。使用第三方 skill 前，應<strong>逐檔審查</strong> SKILL.md 和腳本，並確認是否會對外連網。</p>
+<h2 id="agent">文件製作與 Agent 設計<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
 <ul>
-<li>做研究報告 / KB / 簡報時,<strong>PPTX、XLSX、PDF skill</strong> 可直接從資料或大綱產出檔案。</li>
-<li>「漸進揭露」這個架構觀念,和 <a href="../context-engineering/">Context Engineering</a> 的「只放當下需要的 context」是同一套思路——值得套進自己的 agent 設計。</li>
+<li>製作研究報告、整理知識庫（KB）或準備簡報時，<strong>PPTX、XLSX、PDF skill</strong> 可直接根據資料或大綱產出檔案。</li>
+<li>漸進揭露和 <a href="../context-engineering/">Context Engineering</a> 都強調「只放當下需要的 context」。設計自己的 agent 時，也可以採用這項原則。</li>
 </ul>
-<h2 id="_4">參考來源<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_2">參考來源<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills — Claude 官方文件</a>（架構與平台差異主要依據）</li>
-<li><a href="https://github.com/anthropics/skills">anthropics/skills — GitHub</a>（官方 skill repo、Document skills、授權)</li>
+<li><a href="https://github.com/anthropics/skills">anthropics/skills — GitHub</a>（官方 skill repo、Document Skills、授權）</li>
 <li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">Equipping agents for the real world with Agent Skills — Anthropic Engineering</a>（延伸）</li>
 </ul>
 
@@ -5780,7 +5780,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月22日 10:14:18 UTC">2026年11月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
   </span>
 
     
