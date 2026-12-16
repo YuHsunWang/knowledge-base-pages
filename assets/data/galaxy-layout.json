@@ -2,10 +2,10 @@
   "ai": {
     "g1": {
       "anchorId": "prompt-context",
-      "x": 0.18,
-      "y": 0.2,
+      "x": 0.16,
+      "y": 0.24,
       "mobile": {
-        "x": 0.34,
+        "x": 0.32,
         "y": 0.11
       },
       "size": "medium",
@@ -13,77 +13,110 @@
     },
     "g2": {
       "anchorId": "cost-tokens",
-      "x": 0.29,
-      "y": 0.79,
+      "x": 0.38,
+      "y": 0.81,
       "mobile": {
-        "x": 0.66,
-        "y": 0.76
+        "x": 0.81,
+        "y": 0.48
       },
       "size": "medium",
       "kind": "domain"
     },
     "g3": {
       "anchorId": "rag-systems",
-      "x": 0.5,
-      "y": 0.17,
+      "x": 0.16,
+      "y": 0.65,
       "mobile": {
-        "x": 0.66,
-        "y": 0.24
+        "x": 0.82,
+        "y": 0.12
       },
       "size": "major",
       "kind": "domain"
     },
     "g4": {
       "anchorId": "agent-engineering",
-      "x": 0.82,
-      "y": 0.2,
+      "x": 0.38,
+      "y": 0.14,
       "mobile": {
-        "x": 0.34,
-        "y": 0.37
+        "x": 0.29,
+        "y": 0.26
       },
       "size": "major",
       "kind": "domain"
     },
     "g5": {
       "anchorId": "evaluation-memory-observability",
-      "x": 0.16,
-      "y": 0.51,
+      "x": 0.38,
+      "y": 0.35,
       "mobile": {
-        "x": 0.66,
-        "y": 0.5
+        "x": 0.81,
+        "y": 0.31
       },
       "size": "medium",
       "kind": "domain"
     },
     "g6": {
       "anchorId": "claude-code-mcp",
-      "x": 0.84,
-      "y": 0.51,
+      "x": 0.64,
+      "y": 0.23,
       "mobile": {
         "x": 0.34,
-        "y": 0.63
+        "y": 0.57
       },
       "size": "major",
       "kind": "domain"
     },
     "g7": {
       "anchorId": "knowledge-base-ops",
-      "x": 0.71,
-      "y": 0.79,
+      "x": 0.88,
+      "y": 0.65,
       "mobile": {
-        "x": 0.34,
-        "y": 0.89
+        "x": 0.29,
+        "y": 0.93
       },
       "size": "medium",
       "kind": "domain"
     },
     "g8": {
       "anchorId": "agent-production",
-      "x": 0.5,
-      "y": 0.84,
+      "x": 0.38,
+      "y": 0.58,
       "mobile": {
-        "x": 0.66,
-        "y": 0.89
+        "x": 0.29,
+        "y": 0.41
+      },
+      "size": "medium",
+      "kind": "domain"
+    },
+    "g9": {
+      "anchorId": "omp-remote-coding",
+      "x": 0.64,
+      "y": 0.48,
+      "mobile": {
+        "x": 0.8,
+        "y": 0.65
+      },
+      "size": "major",
+      "kind": "domain"
+    },
+    "g10": {
+      "anchorId": "pr-code-review",
+      "x": 0.64,
+      "y": 0.76,
+      "mobile": {
+        "x": 0.26,
+        "y": 0.79
+      },
+      "size": "medium",
+      "kind": "domain"
+    },
+    "g11": {
+      "anchorId": "skills-mcp",
+      "x": 0.88,
+      "y": 0.35,
+      "mobile": {
+        "x": 0.8,
+        "y": 0.87
       },
       "size": "medium",
       "kind": "domain"

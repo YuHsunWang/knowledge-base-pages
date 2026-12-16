@@ -71,9 +71,12 @@ def nav_groups(section, nav_title):
     )
     if not match:
         return {}
+    # AI 在站區與地圖分組之間多一層大類。
+    group_indent = 10 if section == "ai" else 6
+    group_pattern = re.compile(" " * group_indent + r"- ([^:\n]+):\s*$")
     groups, current = {}, None
     for line in match.group(1).split("\n"):
-        group = re.match(r"^\s{6}- ([^:\n]+):\s*$", line)
+        group = group_pattern.match(line)
         if group:
             current = group.group(1).strip()
             groups[current] = []
@@ -90,10 +93,11 @@ def nav_groups(section, nav_title):
 def nav_clusters(section):
     """從 mkdocs.yml 取「文章 slug → 所屬子系列名稱」。
 
-    子系列是分組底下再巢狀一層的 nav 群組（例如 Agent 工程 → OMP 系列）；
+    子系列是地圖分組底下再巢狀一層的 nav 群組。
     Galaxy 把同一子系列畫成同一個星座。不在子系列裡的文章不列入。
     """
     cfg = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    cluster_depth = 4 if section == "ai" else 3
     clusters, stack = {}, []
     for line in cfg.split("\n"):
         entry = re.match(r"^(\s+)- ([^:\n]+):\s*(\S*)\s*$", line)
@@ -102,7 +106,7 @@ def nav_clusters(section):
         indent, label, target = len(entry.group(1)), entry.group(2).strip(), entry.group(3)
         stack = [(i, name) for i, name in stack if i < indent]
         article = re.fullmatch(rf"{re.escape(section)}/([a-z0-9-]+)\.md", target)
-        if article and len(stack) >= 3:
+        if article and len(stack) >= cluster_depth:
             clusters[article.group(1)] = re.sub(r"^\d+\s*·\s*", "", stack[-1][1])
         elif not target:
             stack.append((indent, label))
@@ -332,24 +336,30 @@ ML_EDGES = [
 
 # ─────────────────────── 3. AI Engineering ───────────────────────
 AI_NODES = [
-    ("g1", "a", "Prompt 與 Context 工程", "餵給模型什麼", None),
-    ("g2", "a", "成本與 Token 優化", "餵得省一點", None),
-    ("g3", "b", "RAG 與檢索系統", "讓模型讀到外部知識", None),
-    ("g4", "b", "Agent 工程", "讓模型會用工具、能自主", None),
-    ("g5", "c", "評估、記憶與觀測", "知道它到底做得好不好", None),
-    ("g6", "c", "Claude Code / Skills / MCP", "實際落地的工具鏈", None),
-    ("g7", "c", "用 AI 維護知識庫", "本站自己的用例", None),
-    ("g8", "c", "Agent 上線：安全、身分與長時間執行", "讓 agent 安全地長時間跑", None),
+    ("g1", "a", "Prompt 與 Context 工程", "設計提示詞與配置上下文", None),
+    ("g3", "a", "RAG 與檢索系統", "讓模型讀到外部知識", None),
+    ("g4", "b", "Agent 架構與記憶", "串接工具、保存狀態與協調多個 Agent", None),
+    ("g5", "b", "觀測、評估與測試", "追蹤執行過程並驗證系統表現", None),
+    ("g8", "b", "安全、授權與長時間執行", "控管工具權限與處理任務中斷", None),
+    ("g2", "b", "成本與 Token 優化", "衡量用量並降低推論成本", None),
+    ("g6", "c", "Coding Agent 工作流與準則", "規劃開發流程與程式撰寫準則", None),
+    ("g9", "c", "OMP 遠端 Coding Agent", "從瀏覽器操作本機 Agent", None),
+    ("g10", "c", "PR 與 Code Review", "安排自動檢查與人工審查", None),
+    ("g11", "d", "Skills 與 MCP", "擴充 Agent 能力與串接外部工具", None),
+    ("g7", "d", "用 AI 維護知識庫", "以 Obsidian 為例建立維護規則", None),
 ]
 AI_EDGES = [
     {"from": "g1", "to": "g3"},
     {"from": "g1", "to": "g4"},
     {"from": "g3", "to": "g5"},
     {"from": "g4", "to": "g5"},
-    {"from": "g4", "to": "g6"},
-    {"from": "g2", "to": "g4", "style": "dashed"},
-    {"from": "g6", "to": "g7", "style": "dashed"},
     {"from": "g4", "to": "g8"},
+    {"from": "g5", "to": "g2", "style": "dashed"},
+    {"from": "g4", "to": "g6"},
+    {"from": "g6", "to": "g9", "style": "dashed"},
+    {"from": "g6", "to": "g10"},
+    {"from": "g6", "to": "g11", "style": "dashed"},
+    {"from": "g11", "to": "g7"},
 ]
 
 # ─────────────────────── 4. Trading Research ───────────────────────
@@ -532,9 +542,10 @@ def main():
     )
     build_section(
         "ai", AI_NODES, AI_EDGES,
-        [{"key": "a", "title": "輸入", "sub": "餵給模型什麼"},
-         {"key": "b", "title": "系統", "sub": "讓它讀得到、做得到"},
-         {"key": "c", "title": "營運", "sub": "評估、工具鏈與維運"}],
+        [{"key": "a", "title": "模型與知識輸入", "sub": "提示詞、上下文與檢索"},
+         {"key": "b", "title": "Agent 系統設計與維運", "sub": "架構、評估、安全與成本"},
+         {"key": "c", "title": "AI 輔助軟體開發", "sub": "開發流程、遠端操作與審查"},
+         {"key": "d", "title": "工具擴充與知識管理", "sub": "Skills、MCP 與知識庫"}],
         "map-ai-engineering.json",
         "滑過節點看主題之間的依賴，點文章看它涵蓋什麼，並可直接前往。",
         nav_groups("ai", "AI Engineering"),

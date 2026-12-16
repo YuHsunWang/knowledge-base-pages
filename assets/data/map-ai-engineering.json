@@ -8,18 +8,23 @@
  "columns": [
   {
    "key": "a",
-   "title": "輸入",
-   "sub": "餵給模型什麼"
+   "title": "模型與知識輸入",
+   "sub": "提示詞、上下文與檢索"
   },
   {
    "key": "b",
-   "title": "系統",
-   "sub": "讓它讀得到、做得到"
+   "title": "Agent 系統設計與維運",
+   "sub": "架構、評估、安全與成本"
   },
   {
    "key": "c",
-   "title": "營運",
-   "sub": "評估、工具鏈與維運"
+   "title": "AI 輔助軟體開發",
+   "sub": "開發流程、遠端操作與審查"
+  },
+  {
+   "key": "d",
+   "title": "工具擴充與知識管理",
+   "sub": "Skills、MCP 與知識庫"
   }
  ],
  "nodes": [
@@ -27,7 +32,7 @@
    "id": "g1",
    "column": "a",
    "name": "Prompt 與 Context 工程",
-   "desc": "餵給模型什麼",
+   "desc": "設計提示詞與配置上下文",
    "items": [
     "prompt-engineering-core-techniques",
     "context-engineering",
@@ -36,20 +41,8 @@
    ]
   },
   {
-   "id": "g2",
-   "column": "a",
-   "name": "成本與 Token 優化",
-   "desc": "餵得省一點",
-   "items": [
-    "prompt-caching-cost-latency",
-    "9router-ai-router-token-saver",
-    "caveman-token-compression-skill",
-    "rtk-tokscale-token-tooling"
-   ]
-  },
-  {
    "id": "g3",
-   "column": "b",
+   "column": "a",
    "name": "RAG 與檢索系統",
    "desc": "讓模型讀到外部知識",
    "items": [
@@ -64,14 +57,69 @@
   {
    "id": "g4",
    "column": "b",
-   "name": "Agent 工程",
-   "desc": "讓模型會用工具、能自主",
+   "name": "Agent 架構與記憶",
+   "desc": "串接工具、保存狀態與協調多個 Agent",
    "items": [
     "structured-output-and-tool-use",
+    "agent-memory-systems",
+    "multi-agent-orchestration"
+   ]
+  },
+  {
+   "id": "g5",
+   "column": "b",
+   "name": "觀測、評估與測試",
+   "desc": "追蹤執行過程並驗證系統表現",
+   "items": [
+    "agent-observability",
+    "llm-evaluation-in-practice",
+    "llm-evaluation-advanced",
+    "ai-agent-harness-engineering"
+   ]
+  },
+  {
+   "id": "g8",
+   "column": "b",
+   "name": "安全、授權與長時間執行",
+   "desc": "控管工具權限與處理任務中斷",
+   "items": [
     "ai-agent-security-and-permissions",
+    "agent-skill-supply-chain-security",
+    "agent-workload-identity-authorization",
+    "long-running-agents-async-tools"
+   ]
+  },
+  {
+   "id": "g2",
+   "column": "b",
+   "name": "成本與 Token 優化",
+   "desc": "衡量用量並降低推論成本",
+   "items": [
+    "prompt-caching-cost-latency",
+    "9router-ai-router-token-saver",
+    "caveman-token-compression-skill",
+    "rtk-tokscale-token-tooling"
+   ]
+  },
+  {
+   "id": "g6",
+   "column": "c",
+   "name": "Coding Agent 工作流與準則",
+   "desc": "規劃開發流程與程式撰寫準則",
+   "items": [
     "coding-agent-workflow-sop",
-    "ai-agent-harness-engineering",
-    "multi-agent-orchestration",
+    "claude-code-coding-guidelines",
+    "claude-code-discipline-frameworks",
+    "superpowers-claude-code-skills",
+    "ponytail-lazy-senior-dev-skill"
+   ]
+  },
+  {
+   "id": "g9",
+   "column": "c",
+   "name": "OMP 遠端 Coding Agent",
+   "desc": "從瀏覽器操作本機 Agent",
+   "items": [
     "omp-remote-coding-agent-guide",
     "omp-models-and-daily-coding",
     "omp-collab-remote-control",
@@ -82,55 +130,36 @@
    ]
   },
   {
-   "id": "g5",
+   "id": "g10",
    "column": "c",
-   "name": "評估、記憶與觀測",
-   "desc": "知道它到底做得好不好",
+   "name": "PR 與 Code Review",
+   "desc": "安排自動檢查與人工審查",
    "items": [
-    "agent-memory-systems",
-    "agent-observability",
-    "llm-evaluation-in-practice",
-    "llm-evaluation-advanced"
-   ]
-  },
-  {
-   "id": "g6",
-   "column": "c",
-   "name": "Claude Code / Skills / MCP",
-   "desc": "實際落地的工具鏈",
-   "items": [
-    "claude-code-coding-guidelines",
-    "claude-code-discipline-frameworks",
-    "superpowers-claude-code-skills",
-    "anthropic-document-skills",
-    "mcp-ecosystem-guide",
-    "mcp-builder-skill",
-    "sepia-de-ai-writing-skill",
-    "ponytail-lazy-senior-dev-skill",
     "pr-review-beginner-guide",
     "fixing-pr-bottleneck-ai-review",
     "claude-code-team-code-review"
    ]
   },
   {
-   "id": "g7",
-   "column": "c",
-   "name": "用 AI 維護知識庫",
-   "desc": "本站自己的用例",
+   "id": "g11",
+   "column": "d",
+   "name": "Skills 與 MCP",
+   "desc": "擴充 Agent 能力與串接外部工具",
    "items": [
-    "claude-md-obsidian-llm-wiki-maintainer",
-    "my-obsidian-vault-claude-md"
+    "anthropic-document-skills",
+    "mcp-ecosystem-guide",
+    "mcp-builder-skill",
+    "sepia-de-ai-writing-skill"
    ]
   },
   {
-   "id": "g8",
-   "column": "c",
-   "name": "Agent 上線：安全、身分與長時間執行",
-   "desc": "讓 agent 安全地長時間跑",
+   "id": "g7",
+   "column": "d",
+   "name": "用 AI 維護知識庫",
+   "desc": "以 Obsidian 為例建立維護規則",
    "items": [
-    "agent-skill-supply-chain-security",
-    "agent-workload-identity-authorization",
-    "long-running-agents-async-tools"
+    "claude-md-obsidian-llm-wiki-maintainer",
+    "my-obsidian-vault-claude-md"
    ]
   }
  ],
@@ -170,7 +199,7 @@
    "id": "agent-memory-systems",
    "label": "Agent Memory 系統",
    "href": "agent-memory-systems/",
-   "step": "1",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -195,7 +224,7 @@
    "id": "agent-observability",
    "label": "Agent Observability",
    "href": "agent-observability/",
-   "step": "2",
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -245,7 +274,7 @@
    "id": "agent-skill-supply-chain-security",
    "label": "第三方 Skill 安全審查",
    "href": "agent-skill-supply-chain-security/",
-   "step": "1",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -271,7 +300,7 @@
    "id": "agent-workload-identity-authorization",
    "label": "Agent 身分與授權",
    "href": "agent-workload-identity-authorization/",
-   "step": "2",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -407,7 +436,7 @@
    "id": "ai-agent-security-and-permissions",
    "label": "AI Agent 安全與權限",
    "href": "ai-agent-security-and-permissions/",
-   "step": "2",
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -447,7 +476,7 @@
    "id": "anthropic-document-skills",
    "label": "Anthropic Agent Skills",
    "href": "anthropic-document-skills/",
-   "step": "4",
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -519,7 +548,7 @@
    "id": "claude-code-coding-guidelines",
    "label": "Claude Code 寫程式準則",
    "href": "claude-code-coding-guidelines/",
-   "step": "1",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -545,7 +574,7 @@
    "id": "claude-code-discipline-frameworks",
    "label": "Claude Code 紀律框架對比",
    "href": "claude-code-discipline-frameworks/",
-   "step": "2",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -576,7 +605,7 @@
    "id": "claude-code-team-code-review",
    "label": "Claude Code 團隊的 Code Review",
    "href": "claude-code-team-code-review/",
-   "step": "11",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -602,7 +631,7 @@
    "id": "claude-md-obsidian-llm-wiki-maintainer",
    "label": "用 CLAUDE.md 維護 Obsidian 知識庫",
    "href": "claude-md-obsidian-llm-wiki-maintainer/",
-   "step": null,
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -633,7 +662,7 @@
    "id": "coding-agent-workflow-sop",
    "label": "Coding Agent 工作流 SOP",
    "href": "coding-agent-workflow-sop/",
-   "step": "3",
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -663,7 +692,7 @@
    "id": "context-engineering",
    "label": "Context Engineering",
    "href": "context-engineering/",
-   "step": null,
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -718,7 +747,7 @@
    "id": "context-engineering-in-practice",
    "label": "Context Engineering 實作篇",
    "href": "context-engineering-in-practice/",
-   "step": null,
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -844,7 +873,7 @@
    "id": "fixing-pr-bottleneck-ai-review",
    "label": "PR 審不完：三層煞車",
    "href": "fixing-pr-bottleneck-ai-review/",
-   "step": "10",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -900,7 +929,7 @@
    "id": "llm-evaluation-advanced",
    "label": "LLM Evaluation 進階",
    "href": "llm-evaluation-advanced/",
-   "step": "4",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -925,7 +954,7 @@
    "id": "llm-evaluation-in-practice",
    "label": "LLM Evaluation 實務",
    "href": "llm-evaluation-in-practice/",
-   "step": "3",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -980,7 +1009,7 @@
    "id": "long-running-agents-async-tools",
    "label": "長時間執行的 Agent",
    "href": "long-running-agents-async-tools/",
-   "step": "3",
+   "step": "4",
    "cluster": null,
    "meta": [
     [
@@ -1000,7 +1029,7 @@
    "id": "mcp-builder-skill",
    "label": "MCP Builder Skill",
    "href": "mcp-builder-skill/",
-   "step": "6",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -1026,7 +1055,7 @@
    "id": "mcp-ecosystem-guide",
    "label": "MCP 生態系指南",
    "href": "mcp-ecosystem-guide/",
-   "step": "5",
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -1072,7 +1101,7 @@
    "id": "multi-agent-orchestration",
    "label": "Multi-Agent 協作",
    "href": "multi-agent-orchestration/",
-   "step": "5",
+   "step": "3",
    "cluster": null,
    "meta": [
     [
@@ -1102,7 +1131,7 @@
    "id": "my-obsidian-vault-claude-md",
    "label": "我的 Obsidian Vault CLAUDE.md",
    "href": "my-obsidian-vault-claude-md/",
-   "step": null,
+   "step": "2",
    "cluster": null,
    "meta": [
     [
@@ -1125,10 +1154,10 @@
   },
   {
    "id": "omp-cheat-sheet",
-   "label": "速查表",
+   "label": "本機速查表",
    "href": "omp-cheat-sheet/",
    "step": null,
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1176,10 +1205,10 @@
   },
   {
    "id": "omp-cheat-sheet-web",
-   "label": "速查表",
+   "label": "網頁速查表",
    "href": "omp-cheat-sheet-web/",
    "step": null,
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1230,7 +1259,7 @@
    "label": "Collab 遠端控制",
    "href": "omp-collab-remote-control/",
    "step": "3",
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1276,7 +1305,7 @@
    "label": "設定、權限與安全",
    "href": "omp-config-permissions-security/",
    "step": "4",
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1317,7 +1346,7 @@
    "label": "手機通知與日常流程",
    "href": "omp-mobile-notifications-workflow/",
    "step": "5",
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1358,7 +1387,7 @@
    "label": "模型角色與日常 Coding",
    "href": "omp-models-and-daily-coding/",
    "step": "2",
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1399,7 +1428,7 @@
    "label": "概念、架構與安裝",
    "href": "omp-remote-coding-agent-guide/",
    "step": "1",
-   "cluster": "OMP 遠端 Coding Agent",
+   "cluster": null,
    "meta": [
     [
      "首次發布",
@@ -1444,7 +1473,7 @@
    "id": "ponytail-lazy-senior-dev-skill",
    "label": "Ponytail 少寫程式碼 Plugin",
    "href": "ponytail-lazy-senior-dev-skill/",
-   "step": "8",
+   "step": "5",
    "cluster": null,
    "meta": [
     [
@@ -1470,7 +1499,7 @@
    "id": "pr-review-beginner-guide",
    "label": "審 PR 入門",
    "href": "pr-review-beginner-guide/",
-   "step": "9",
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -1526,7 +1555,7 @@
    "id": "prompt-engineering-core-techniques",
    "label": "Prompt Engineering 核心技術",
    "href": "prompt-engineering-core-techniques/",
-   "step": null,
+   "step": "1",
    "cluster": null,
    "meta": [
     [
@@ -1676,7 +1705,7 @@
    "id": "reasoning-models-test-time-compute",
    "label": "Reasoning Models 與 Test-time Compute",
    "href": "reasoning-models-test-time-compute/",
-   "step": null,
+   "step": "4",
    "cluster": null,
    "meta": [
     [
@@ -1727,7 +1756,7 @@
    "id": "sepia-de-ai-writing-skill",
    "label": "Sepia 去 AI 味 Skill",
    "href": "sepia-de-ai-writing-skill/",
-   "step": "7",
+   "step": "4",
    "cluster": null,
    "meta": [
     [
@@ -1777,7 +1806,7 @@
    "id": "superpowers-claude-code-skills",
    "label": "Superpowers Skill 框架",
    "href": "superpowers-claude-code-skills/",
-   "step": "3",
+   "step": "4",
    "cluster": null,
    "meta": [
     [
@@ -1829,21 +1858,34 @@
   },
   {
    "from": "g4",
-   "to": "g6"
+   "to": "g8"
   },
   {
-   "from": "g2",
-   "to": "g4",
-   "style": "dashed"
-  },
-  {
-   "from": "g6",
-   "to": "g7",
+   "from": "g5",
+   "to": "g2",
    "style": "dashed"
   },
   {
    "from": "g4",
-   "to": "g8"
+   "to": "g6"
+  },
+  {
+   "from": "g6",
+   "to": "g9",
+   "style": "dashed"
+  },
+  {
+   "from": "g6",
+   "to": "g10"
+  },
+  {
+   "from": "g6",
+   "to": "g11",
+   "style": "dashed"
+  },
+  {
+   "from": "g11",
+   "to": "g7"
   }
  ],
  "galaxy": {
@@ -1860,7 +1902,7 @@
     "anchorId": "prompt-context",
     "label": "Prompt 與 Context 工程",
     "href": "#prompt-context",
-    "description": "餵給模型什麼",
+    "description": "設計提示詞與配置上下文",
     "count": 4,
     "members": [
      "prompt-engineering-core-techniques",
@@ -1868,33 +1910,11 @@
      "context-engineering-in-practice",
      "reasoning-models-test-time-compute"
     ],
-    "x": 0.18,
-    "y": 0.2,
+    "x": 0.16,
+    "y": 0.24,
     "mobile": {
-     "x": 0.34,
+     "x": 0.32,
      "y": 0.11
-    },
-    "size": "medium",
-    "kind": "domain"
-   },
-   {
-    "id": "cost-tokens",
-    "anchorId": "cost-tokens",
-    "label": "成本與 Token 優化",
-    "href": "#cost-tokens",
-    "description": "餵得省一點",
-    "count": 4,
-    "members": [
-     "prompt-caching-cost-latency",
-     "9router-ai-router-token-saver",
-     "caveman-token-compression-skill",
-     "rtk-tokscale-token-tooling"
-    ],
-    "x": 0.29,
-    "y": 0.79,
-    "mobile": {
-     "x": 0.66,
-     "y": 0.76
     },
     "size": "medium",
     "kind": "domain"
@@ -1914,11 +1934,11 @@
      "graphrag-knowledge-graph-retrieval",
      "agentic-rag-2026"
     ],
-    "x": 0.5,
-    "y": 0.17,
+    "x": 0.16,
+    "y": 0.65,
     "mobile": {
-     "x": 0.66,
-     "y": 0.24
+     "x": 0.82,
+     "y": 0.12
     },
     "size": "major",
     "kind": "domain"
@@ -1926,16 +1946,121 @@
    {
     "id": "agent-engineering",
     "anchorId": "agent-engineering",
-    "label": "Agent 工程",
+    "label": "Agent 架構與記憶",
     "href": "#agent-engineering",
-    "description": "讓模型會用工具、能自主",
-    "count": 12,
+    "description": "串接工具、保存狀態與協調多個 Agent",
+    "count": 3,
     "members": [
      "structured-output-and-tool-use",
+     "agent-memory-systems",
+     "multi-agent-orchestration"
+    ],
+    "x": 0.38,
+    "y": 0.14,
+    "mobile": {
+     "x": 0.29,
+     "y": 0.26
+    },
+    "size": "major",
+    "kind": "domain"
+   },
+   {
+    "id": "evaluation-memory-observability",
+    "anchorId": "evaluation-memory-observability",
+    "label": "觀測、評估與測試",
+    "href": "#evaluation-memory-observability",
+    "description": "追蹤執行過程並驗證系統表現",
+    "count": 4,
+    "members": [
+     "agent-observability",
+     "llm-evaluation-in-practice",
+     "llm-evaluation-advanced",
+     "ai-agent-harness-engineering"
+    ],
+    "x": 0.38,
+    "y": 0.35,
+    "mobile": {
+     "x": 0.81,
+     "y": 0.31
+    },
+    "size": "medium",
+    "kind": "domain"
+   },
+   {
+    "id": "agent-production",
+    "anchorId": "agent-production",
+    "label": "安全、授權與長時間執行",
+    "href": "#agent-production",
+    "description": "控管工具權限與處理任務中斷",
+    "count": 4,
+    "members": [
      "ai-agent-security-and-permissions",
+     "agent-skill-supply-chain-security",
+     "agent-workload-identity-authorization",
+     "long-running-agents-async-tools"
+    ],
+    "x": 0.38,
+    "y": 0.58,
+    "mobile": {
+     "x": 0.29,
+     "y": 0.41
+    },
+    "size": "medium",
+    "kind": "domain"
+   },
+   {
+    "id": "cost-tokens",
+    "anchorId": "cost-tokens",
+    "label": "成本與 Token 優化",
+    "href": "#cost-tokens",
+    "description": "衡量用量並降低推論成本",
+    "count": 4,
+    "members": [
+     "prompt-caching-cost-latency",
+     "9router-ai-router-token-saver",
+     "caveman-token-compression-skill",
+     "rtk-tokscale-token-tooling"
+    ],
+    "x": 0.38,
+    "y": 0.81,
+    "mobile": {
+     "x": 0.81,
+     "y": 0.48
+    },
+    "size": "medium",
+    "kind": "domain"
+   },
+   {
+    "id": "claude-code-mcp",
+    "anchorId": "claude-code-mcp",
+    "label": "Coding Agent 工作流與準則",
+    "href": "#claude-code-mcp",
+    "description": "規劃開發流程與程式撰寫準則",
+    "count": 5,
+    "members": [
      "coding-agent-workflow-sop",
-     "ai-agent-harness-engineering",
-     "multi-agent-orchestration",
+     "claude-code-coding-guidelines",
+     "claude-code-discipline-frameworks",
+     "superpowers-claude-code-skills",
+     "ponytail-lazy-senior-dev-skill"
+    ],
+    "x": 0.64,
+    "y": 0.23,
+    "mobile": {
+     "x": 0.34,
+     "y": 0.57
+    },
+    "size": "major",
+    "kind": "domain"
+   },
+   {
+    "id": "omp-remote-coding",
+    "anchorId": "omp-remote-coding",
+    "label": "OMP 遠端 Coding Agent",
+    "href": "#omp-remote-coding",
+    "description": "從瀏覽器操作本機 Agent",
+    "count": 7,
+    "members": [
      "omp-remote-coding-agent-guide",
      "omp-models-and-daily-coding",
      "omp-collab-remote-control",
@@ -1944,64 +2069,56 @@
      "omp-cheat-sheet",
      "omp-cheat-sheet-web"
     ],
-    "x": 0.82,
-    "y": 0.2,
+    "x": 0.64,
+    "y": 0.48,
     "mobile": {
-     "x": 0.34,
-     "y": 0.37
+     "x": 0.8,
+     "y": 0.65
     },
     "size": "major",
     "kind": "domain"
    },
    {
-    "id": "evaluation-memory-observability",
-    "anchorId": "evaluation-memory-observability",
-    "label": "評估、記憶與觀測",
-    "href": "#evaluation-memory-observability",
-    "description": "知道它到底做得好不好",
-    "count": 4,
+    "id": "pr-code-review",
+    "anchorId": "pr-code-review",
+    "label": "PR 與 Code Review",
+    "href": "#pr-code-review",
+    "description": "安排自動檢查與人工審查",
+    "count": 3,
     "members": [
-     "agent-memory-systems",
-     "agent-observability",
-     "llm-evaluation-in-practice",
-     "llm-evaluation-advanced"
+     "pr-review-beginner-guide",
+     "fixing-pr-bottleneck-ai-review",
+     "claude-code-team-code-review"
     ],
-    "x": 0.16,
-    "y": 0.51,
+    "x": 0.64,
+    "y": 0.76,
     "mobile": {
-     "x": 0.66,
-     "y": 0.5
+     "x": 0.26,
+     "y": 0.79
     },
     "size": "medium",
     "kind": "domain"
    },
    {
-    "id": "claude-code-mcp",
-    "anchorId": "claude-code-mcp",
-    "label": "Claude Code / Skills / MCP",
-    "href": "#claude-code-mcp",
-    "description": "實際落地的工具鏈",
-    "count": 11,
+    "id": "skills-mcp",
+    "anchorId": "skills-mcp",
+    "label": "Skills 與 MCP",
+    "href": "#skills-mcp",
+    "description": "擴充 Agent 能力與串接外部工具",
+    "count": 4,
     "members": [
-     "claude-code-coding-guidelines",
-     "claude-code-discipline-frameworks",
-     "superpowers-claude-code-skills",
      "anthropic-document-skills",
      "mcp-ecosystem-guide",
      "mcp-builder-skill",
-     "sepia-de-ai-writing-skill",
-     "ponytail-lazy-senior-dev-skill",
-     "pr-review-beginner-guide",
-     "fixing-pr-bottleneck-ai-review",
-     "claude-code-team-code-review"
+     "sepia-de-ai-writing-skill"
     ],
-    "x": 0.84,
-    "y": 0.51,
+    "x": 0.88,
+    "y": 0.35,
     "mobile": {
-     "x": 0.34,
-     "y": 0.63
+     "x": 0.8,
+     "y": 0.87
     },
-    "size": "major",
+    "size": "medium",
     "kind": "domain"
    },
    {
@@ -2009,38 +2126,17 @@
     "anchorId": "knowledge-base-ops",
     "label": "用 AI 維護知識庫",
     "href": "#knowledge-base-ops",
-    "description": "本站自己的用例",
+    "description": "以 Obsidian 為例建立維護規則",
     "count": 2,
     "members": [
      "claude-md-obsidian-llm-wiki-maintainer",
      "my-obsidian-vault-claude-md"
     ],
-    "x": 0.71,
-    "y": 0.79,
+    "x": 0.88,
+    "y": 0.65,
     "mobile": {
-     "x": 0.34,
-     "y": 0.89
-    },
-    "size": "medium",
-    "kind": "domain"
-   },
-   {
-    "id": "agent-production",
-    "anchorId": "agent-production",
-    "label": "Agent 上線：安全、身分與長時間執行",
-    "href": "#agent-production",
-    "description": "讓 agent 安全地長時間跑",
-    "count": 3,
-    "members": [
-     "agent-skill-supply-chain-security",
-     "agent-workload-identity-authorization",
-     "long-running-agents-async-tools"
-    ],
-    "x": 0.5,
-    "y": 0.84,
-    "mobile": {
-     "x": 0.66,
-     "y": 0.89
+     "x": 0.29,
+     "y": 0.93
     },
     "size": "medium",
     "kind": "domain"
@@ -2065,21 +2161,34 @@
    },
    {
     "from": "agent-engineering",
-    "to": "claude-code-mcp"
+    "to": "agent-production"
    },
    {
-    "from": "cost-tokens",
-    "to": "agent-engineering",
-    "style": "dashed"
-   },
-   {
-    "from": "claude-code-mcp",
-    "to": "knowledge-base-ops",
+    "from": "evaluation-memory-observability",
+    "to": "cost-tokens",
     "style": "dashed"
    },
    {
     "from": "agent-engineering",
-    "to": "agent-production"
+    "to": "claude-code-mcp"
+   },
+   {
+    "from": "claude-code-mcp",
+    "to": "omp-remote-coding",
+    "style": "dashed"
+   },
+   {
+    "from": "claude-code-mcp",
+    "to": "pr-code-review"
+   },
+   {
+    "from": "claude-code-mcp",
+    "to": "skills-mcp",
+    "style": "dashed"
+   },
+   {
+    "from": "skills-mcp",
+    "to": "knowledge-base-ops"
    }
   ]
  },
