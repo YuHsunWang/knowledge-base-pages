@@ -6214,7 +6214,7 @@
 <p>他把這些品質檢查比作<strong>煞車</strong>。檢查能攔下品質不佳的改動，減少需要人工介入的次數，反而能加快整體開發速度。</p>
 <h2 id="_2">第一層：為什麼自動檢查全數通過仍可能漏掉問題<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>自動檢查成本低，可以盡量多加，但即使 CI 全部通過，也不代表程式碼已經可以合併。Pocock 舉了三種 agent 常寫、卻驗證不了預期行為的測試。</p>
-<p><strong>套套邏輯測試（tautological test）</strong>。程式寫「字數上限 = 280」，測試寫「預期字數上限是 280」。這個測試只重述了實作細節，抓不到真正的錯誤，改個常數名稱卻會讓測試失敗。</p>
+<p><strong>套套邏輯測試（tautological test）</strong>。程式寫「字數上限 = 280」，測試寫「預期字數上限是 280」。這個測試只重述了實作細節，抓不到真正的錯誤，日後調整這個常數時卻可能跟著失敗。</p>
 <p><strong>讀原始碼的測試</strong>。要驗證畫面上的 A 區塊是否排在 B 區塊後面，測試卻只讀取原始碼檔案，比對兩段文字的先後順序，沒有實際渲染畫面。只要原始碼的排版一變，測試就會失敗，即使使用者看到的畫面完全沒變。</p>
 <p><strong>永遠不會失敗的測試</strong>。測試把可能出錯的瀏覽器 API（例如 AudioContext）整個換成假物件。這樣一來，測試就永遠無法重現實際呼叫 API 時的錯誤，問題要等到上線後才會暴露。</p>
 <div class="admonition note">
@@ -6232,7 +6232,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│  │
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>└──┘
 </span></code></pre></div>
-<p>測試如果只透過這個小介面操作模組，就接觸不到內部細節，也就無法依賴內部結構來驗證結果。</p>
+<p>測試如果只透過這個小介面操作模組，就不會直接接觸內部細節，也比較不容易依賴內部結構來驗證結果。</p>
 <p>Pocock 有一個 skill 會掃描 codebase，列出可以「加深」的模組，並附上修改前後的對照。他也為團隊定義了一組共用詞彙，例如 locality（相關程式碼集中在一起的程度）、leverage（呼叫端只需呼叫一個簡單的函式，就能運用豐富的功能）、seam（可以替換實作的位置）。</p>
 <h2 id="agent">第二層：由另一個 agent 依團隊規範審查程式碼<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
 <p>我覺得整場演講最實用的建議是<strong>不要把 coding standards 交給寫程式的 agent。</strong></p>
@@ -6316,7 +6316,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月17日 02:33:01 UTC">2026年12月17日</span>
   </span>
 
     

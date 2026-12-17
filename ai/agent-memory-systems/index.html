@@ -6503,7 +6503,7 @@
 </span></code></pre></div><p></p>
 <p>這樣能過濾掉無須長期保留的對話回合，提高記憶的資訊密度、減少雜訊，並提升檢索精確率。</p>
 <h3 id="2upsert-append">策略 2：Upsert 而非 Append<a class="headerlink" href="#2upsert-append" title="Permanent link">¶</a></h3>
-<p><strong>原則</strong>：寫入前先查詢是否有與新記憶衝突的舊記憶。有衝突就更新，沒有才新增。〔框架〕</p>
+<p><strong>原則</strong>：寫入前先查詢與新記憶相似的舊記憶，再依兩者的關係處理：有衝突就更新，相容就合併或保留舊記憶，查無相似記憶才新增。〔框架〕</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../assets/diagrams/agent-memory/01-upsert.png" data-desc-position="bottom"><img alt="新記憶依相似度與衝突分流的 Upsert 流程" src="../../assets/diagrams/agent-memory/01-upsert.png"></a>
 <em>圖：先查詢與新記憶相似的記憶（top-3）。若有衝突，就刪除舊記憶並寫入附有時間戳記（timestamp）的新記憶。若兩者相容，就合併或保留舊記憶。若查無相似記憶，則直接寫入。</em></p>
 <p>mem0 和 OpenMemory 都採用這套邏輯，由一個 LLM 判斷新記憶與既有記憶的關係，再決定要新增、更新、因衝突而刪除，或忽略這筆記憶。〔框架〕</p>
@@ -6595,7 +6595,7 @@
     <span class="md-icon" title="最後更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 08:17:12 UTC">2026年12月16日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月17日 02:33:01 UTC">2026年12月17日</span>
   </span>
 
     
